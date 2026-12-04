@@ -1,0 +1,45 @@
+<modal-custom
+    [msg]="'Enviar «' + source().name + '» a sucursal'"
+    textOkButton="Enviar"
+    [okDisabled]="!canConfirm()"
+    [okLoading]="isSubmitting()"
+    (buttonOkClick)="confirm()"
+    (buttonCloseClick)="close()"
+>
+    <div class="branch-selector mt-3">
+        @if (scopeText()) {
+            <p class="branch-selector-scope mb-3">{{ scopeText() }}</p>
+        }
+
+        @if (isLoadingBranches()) {
+            <div class="flex justify-center p-3">
+                <spinner-custom />
+            </div>
+        } @else if (branchesFailed()) {
+            <alert-custom typeAlert="ERROR" [text]="branchesErrorMessage" />
+        } @else if (hasNoBranches()) {
+            <alert-custom typeAlert="WARNING" [text]="noBranchesMessage" />
+        } @else {
+            <ul class="branch-selector-list" role="radiogroup" aria-label="Sucursales">
+                @for (branch of branches(); track branch.id) {
+                    <li>
+                        <label class="branch-selector-option" [class.selected]="selectedBranchId() === branch.id">
+                            <input
+                                type="radio"
+                                name="branch"
+                                [checked]="selectedBranchId() === branch.id"
+                                [disabled]="isSubmitting()"
+                                (change)="select(branch.id)"
+                            />
+                            <span>{{ branch.name }}</span>
+                        </label>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (errorMessage()) {
+            <alert-custom class="block mt-3" typeAlert="ERROR" [text]="errorMessage()!" />
+        }
+    </div>
+</modal-custom>

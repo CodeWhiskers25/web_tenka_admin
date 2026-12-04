@@ -1,0 +1,38 @@
+<div class="block fixed h-full w-full modal">
+    <div class="flex items-center modal-dialog relative w-auto min-h-screen mx-auto max-w-xl">
+        <div class="w-full shadow-2xl rounded-4 p-4 bg-100">
+            @if (typeAlert()) {
+                <div class="flex items-center mb-3">
+                    <span 
+                        [class.icon-success]="typeAlert() == 'SUCCESS'"
+                        [class.icon-warning]="typeAlert() == 'WARNING'"
+                        [class.icon-error]="typeAlert() == 'ERROR'"
+                        class="icon mx-auto"></span>
+                </div>
+            }
+            <p class="text-center">{{msg()}}</p>
+            <ng-content />
+
+            <div class="flex gap-2 justify-center mt-3">
+                <button-custom 
+                    [bgColor]="bgCloseColor()"
+                    [textColor]="textCloseColor()" 
+                    [text]="textCloseButton()"
+                    (buttonClick)="onCloseSubmit()"
+                    >
+                </button-custom>
+                @if(textOkButton()){
+                    <button-custom 
+                        [bgColor]="bgOkColor()"
+                        [textColor]="textOkColor()"
+                        [text]="textOkButton()!"
+                        [isDisabled]="okDisabled()"
+                        [isLoading]="okLoading()"
+                        (buttonClick)="onOkSubmit()"
+                        >
+                    </button-custom>
+                }
+            </div>
+        </div>
+    </div>
+</div>

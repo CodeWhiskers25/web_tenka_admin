@@ -1,0 +1,15 @@
+<div class="upload-wrapper">
+  <div class="upload-preview">
+    <img
+      [src]="displayUrl"
+      alt="Preview"
+      class="upload-img"
+      (error)="onFallback()"
+    />
+  </div>
+
+  <label class="upload-label">
+    <input type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
+    <span>{{ selectedFile() ? 'Cambiar imagen' : 'Seleccionar imagen' }}</span>
+  </label>
+</div>

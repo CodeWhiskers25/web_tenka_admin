@@ -1,0 +1,12 @@
+.icon {
+    width: 25px !important;
+    height: 25px !important;
+}
+
+.sub-menu {
+    border-color: rgba(76, 70, 71, 0.1);
+}
+
+label:hover, label.active {
+    background-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}

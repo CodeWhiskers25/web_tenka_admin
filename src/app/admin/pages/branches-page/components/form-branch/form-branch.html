@@ -1,0 +1,112 @@
+@if (step() === 1) {
+
+  <form [formGroup]="form" (submit)="onSubmit()" class="flex flex-col gap-3">
+
+    @if (isEditMode) {
+      <div class="flex justify-center mb-2">
+        <upload-file-custom
+          [imageUrl]="imageUrl()"
+          [fallbackUrl]="FALLBACK_IMG"
+          (fileSelected)="onFileSelected($event)"
+        />
+      </div>
+    }
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Nombre</label>
+        <input-custom [controlForm]="form.controls['name']" placeholder="Nombre de la sucursal" />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Documento</label>
+        <input-custom [controlForm]="form.controls['document']" placeholder="RIF / Documento" />
+      </div>
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Dirección</label>
+        <input-custom [controlForm]="form.controls['address']" placeholder="Dirección" />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Teléfono</label>
+        <input-custom [controlForm]="form.controls['phone']" placeholder="+58000000000" />
+      </div>
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Descripción</label>
+        <input-custom [controlForm]="form.controls['description']" placeholder="Descripción" />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Rep. Legal (Documento)</label>
+        <input-custom [controlForm]="form.controls['documentLegalRepresentative']" placeholder="Documento del representante" />
+      </div>
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Latitud</label>
+        <input-custom [controlForm]="form.controls['latitude']" type="number" placeholder="10.12345" />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label>Longitud</label>
+        <input-custom [controlForm]="form.controls['longitude']" type="number" placeholder="-67.98765" />
+      </div>
+    </div>
+
+    @if (isEditMode) {
+      <div class="flex items-center gap-2">
+        <switch-custom
+          label="Activo"
+          [checked]="!!form.controls['isActive'].value"
+          (checkedChange)="form.controls['isActive'].setValue($event)"
+        />
+      </div>
+    }
+
+    <div class="flex gap-2 justify-end mt-2">
+      <div class="flex-none">
+        <button-custom text="Cancelar" bgColor="#e8488a" (buttonClick)="onCancel()" />
+      </div>
+      <div class="flex-none">
+        <button-custom
+          [text]="isEditMode ? 'Actualizar' : 'Siguiente'"
+          addClass="btn-primary"
+          typeButton="submit"
+          [isLoading]="isLoading() || isUploading()"
+        />
+      </div>
+    </div>
+
+  </form>
+
+} @else {
+
+  <div class="flex flex-col items-center gap-4">
+
+    <upload-file-custom
+      [imageUrl]="imageUrl()"
+      [fallbackUrl]="FALLBACK_IMG"
+      (fileSelected)="onFileSelected($event)"
+    />
+
+    <div class="flex gap-2 justify-end w-full mt-2">
+      <div class="flex-none">
+        <button-custom text="Omitir" bgColor="var(--color-neutral)" (buttonClick)="onSkip()" />
+      </div>
+      <div class="flex-none">
+        <button-custom
+          text="Subir foto"
+          addClass="btn-primary"
+          [isDisabled]="!selectedFile()"
+          [isLoading]="isUploading()"
+          (buttonClick)="onUpload()"
+        />
+      </div>
+    </div>
+
+  </div>
+
+}

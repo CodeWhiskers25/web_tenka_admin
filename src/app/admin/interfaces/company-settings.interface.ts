@@ -1,0 +1,11 @@
+import { InvoiceConfig } from './invoice-config.interface';
+
+export interface CompanySettings {
+  companyId: number;
+  openingTime: string;
+  closingTime: string;
+  ownDelivery: boolean;
+  currency: string;
+  maxUsers: number;
+  invoiceConfig: InvoiceConfig;
+}

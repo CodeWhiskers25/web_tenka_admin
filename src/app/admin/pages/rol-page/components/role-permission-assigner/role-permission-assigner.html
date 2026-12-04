@@ -1,0 +1,70 @@
+<div class="assigner">
+  <h3 class="mb-4">Asignar permisos a {{ role().name }}</h3>
+
+  <div class="current-permissions mb-4">
+    <span class="label">Permisos actuales:</span>
+    <span class="value">{{ currentSummary() }}</span>
+  </div>
+
+  @if (isLoadingCatalog()) {
+    <div class="loading-wrapper">
+      <spinner-custom color="var(--color-primary)" />
+    </div>
+  } @else if (catalogFailed()) {
+    <p class="error-message">{{ catalogError() }}</p>
+  } @else if (!hasModules()) {
+    <p class="empty-message">No hay módulos disponibles para asignar</p>
+  } @else {
+    @for (group of groups(); track group.applicationId) {
+      <div class="application-group mb-4">
+        <h4 class="mb-2">{{ group.name }}</h4>
+
+        <div class="chips-grid">
+          @for (module of group.modules; track module.id) {
+            <chip-custom
+              [text]="module.name"
+              [selected]="isModuleSelected(module)"
+              (chipClick)="toggleModule(module.id)"
+            />
+          }
+        </div>
+
+        @for (module of group.modules; track module.id) {
+          @if (expandedModuleId() === module.id) {
+            <div class="types-panel mt-2">
+              <span class="label">{{ module.name }}:</span>
+              <div class="chips-grid">
+                @for (option of typeOptionsFor(module); track option.value) {
+                  <chip-custom
+                    [text]="option.label"
+                    [selected]="isGrantSelected(module.id, option.value)"
+                    [isDisabled]="isGrantLocked(module.id, option.value)"
+                    (chipClick)="toggleType(module.id, option.value)"
+                  />
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    }
+  }
+
+  <div class="flex items-center gap-2">
+    <button-custom
+      addClass="btn-primary"
+      text="Asignar"
+      [isDisabled]="!canSubmit()"
+      [isLoading]="isSaving()"
+      (buttonClick)="submit()"
+    />
+    <button-custom
+      typeButton="button"
+      bgColor="transparent"
+      textColor="var(--color-base-content)"
+      text="Cancelar"
+      [isDisabled]="isSaving()"
+      (buttonClick)="cancelled.emit()"
+    />
+  </div>
+</div>

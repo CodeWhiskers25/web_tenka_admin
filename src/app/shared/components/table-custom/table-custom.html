@@ -1,0 +1,97 @@
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        @if (expandedRowTemplate) {
+          <th style="width: 1%; white-space: nowrap;"></th>
+        }
+        @if (actionsTemplate && actionsPosition() === 'start') {
+          <th style="width: 1%; white-space: nowrap;"></th>
+        }
+        @for (col of columns(); track col.key) {
+          <th [style.width]="getColWidth(col)">{{ col.label }}</th>
+        }
+        @if (actionsTemplate && actionsPosition() === 'end') {
+          <th>Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of data(); track $index) {
+        <tr>
+          @if (expandedRowTemplate) {
+            <td class="expand-toggle" (click)="toggleRow($index)">
+              <span class="expand-icon">{{ isExpanded($index) ? '▼' : '▶' }}</span>
+            </td>
+          }
+          @if (actionsTemplate && actionsPosition() === 'start') {
+            <td>
+              <ng-container *ngTemplateOutlet="actionsTemplate; context: { $implicit: row }" />
+            </td>
+          }
+          @for (col of columns(); track col.key) {
+            <td>
+              @if (getCellTemplate(col.key)) {
+                <ng-container *ngTemplateOutlet="getCellTemplate(col.key)!; context: { $implicit: row[col.key], row: row }" />
+              } @else {
+                {{ row[col.key] }}
+              }
+            </td>
+          }
+          @if (actionsTemplate && actionsPosition() === 'end') {
+            <td>
+              <ng-container *ngTemplateOutlet="actionsTemplate; context: { $implicit: row }" />
+            </td>
+          }
+        </tr>
+        @if (expandedRowTemplate && isExpanded($index)) {
+          <tr class="expanded-row">
+            <td [attr.colspan]="totalCols()">
+              <ng-container *ngTemplateOutlet="expandedRowTemplate; context: { $implicit: row, index: $index }" />
+            </td>
+          </tr>
+        }
+      } @empty {
+        <tr>
+          <td [attr.colspan]="totalCols()" style="text-align:center; opacity:0.5;">
+            Sin datos
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (paginate()) {
+    <div class="table-pagination">
+      <div class="pagination-size">
+        <span>Filas por página:</span>
+        <select [value]="pageSize()" (change)="onPageSizeChange($event)">
+          @for (opt of pageSizeOptions(); track opt) {
+            <option [value]="opt">{{ opt }}</option>
+          }
+        </select>
+      </div>
+
+      <span class="pagination-info">
+        {{ startItem() }}–{{ endItem() }} de {{ total() }}
+      </span>
+
+      <div class="pagination-controls">
+        <button class="pagination-btn" [disabled]="page() === 1" (click)="onPageChange(1)">«</button>
+        <button class="pagination-btn" [disabled]="page() === 1" (click)="onPageChange(page() - 1)">‹</button>
+
+        @for (p of pageNumbers(); track p) {
+          <button
+            class="pagination-btn"
+            [class.active]="p === page()"
+            (click)="onPageChange(p)">
+            {{ p }}
+          </button>
+        }
+
+        <button class="pagination-btn" [disabled]="page() === totalPages()" (click)="onPageChange(page() + 1)">›</button>
+        <button class="pagination-btn" [disabled]="page() === totalPages()" (click)="onPageChange(totalPages())">»</button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,18 @@
+<button
+  type="button"
+  class="switch-field"
+  role="switch"
+  [attr.aria-checked]="checked()"
+  [attr.aria-label]="label()"
+  [class.is-disabled]="isDisabled()"
+  [disabled]="isDisabled()"
+  (click)="toggle()"
+>
+  <span class="switch-track" [class.on]="checked()">
+    <span class="switch-thumb"></span>
+  </span>
+
+  @if (label()) {
+    <span class="switch-label body-text">{{ label() }}</span>
+  }
+</button>

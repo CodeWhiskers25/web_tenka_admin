@@ -1,0 +1,10 @@
+<router-outlet />
+
+@if(modal().isOpenModal){
+    <modal-custom
+        [typeAlert]="modal().alertType"
+        [msg]="modal().errorMsg"
+        [textCloseButton]="textCloseButton()"
+        (buttonCloseClick)="onClickCloseModal()"
+    />
+}

@@ -1,0 +1,27 @@
+<div>
+    <label 
+    (click)="isEmpty(ref) ? onClickOpen() : onClickNavigation()"
+    [class.active]="isActive()"
+    class="flex items-center gap-1 rounded-3 px-2">
+        @if (icon()) {
+            <span 
+                [class]="icon()"
+                class="icon">
+            </span>
+        }
+        <span class="flex-1 py-2">{{title()}}</span>
+        @if(isEmpty(ref)){
+            <span 
+                [class.icon-chevron-down]="open()"
+                [class.icon-chevron-up]="!open()"
+                class="icon">
+            </span>
+        }
+    </label>
+    <div #ref 
+    [class.hidden]="!open()"
+    class="sub-menu border-l-1 ml-5 pl-4">
+        <ng-content>
+        </ng-content>
+    </div>
+</div>

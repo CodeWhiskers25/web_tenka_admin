@@ -1,0 +1,16 @@
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.spinner{
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+button, .spinner {
+    padding: 1rem 1rem;
+}
+label {
+    font-size: 1rem;
+}

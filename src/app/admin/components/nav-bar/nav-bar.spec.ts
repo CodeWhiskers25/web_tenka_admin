@@ -1,0 +1,25 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { NavBar } from './nav-bar';
+import { provideComponentTestDeps } from '../../../shared/testing/provide-component-test-deps';
+
+describe('NavBar', () => {
+  let component: NavBar;
+  let fixture: ComponentFixture<NavBar>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [NavBar],
+      providers: provideComponentTestDeps()
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(NavBar);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

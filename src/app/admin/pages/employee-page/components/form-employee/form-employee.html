@@ -1,0 +1,95 @@
+<form [formGroup]="form" (submit)="onSubmit()" class="flex flex-col gap-3">
+
+  <div class="flex gap-4">
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Nombre de usuario <span class="text-error">*</span></label>
+      <input-custom [controlForm]="getControl('userName')" placeholder="jdoe" />
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Tipo de documento <span class="text-error">*</span></label>
+      <select-custom
+        [controlForm]="getControl('documentType')"
+        [options]="DOC_TYPE_OPTIONS"
+        placeholder="Seleccionar..."
+      />
+    </div>
+  </div>
+
+  <div class="flex gap-4">
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Número de documento <span class="text-error">*</span></label>
+      <input-custom [controlForm]="getControl('document')" placeholder="Ej: 12345678" />
+      @if (isSearching()) {
+        <small class="text-muted">Buscando usuario...</small>
+      } @else if (documentChecked() && isExistingUser()) {
+        <small class="text-success">Usuario encontrado. Se creará solo el acceso.</small>
+      } @else if (documentChecked() && !isExistingUser()) {
+        <small class="text-muted">Usuario nuevo. Completa sus datos.</small>
+      }
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Contraseña <span class="text-error">*</span></label>
+      <input-custom
+        [controlForm]="getControl('password')"
+        type="password"
+        placeholder="Mínimo 8 caracteres"
+      />
+    </div>
+  </div>
+
+  <div class="flex gap-4">
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Primer nombre <span class="text-error">*</span></label>
+      <input-custom [controlForm]="getControl('firstName')" placeholder="Juan" />
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Segundo nombre</label>
+      <input-custom [controlForm]="getControl('middleName')" placeholder="Carlos" />
+    </div>
+  </div>
+
+  <div class="flex gap-4">
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Primer apellido <span class="text-error">*</span></label>
+      <input-custom [controlForm]="getControl('lastName')" placeholder="Pérez" />
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label>Segundo apellido</label>
+      <input-custom [controlForm]="getControl('secondLastName')" placeholder="Gómez" />
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label>Roles <span class="text-error">*</span></label>
+    <app-role-selector
+      [roles]="roles()"
+      [isLoading]="isLoadingRoles()"
+      [selected]="getControl('roleIds').value"
+      (selectedChange)="onRolesChange($event)"
+    />
+    @if (getControl('roleIds').touched && getControl('roleIds').invalid && roles().length > 0) {
+      <small class="text-error">Selecciona entre 1 y 50 roles</small>
+    }
+  </div>
+
+  <div class="flex gap-2 justify-end mt-2">
+    <div class="flex-none">
+      <button-custom
+        text="Cancelar"
+        bgColor="#e8488a"
+        typeButton="button"
+        (buttonClick)="onCancel()"
+      />
+    </div>
+    <div class="flex-none">
+      <button-custom
+        text="Crear empleado"
+        addClass="btn-primary"
+        typeButton="submit"
+        [isLoading]="isCreating()"
+        [isDisabled]="isSubmitDisabled()"
+      />
+    </div>
+  </div>
+
+</form>

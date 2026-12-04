@@ -1,0 +1,46 @@
+
+$max-rem-base: 20;
+$value: 1px;
+
+.border-none {
+    border: none;
+}
+
+@for $i from 1 through $max-rem-base {
+    .border-#{$i} {
+        border: ($value)*$i solid #000;
+    }
+    
+    .border-t-#{$i} {
+        border-top: ($value)*$i solid #000;
+    }
+
+    .border-b-#{$i} {
+        border-bottom: ($value)*$i solid #000;
+    }
+    
+    .border-l-#{$i} {
+        border-left: ($value)*$i solid #000;
+    }
+
+    .border-r-#{$i} {
+        border-right: ($value)*$i solid #000;
+    }
+
+    .border-info-#{$i} {
+        border: ($value)*$i solid var(--color-info);
+    }
+
+    .border-success-#{$i} {
+        border: ($value)*$i solid var(--color-success);
+    }
+
+    .border-warning-#{$i} {
+        border: ($value)*$i solid var(--color-warning);
+    }
+
+    .border-error-#{$i} {
+        border: ($value)*$i solid var(--color-error);
+    }
+
+}

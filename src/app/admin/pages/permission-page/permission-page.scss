@@ -1,0 +1,49 @@
+.search-box {
+    width: var(--container-2xs);
+    flex: none;
+}
+
+.loading-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--spacing) * 6) 0;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--color-base-content);
+    opacity: 0.6;
+    font-size: var(--text-sm);
+    padding: calc(var(--spacing) * 6) 0;
+}
+
+.assign-panel {
+    margin: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 4);
+    background-color: var(--color-base-100);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+.current-roles {
+    display: flex;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+
+    .label {
+        font-weight: 600;
+        color: var(--color-base-content);
+    }
+
+    .value {
+        color: var(--color-base-content);
+        opacity: 0.8;
+    }
+}
+
+.roles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 2);
+}

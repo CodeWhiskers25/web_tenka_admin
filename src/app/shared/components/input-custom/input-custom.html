@@ -1,0 +1,42 @@
+<div
+    class="rounded-4 px-2"
+    [class.mb-3]="(controlForm()?.touched && fielError()) || msgError()"
+    [class]="(controlForm()?.touched && fielError()) || msgError() ? 'border-error-1' : isBorder() ?  'border-1': 'border-none'"
+    [style]="{
+        'background':bgColor()
+    }"
+>
+    @if (controlForm()) {
+        <input
+            class="rounded-4"
+            [type]="type()"
+            [placeholder]="placeholder()"
+            (input)="onInputChange($event)"
+            [formControl]="controlForm()!"
+            [style]="{'background': bgColor()}"
+        >
+    } @else {
+        <input
+            class="rounded-4"
+            [type]="type()"
+            [placeholder]="placeholder()"
+            (input)="onInputChange($event)"
+            [style]="{'background': bgColor()}"
+        >
+    }
+
+    @if(iconPath()){
+        <span>
+            <img 
+                [src]="iconPath()" 
+                alt="icon-input">
+        </span>
+    }
+</div>
+
+@if((controlForm()?.touched && fielError()) || msgError()){
+    <span class="text-error">
+        {{ msgError() ?? fielError() }}
+    </span>
+}
+

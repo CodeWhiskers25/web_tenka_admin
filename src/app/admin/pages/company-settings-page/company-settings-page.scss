@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.company-settings {
+  max-width: var(--container-4xl);
+  margin: 0 auto;
+}
+
+.readonly-tag {
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+  border-radius: var(--radius);
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+  font-size: var(--text-sm);
+}
+
+.loading-wrapper {
+  min-height: calc(var(--spacing) * 40);
+}
+
+.settings-card {
+  box-shadow: var(--shadow-sm);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  margin-bottom: calc(var(--spacing) * 2);
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  color: var(--color-neutral);
+}
+
+.field-value {
+  font-size: var(--text-base);
+  color: var(--color-base-content);
+}
+
+.switch-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+// La utilidad global no provee justify-end; se define a nivel de componente
+.justify-end {
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

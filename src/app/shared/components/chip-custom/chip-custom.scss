@@ -1,0 +1,17 @@
+:host {
+    display: inline-block;
+
+    ::ng-deep .chip-button {
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius);
+        padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+    }
+}
+
+:host(.chip-disabled) {
+    opacity: 0.6;
+
+    ::ng-deep .chip-button {
+        cursor: not-allowed;
+    }
+}

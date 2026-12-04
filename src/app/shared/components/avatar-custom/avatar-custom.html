@@ -1,0 +1,7 @@
+<img
+  class="avatar"
+  [src]="imgSrc() ?? fallback()"
+  [style]="{'width': size(), 'height': size()}"
+  alt="Avatar"
+  (error)="onError()"
+/>

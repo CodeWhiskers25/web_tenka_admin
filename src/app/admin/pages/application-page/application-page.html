@@ -1,0 +1,29 @@
+<div class="p-4">
+  <div class="flex items-center gap-3 mb-4">
+    <h2 class="flex-1">Aplicaciones</h2>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-wrapper">
+      <spinner-custom color="var(--color-primary)" />
+    </div>
+  }
+
+  <table-custom
+    [columns]="columns"
+    [data]="data()"
+    [paginate]="true"
+    [total]="total()"
+    [(page)]="page"
+    [(pageSize)]="pageSize"
+    (pageEvent)="onPageChange($event)"
+  >
+    <ng-template cellDef="isActive" let-value>
+      <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+    </ng-template>
+  </table-custom>
+
+  @if (!isLoading() && data().length === 0) {
+    <p class="empty-message">No se encontraron aplicaciones.</p>
+  }
+</div>

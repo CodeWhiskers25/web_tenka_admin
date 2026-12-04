@@ -1,0 +1,53 @@
+.assigner {
+    padding: calc(var(--spacing) * 4);
+    background-color: var(--color-base-100);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+.current-permissions,
+.types-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+
+    .label {
+        font-weight: 600;
+        color: var(--color-base-content);
+    }
+
+    .value {
+        color: var(--color-base-content);
+        opacity: 0.8;
+    }
+}
+
+.chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 2);
+}
+
+.loading-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--spacing) * 6) 0;
+}
+
+.empty-message,
+.error-message {
+    text-align: center;
+    font-size: var(--text-sm);
+    padding: calc(var(--spacing) * 6) 0;
+}
+
+.empty-message {
+    color: var(--color-base-content);
+    opacity: 0.6;
+}
+
+.error-message {
+    color: var(--color-error);
+}

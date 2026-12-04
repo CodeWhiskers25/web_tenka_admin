@@ -1,0 +1,32 @@
+/* utilitarios genéricos */
+.font-400 { font-weight: 400; }
+.font-500 { font-weight: 500; }
+.font-600 { font-weight: 600; }
+.font-700 { font-weight: 700; }
+.font-bold { font-weight: 700; }
+
+/* semánticos — usan las variables del theme */
+.title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-title); /* 600 */
+}
+
+.title-light {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-title-light); /* 500 */
+}
+
+.subtitle {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-subtitle); /* 500 */
+}
+
+.subtitle-light {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-subtitle-light); /* 400 */
+}
+
+.body-text {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-body); /* 400 */
+}

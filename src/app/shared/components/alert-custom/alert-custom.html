@@ -1,0 +1,7 @@
+<div 
+    [class.alert-success]="typeAlert() == 'SUCCESS'"
+    [class.alert-warning]="typeAlert() == 'WARNING'"
+    [class.alert-error]="typeAlert() == 'ERROR'"
+    class="p-2 alert rounded-4">
+    <span>{{text()}}</span>
+</div>

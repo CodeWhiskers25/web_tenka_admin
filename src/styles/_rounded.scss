@@ -1,0 +1,15 @@
+.rounded-none {
+    border-radius: 0;
+}
+
+.rounded-full {
+    border-radius: calc(infinity * 1px);
+}
+
+$max-rem-base: 20;
+
+@for $i from 1 through $max-rem-base {
+    .rounded-#{$i} {
+        border-radius: calc(var(--radius) * $i);
+    }
+}

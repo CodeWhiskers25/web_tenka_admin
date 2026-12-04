@@ -1,0 +1,154 @@
+@if (canRead()) {
+  <div class="p-4">
+    <div class="flex items-center gap-3 mb-4">
+      <h2 class="flex-1">Usuarios</h2>
+
+      <div class="search-box">
+        <input-custom
+          placeholder="Buscar por nombre, documento..."
+          (valueChange)="onSearch($event)"
+        />
+      </div>
+
+      <div class="flex-none">
+        <button-custom
+          addClass="btn-primary"
+          text="Nuevo empleado"
+          [isDisabled]="!canCreate()"
+          (buttonClick)="newEmployee()"
+        />
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading-wrapper">
+        <spinner-custom color="var(--color-primary)" />
+      </div>
+    }
+
+    <table-custom
+      [columns]="columns"
+      [data]="data()"
+      [paginate]="true"
+      [total]="total()"
+      [(page)]="page"
+      [(pageSize)]="pageSize"
+      (pageEvent)="onPageChange($event)"
+    >
+      <ng-template cellDef="isActive" let-value>
+        <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+      </ng-template>
+
+      <ng-template #actions let-row>
+        <div class="flex gap-1">
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-primary)"
+            iconSize="20px"
+            icon="icon-user"
+            title="Actualizar roles"
+            [isDisabled]="!canAssignRoles()"
+            (buttonClick)="openAssignRoles(row)"
+          />
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-primary)"
+            iconSize="20px"
+            icon="icon-transfer"
+            title="Transferir"
+            [isDisabled]="!canTransfer()"
+            (buttonClick)="openTransfer(row)"
+          />
+        </div>
+      </ng-template>
+    </table-custom>
+
+    @if (!isLoading() && data().length === 0) {
+      <p class="empty-message">No se encontraron empleados.</p>
+    }
+  </div>
+
+  @if (showCreate()) {
+    <div class="modal-overlay" (click)="onCreateCancel()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="flex items-center mb-4">
+          <h3 class="flex-1">Nuevo empleado</h3>
+          <button-custom
+            typeButton="button"
+            addClass="modal-close"
+            bgColor="transparent"
+            textColor="var(--color-base-content)"
+            text="✕"
+            (buttonClick)="onCreateCancel()"
+          />
+        </div>
+
+        <app-form-employee
+          [companyId]="companyId()"
+          [roles]="assignableRoles()"
+          [isLoadingRoles]="isLoadingRoles()"
+          (saved)="onEmployeeCreated()"
+          (cancel)="onCreateCancel()"
+        />
+      </div>
+    </div>
+  }
+
+  @if (showTransfer()) {
+    <app-transfer-employee
+      [companyId]="companyId()"
+      [employee]="selectedEmployee()"
+      (transferred)="onTransferred()"
+      (cancel)="onTransferCancel()"
+    />
+  }
+
+  @if (showAssignRoles()) {
+    <div class="modal-overlay" (click)="onAssignRolesCancel()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="flex items-center mb-4">
+          <h3 class="flex-1">Actualizar roles a {{ selectedEmployee()?.fullName }}</h3>
+          <button-custom
+            typeButton="button"
+            addClass="modal-close"
+            bgColor="transparent"
+            textColor="var(--color-base-content)"
+            text="✕"
+            (buttonClick)="onAssignRolesCancel()"
+          />
+        </div>
+
+        <div class="current-roles mb-4">
+          <span>Roles actuales: </span>
+          <span>{{ selectedEmployee()?.roleNames || 'Sin roles asignados' }}</span>
+        </div>
+
+        <app-role-selector
+          [roles]="assignableRoles()"
+          [isLoading]="isLoadingRoles()"
+          hint="Los roles activos son los que tiene asignados. Ajusta la selección para actualizarlos."
+          [selected]="selectedRoleIds()"
+          (selectedChange)="onAssignRolesChange($event)"
+        />
+
+        <div class="flex gap-2 justify-end mt-4">
+          <button-custom
+            text="Cancelar"
+            bgColor="#e8488a"
+            typeButton="button"
+            [isDisabled]="isAssigning()"
+            (buttonClick)="onAssignRolesCancel()"
+          />
+          <button-custom
+            text="Actualizar"
+            addClass="btn-primary"
+            typeButton="button"
+            [isLoading]="isAssigning()"
+            [isDisabled]="!canAssignRoles() || selectedRoleIds().length === 0 || isAssigning()"
+            (buttonClick)="onAssignRoles()"
+          />
+        </div>
+      </div>
+    </div>
+  }
+}

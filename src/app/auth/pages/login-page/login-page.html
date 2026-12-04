@@ -1,0 +1,22 @@
+
+<h2 class="text-primary text-center my-5">
+    Autenticación
+</h2>
+
+<form class="flex flex-col gap-2" [formGroup]="loginForm" (submit)="onSubmit()">
+    <label class="mb-2">Nombre de usuario</label>
+    <input-custom 
+        [controlForm]="this.loginForm.controls['userName']"
+        class="mb-3"/>
+
+    <label class="mb-2">Contraseña</label>
+    <input-custom
+        [controlForm]="this.loginForm.controls['password']"
+        class="mb-3" type="password"/>
+
+    <button-custom 
+        [isLoading]="this.loading()"
+        typeButton="submit"
+        addClass="btn-primary" 
+        text="Login"/>
+</form>

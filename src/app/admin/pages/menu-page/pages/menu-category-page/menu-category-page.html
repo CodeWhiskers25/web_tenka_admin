@@ -1,0 +1,27 @@
+<div class="p-4">
+  <div class="flex items-center gap-3 mb-4">
+    <button-custom
+      bgColor="transparent"
+      iconColor="var(--color-base-content)"
+      icon="icon-chevron-left"
+      iconSize="20px"
+      (buttonClick)="goBack()"
+    />
+    <h2 class="flex-1">Categorías del menú</h2>
+  </div>
+
+  <table-custom
+    [columns]="columns"
+    [data]="data()"
+    [paginate]="true"
+    [total]="total()"
+    [(page)]="page"
+    [(pageSize)]="pageSize"
+    actionsPosition="start"
+    (pageEvent)="onPageChange($event)"
+  >
+    <ng-template cellDef="isActive" let-value>
+      <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+    </ng-template>
+  </table-custom>
+</div>

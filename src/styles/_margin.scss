@@ -1,0 +1,60 @@
+
+$max-rem-base: 20;
+
+@for $i from 1 through $max-rem-base {
+    .m-#{$i} {
+        margin: calc(var(--spacing) * $i);
+    }
+
+    .my-#{$i} {
+        margin-top: calc(var(--spacing) * $i);
+        margin-bottom: calc(var(--spacing) * $i);
+    }
+
+    .mt-#{$i} {
+        margin-top: calc(var(--spacing) * $i);
+    }
+
+    .mb-#{$i} {
+        margin-bottom: calc(var(--spacing) * $i);
+    }    
+
+    .mx-#{$i} {
+        margin-left: calc(var(--spacing) * $i);
+        margin-right: calc(var(--spacing) * $i);
+    }
+
+    .ml-#{$i} {
+        margin-left: calc(var(--spacing) * $i);
+    }
+
+    .mr-#{$i} {
+        margin-right: calc(var(--spacing) * $i);
+    }
+}
+
+.my-auto {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.mt-auto {
+    margin-top: auto;
+}
+
+.mb-auto {
+    margin-bottom: auto;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ml-auto {
+    margin-left: auto;
+}
+
+.mr-auto {
+    margin-right: auto;
+}

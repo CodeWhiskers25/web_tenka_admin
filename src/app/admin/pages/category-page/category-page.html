@@ -1,0 +1,182 @@
+<div class="p-4">
+  <div class="flex items-center mb-4">
+    <h2 class="flex-1">Categorías</h2>
+    @if (canCreate()) {
+      <div class="flex-none">
+        <button-custom addClass="btn-primary" text="Nueva Categoría" (buttonClick)="newCategory()" />
+      </div>
+    }
+  </div>
+
+  <table-custom
+    [columns]="columns"
+    [data]="data()"
+    [paginate]="true"
+    [total]="total()"
+    [(page)]="page"
+    [(pageSize)]="pageSize"
+    actionsPosition="end"
+    (pageEvent)="onPageChange($event)"
+  >
+    <ng-template cellDef="isActive" let-value>
+      <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+    </ng-template>
+
+    <ng-template cellDef="clonedFromId" let-row="row">
+      @if (isCloned(row)) {
+        <badge-custom [value]="true" trueText="Clonado" />
+      }
+    </ng-template>
+
+    <ng-template #actions let-row>
+      @if (canClone()) {
+        <button-custom
+          addClass="btn-primary"
+          text="Enviar a sucursal"
+          title="Enviar a sucursal"
+          (buttonClick)="openClone(row)"
+        />
+      }
+      @if (canUpdate()) {
+        <div class="flex gap-1">
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-secondary)"
+            iconSize="20px"
+            icon="icon-edit"
+            (buttonClick)="editCategory(row)"
+          />
+          <button-custom
+            bgColor="transparent"
+            [iconColor]="row.isActive ? 'var(--color-success)' : 'var(--color-neutral)'"
+            iconSize="20px"
+            icon="icon-toggle-active"
+            [title]="row.isActive ? 'Inactivar' : 'Activar'"
+            (buttonClick)="toggleActive(row)"
+          />
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-error)"
+            iconSize="20px"
+            icon="icon-trash"
+            title="Eliminar"
+            (buttonClick)="deleteCategory(row)"
+          />
+        </div>
+      }
+    </ng-template>
+  </table-custom>
+</div>
+
+@if (companyId(); as activeCompanyId) {
+  <app-catalog-clone-panel
+    kind="category"
+    [companyId]="activeCompanyId"
+    (listChanged)="loadCategories(page(), pageSize())"
+  />
+}
+
+@if (showModal()) {
+  <div class="modal-overlay" (click)="onCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">
+          @if (isEditMode) { Editar Categoría }
+          @else if (modalStep() === 2) { Foto de categoría }
+          @else { Nueva Categoría }
+        </h3>
+        @if (!isEditMode) {
+          <span style="font-size: var(--text-sm); opacity: 0.5; margin-right: 0.5rem;">
+            {{ modalStep() }} / 2
+          </span>
+        }
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="onCancel()"
+        />
+      </div>
+
+      @if (modalStep() === 1) {
+        <form [formGroup]="form" (submit)="onSubmit()" class="flex flex-col gap-3">
+
+          @if (isEditMode) {
+            <div class="flex justify-center mb-2">
+              <upload-file-custom
+                [imageUrl]="imageUrl()"
+                fallbackUrl="/logo.png"
+                (fileSelected)="onFileSelected($event)"
+              />
+            </div>
+          }
+
+          <div class="flex flex-col gap-1">
+            <label>Nombre <span class="text-error">*</span></label>
+            <input-custom [controlForm]="form.controls['name']" placeholder="Ej: Hamburguesas" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label>Descripción</label>
+            <input-custom [controlForm]="form.controls['description']" placeholder="Descripción de la categoría" />
+          </div>
+
+          @if (isEditMode) {
+            <div class="flex items-center gap-2">
+              <switch-custom
+                label="Activo"
+                [checked]="!!form.controls['isActive'].value"
+                (checkedChange)="form.controls['isActive'].setValue($event)"
+              />
+            </div>
+          }
+
+          <div class="flex gap-2 justify-end mt-2">
+            <div class="flex-none">
+              <button-custom text="Cancelar" bgColor="#e8488a" (buttonClick)="onCancel()" />
+            </div>
+            <div class="flex-none">
+              <button-custom
+                [text]="isEditMode ? 'Actualizar' : 'Crear categoría'"
+                addClass="btn-primary"
+                typeButton="submit"
+                [isLoading]="isLoading() || isUploading()"
+              />
+            </div>
+          </div>
+
+        </form>
+      }
+
+      @if (modalStep() === 2) {
+        <div class="flex flex-col items-center gap-4">
+
+          <upload-file-custom
+            fallbackUrl="/logo.png"
+            (fileSelected)="onFileSelected($event)"
+          />
+
+          <div class="flex gap-2 justify-end w-full mt-2">
+            <div class="flex-none">
+              <button-custom text="Omitir" bgColor="var(--color-neutral)" (buttonClick)="onSkipPhoto()" />
+            </div>
+            <div class="flex-none">
+              <button-custom
+                text="Subir foto"
+                addClass="btn-primary"
+                [isDisabled]="!selectedFile()"
+                [isLoading]="isUploading()"
+                (buttonClick)="onUploadPhoto()"
+              />
+            </div>
+          </div>
+
+        </div>
+      }
+
+    </div>
+  </div>
+}

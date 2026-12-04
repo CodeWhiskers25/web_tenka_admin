@@ -1,0 +1,24 @@
+<modal-custom
+    typeAlert="SUCCESS"
+    [msg]="description().message"
+    [textCloseButton]="texts.closeButton"
+    [textOkButton]="canActivate() ? texts.activateButton : null"
+    [okDisabled]="isActivating()"
+    [okLoading]="isActivating()"
+    (buttonOkClick)="activate()"
+    (buttonCloseClick)="dismissed.emit()">
+    <div class="notice-content flex flex-col gap-2">
+        @for (note of description().notes; track note) {
+            <p class="notice-note text-center">{{ note }}</p>
+        }
+        @if (showImageNotice()) {
+            <alert-custom typeAlert="WARNING" [text]="texts.missingImage" />
+        }
+        @if (isActivated()) {
+            <alert-custom typeAlert="SUCCESS" [text]="texts.activated" />
+        }
+        @if (activationFailed()) {
+            <alert-custom typeAlert="ERROR" [text]="texts.activationFailed" />
+        }
+    </div>
+</modal-custom>

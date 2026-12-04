@@ -1,0 +1,19 @@
+@for (item of selectorItems(); track item.id) {
+    <app-branch-selector
+        [kind]="kind()"
+        [source]="item"
+        [companyId]="companyId()"
+        (cloned)="onCloned($event)"
+        (staleItem)="onStaleItem()"
+        (closed)="closeSelector()"
+    />
+}
+
+@if (cloneResult(); as result) {
+    <app-clone-result-notice
+        [result]="result"
+        [canUpdate]="canUpdate()"
+        [showImageNotice]="showImageNotice()"
+        (dismissed)="dismissNotice()"
+    />
+}

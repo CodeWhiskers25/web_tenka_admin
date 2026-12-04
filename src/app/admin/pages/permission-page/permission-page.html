@@ -1,0 +1,105 @@
+@if (canRead()) {
+  <div class="p-4">
+    <div class="flex items-center gap-3 mb-4">
+      <h2 class="flex-1">Permisos</h2>
+
+      <div class="search-box">
+        <input-custom
+          placeholder="Buscar por nombre, documento..."
+          (valueChange)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    @if (isLoadingUsers()) {
+      <div class="loading-wrapper">
+        <spinner-custom color="var(--color-primary)" />
+      </div>
+    }
+
+    <table-custom
+      [columns]="columns"
+      [data]="users()"
+      [paginate]="true"
+      [total]="total()"
+      [(page)]="page"
+      [(pageSize)]="pageSize"
+      (pageEvent)="onPageChange($event)"
+    >
+      <ng-template #actions let-row>
+        <div class="flex items-center gap-1">
+          <button-custom
+            addClass="btn-primary"
+            text="Asignar roles"
+            [isDisabled]="!canAssign()"
+            (buttonClick)="selectUser(row.authId)"
+          />
+        </div>
+      </ng-template>
+    </table-custom>
+
+    @if (!isLoadingUsers() && users().length === 0) {
+      <p class="empty-message">No se encontraron usuarios.</p>
+    }
+  </div>
+
+  @if (selectedAuthId() !== null) {
+    <div class="assign-panel">
+      <div class="flex items-center gap-3 mb-4">
+        <h3 class="flex-1">
+          Asignar roles a {{ selectedEmployee()?.fullName }}
+        </h3>
+        <button-custom
+          typeButton="button"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="Cancelar"
+          (buttonClick)="clearSelection()"
+        />
+      </div>
+
+      <div class="current-roles mb-4">
+        <span class="label">Roles actuales:</span>
+        <span class="value">
+          {{ selectedEmployee()?.roleNames || 'Sin roles asignados' }}
+        </span>
+      </div>
+
+      @if (userLevel() === null) {
+        <p class="empty-message">
+          No se puede determinar tu nivel para asignar roles.
+        </p>
+      } @else if (assignableRoles().length === 0) {
+        <p class="empty-message">No hay roles asignables disponibles.</p>
+      } @else {
+        <div class="roles-grid mb-4">
+          @for (role of assignableRoles(); track role.id) {
+            <chip-custom
+              [text]="role.name + ' (nivel ' + role.level + ')'"
+              [selected]="isSelected(role.id)"
+              (chipClick)="toggleRole(role.id)"
+            />
+          }
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button-custom
+            addClass="btn-primary"
+            text="Asignar"
+            [isDisabled]="!canAssign() || !isValidAssignment()"
+            [isLoading]="isAssigning()"
+            (buttonClick)="onAssign()"
+          />
+          <button-custom
+            typeButton="button"
+            bgColor="transparent"
+            textColor="var(--color-base-content)"
+            text="Cancelar"
+            [isDisabled]="isAssigning()"
+            (buttonClick)="clearSelection()"
+          />
+        </div>
+      }
+    </div>
+  }
+}

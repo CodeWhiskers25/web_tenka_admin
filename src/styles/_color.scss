@@ -1,0 +1,111 @@
+//BACKGROUND
+
+.bg-content {
+    background-color: var(--color-base-content);
+}
+
+.bg-transparent {
+    background-color: transparent;
+}
+
+.bg-black {
+    background-color: #000;
+}
+
+.bg-white {
+    background-color: #fff;
+}
+
+.bg-100 {
+    background-color: var(--color-base-100);
+}
+
+.bg-200 {
+    background-color: var(--color-base-200);
+}
+
+.bg-300 {
+    background-color: var(--color-base-300);
+}
+
+//TEXT
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-secondary {
+    color: var(--color-secondary);
+}
+
+.text-info {
+    color: var(--color-info);
+}
+
+.text-success {
+    color: var(--color-success);
+}
+
+.text-warning {
+    color: var(--color-warning);
+}
+
+.text-error {
+    color: var(--color-error);
+}
+
+//BORDER
+
+.border-info {
+    border-color: var(--color-info);
+}
+
+.border-success {
+    border-color: var(--color-success);
+}
+
+.border-warning {
+    border-color: var(--color-warning);
+}
+
+.border-error {
+    border-color: var(--color-error);
+}
+
+//button
+
+.btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: var(--color-secondary);
+}
+
+.btn-menu {
+    background: transparent;
+    color: var(--color-base-content);
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.btn-menu:hover {
+    background: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+
+.btn-info {
+    background: var(--color-info);
+}
+
+.btn-success {
+    background: var(--color-success);
+}
+
+.btn-warning {
+    background: var(--color-warning);
+}
+
+.btn-error {
+    background: var(--color-error);
+}

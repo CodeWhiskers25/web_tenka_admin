@@ -1,0 +1,283 @@
+<div class="p-4 company-settings">
+
+  <div class="flex items-center gap-3 mb-4">
+    <h2 class="flex-1 title">Configuración</h2>
+    @if (!canUpdate()) {
+      <span class="readonly-tag body-text">Solo lectura</span>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-wrapper flex items-center justify-center">
+      <spinner-custom color="var(--color-primary)" />
+    </div>
+  } @else {
+
+    @if (notFound()) {
+      <div class="mb-4">
+        <alert-custom
+          typeAlert="WARNING"
+          text="No existe configuración para la compañía activa."
+        />
+      </div>
+    }
+
+    @if (loadError()) {
+      <div class="mb-4">
+        <alert-custom typeAlert="ERROR" [text]="loadError()!" />
+      </div>
+    }
+
+    @if (settings() && !notFound()) {
+      <section class="settings-card bg-white rounded-4 p-4 mb-4">
+        <h3 class="subtitle mb-3">Horario</h3>
+
+        @if (canUpdate()) {
+          <form [formGroup]="scheduleForm" (ngSubmit)="saveSchedule()">
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label body-text">Hora de apertura</label>
+                <input-custom
+                  type="time"
+                  [controlForm]="scheduleForm.controls.openingTime"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label body-text">Hora de cierre</label>
+                <input-custom
+                  type="time"
+                  [controlForm]="scheduleForm.controls.closingTime"
+                />
+              </div>
+            </div>
+
+            @if (scheduleForm.touched && scheduleForm.hasError('openingBeforeClosing')) {
+              <span class="text-error body-text">
+                La hora de apertura debe ser anterior a la hora de cierre.
+              </span>
+            }
+
+            @if (scheduleMessage()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="SUCCESS" [text]="scheduleMessage()!" />
+              </div>
+            }
+            @if (scheduleError()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="ERROR" [text]="scheduleError()!" />
+              </div>
+            }
+
+            <div class="flex justify-end mt-3">
+              <button-custom
+                typeButton="submit"
+                addClass="btn-primary"
+                text="Guardar horario"
+                [isLoading]="savingSchedule()"
+                [isDisabled]="savingSchedule()"
+                (buttonClick)="saveSchedule()"
+              />
+            </div>
+          </form>
+        } @else {
+          <div class="field-grid">
+            <div class="field">
+              <span class="field-label body-text">Hora de apertura</span>
+              <span class="field-value body-text">
+                {{ settings()?.openingTime || 'No definido' }}
+              </span>
+            </div>
+            <div class="field">
+              <span class="field-label body-text">Hora de cierre</span>
+              <span class="field-value body-text">
+                {{ settings()?.closingTime || 'No definido' }}
+              </span>
+            </div>
+          </div>
+        }
+      </section>
+
+      <section class="settings-card bg-white rounded-4 p-4 mb-4">
+        <h3 class="subtitle mb-3">Entrega</h3>
+
+        @if (canUpdate()) {
+          <form [formGroup]="deliveryForm" (ngSubmit)="saveDelivery()">
+            <switch-custom
+              label="Entrega propia"
+              [checked]="deliveryForm.controls.ownDelivery.value ?? false"
+              (checkedChange)="deliveryForm.controls.ownDelivery.setValue($event)"
+              [isDisabled]="deliveryForm.disabled"
+            />
+
+            @if (deliveryMessage()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="SUCCESS" [text]="deliveryMessage()!" />
+              </div>
+            }
+            @if (deliveryError()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="ERROR" [text]="deliveryError()!" />
+              </div>
+            }
+
+            <div class="flex justify-end mt-3">
+              <button-custom
+                typeButton="submit"
+                addClass="btn-primary"
+                text="Guardar entrega"
+                [isLoading]="savingDelivery()"
+                [isDisabled]="savingDelivery()"
+                (buttonClick)="saveDelivery()"
+              />
+            </div>
+          </form>
+        } @else {
+          <div class="field">
+            <span class="field-label body-text">Entrega propia</span>
+            <span class="field-value body-text">
+              {{ settings()?.ownDelivery ? 'Sí' : 'No' }}
+            </span>
+          </div>
+        }
+      </section>
+
+      <section class="settings-card bg-white rounded-4 p-4 mb-4">
+        <h3 class="subtitle mb-3">Moneda</h3>
+
+        @if (canUpdate()) {
+          <form [formGroup]="currencyForm" (ngSubmit)="saveCurrency()">
+            <div class="field">
+              <label class="field-label body-text">Moneda</label>
+              <select-custom
+                placeholder="Selecciona una moneda"
+                [options]="currencyOptions"
+                [controlForm]="currencyForm.controls.currency"
+              />
+            </div>
+
+            @if (currencyMessage()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="SUCCESS" [text]="currencyMessage()!" />
+              </div>
+            }
+            @if (currencyError()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="ERROR" [text]="currencyError()!" />
+              </div>
+            }
+
+            <div class="flex justify-end mt-3">
+              <button-custom
+                typeButton="submit"
+                addClass="btn-primary"
+                text="Guardar moneda"
+                [isLoading]="savingCurrency()"
+                [isDisabled]="savingCurrency()"
+                (buttonClick)="saveCurrency()"
+              />
+            </div>
+          </form>
+        } @else {
+          <div class="field">
+            <span class="field-label body-text">Código de moneda</span>
+            <span class="field-value body-text">
+              {{ settings()?.currency || 'No definido' }}
+            </span>
+          </div>
+        }
+      </section>
+
+      <section class="settings-card bg-white rounded-4 p-4 mb-4">
+        <h3 class="subtitle mb-3">Facturación</h3>
+
+        @if (canUpdate()) {
+          <form [formGroup]="invoiceForm" (ngSubmit)="saveInvoice()">
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label body-text">Tamaño de papel</label>
+                <select-custom
+                  placeholder="Selecciona un tamaño"
+                  [options]="paperSizeOptions"
+                  [controlForm]="invoiceForm.controls.paperSize"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label body-text">Texto de pie de página</label>
+                <input-custom
+                  type="text"
+                  placeholder="Gracias por su compra"
+                  [controlForm]="invoiceForm.controls.footerText"
+                />
+              </div>
+            </div>
+
+            <div class="switch-group mt-2">
+              <switch-custom
+                label="Mostrar logo"
+                [checked]="invoiceForm.controls.showLogo.value ?? false"
+                (checkedChange)="invoiceForm.controls.showLogo.setValue($event)"
+                [isDisabled]="invoiceForm.disabled"
+              />
+              <switch-custom
+                label="Mostrar detalle de impuestos"
+                [checked]="invoiceForm.controls.showTaxDetails.value ?? false"
+                (checkedChange)="invoiceForm.controls.showTaxDetails.setValue($event)"
+                [isDisabled]="invoiceForm.disabled"
+              />
+            </div>
+
+            @if (invoiceMessage()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="SUCCESS" [text]="invoiceMessage()!" />
+              </div>
+            }
+            @if (invoiceError()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="ERROR" [text]="invoiceError()!" />
+              </div>
+            }
+
+            <div class="flex justify-end mt-3">
+              <button-custom
+                typeButton="submit"
+                addClass="btn-primary"
+                text="Guardar facturación"
+                [isLoading]="savingInvoice()"
+                [isDisabled]="savingInvoice()"
+                (buttonClick)="saveInvoice()"
+              />
+            </div>
+          </form>
+        } @else {
+          <div class="field-grid">
+            <div class="field">
+              <span class="field-label body-text">Tamaño de papel</span>
+              <span class="field-value body-text">
+                {{ settings()?.invoiceConfig?.paperSize || 'No definido' }}
+              </span>
+            </div>
+            <div class="field">
+              <span class="field-label body-text">Texto de pie de página</span>
+              <span class="field-value body-text">
+                {{ settings()?.invoiceConfig?.footerText || 'No definido' }}
+              </span>
+            </div>
+            <div class="field">
+              <span class="field-label body-text">Mostrar logo</span>
+              <span class="field-value body-text">
+                {{ settings()?.invoiceConfig?.showLogo ? 'Sí' : 'No' }}
+              </span>
+            </div>
+            <div class="field">
+              <span class="field-label body-text">Mostrar detalle de impuestos</span>
+              <span class="field-value body-text">
+                {{ settings()?.invoiceConfig?.showTaxDetails ? 'Sí' : 'No' }}
+              </span>
+            </div>
+          </div>
+        }
+      </section>
+
+    }
+  }
+</div>

@@ -1,0 +1,32 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background-color: oklab(55.1% -0.00265162 -0.0268695 / 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-content {
+    background-color: var(--color-base-100);
+    border-radius: calc(var(--radius) * 4);
+    box-shadow: var(--shadow-2xl);
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close {
+    border: none;
+    background: transparent;
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0.5;
+    line-height: 1;
+
+    &:hover { opacity: 1; }
+}

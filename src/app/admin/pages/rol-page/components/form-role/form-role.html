@@ -1,0 +1,32 @@
+<form [formGroup]="form" (submit)="onSubmit()" class="flex flex-col gap-3">
+
+  <div class="flex flex-col gap-1">
+    <label>Nombre</label>
+    <input-custom [controlForm]="getControl('name')" placeholder="Nombre del rol" />
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label>Nivel</label>
+    <input-custom [controlForm]="getControl('level')" type="number" placeholder="Nivel (0 a 100)" />
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label>Descripción</label>
+    <input-custom [controlForm]="getControl('description')" placeholder="Descripción del rol" />
+  </div>
+
+  <div class="flex gap-2 justify-end mt-2">
+    <div class="flex-none">
+      <button-custom text="Cancelar" bgColor="#e8488a" (buttonClick)="onCancel()" />
+    </div>
+    <div class="flex-none">
+      <button-custom
+        [text]="isEditMode() ? 'Actualizar' : 'Guardar'"
+        addClass="btn-primary"
+        typeButton="submit"
+        [isLoading]="isLoading()"
+      />
+    </div>
+  </div>
+
+</form>

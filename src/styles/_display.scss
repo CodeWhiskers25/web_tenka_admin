@@ -1,0 +1,42 @@
+.block {
+    display: block;
+}
+
+.hidden {
+    display: none;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-auto {
+    flex: 1 1 auto;
+}
+
+.flex-none {
+    flex: none;
+}
+
+.flex-initial {
+    flex: 0 1 auto;
+}
+
+
+$max-rem-base: 20;
+
+@for $i from 1 through $max-rem-base {
+    .gap-#{$i} {
+        gap: calc(var(--spacing) * $i);
+    }
+}
+
+@for $i from 1 through $max-rem-base {
+    .flex-#{$i} {
+        flex: $i;
+    }
+}

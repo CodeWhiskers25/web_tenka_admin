@@ -1,0 +1,35 @@
+<form [formGroup]="form" (submit)="onConfirm()" class="flex flex-col gap-3">
+
+  <div class="flex flex-col gap-1">
+    <label>Compañía destino <span class="text-error">*</span></label>
+    <select-paginated-custom
+      [controlForm]="getControl('newCompanyId')"
+      [options]="options()"
+      [hasMore]="hasMore()"
+      [isLoading]="isLoading()"
+      (loadMore)="onLoadMore()"
+      placeholder="Seleccionar compañía destino..."
+    />
+  </div>
+
+  <div class="flex gap-2 justify-end mt-2">
+    <div class="flex-none">
+      <button-custom
+        text="Cancelar"
+        bgColor="#e8488a"
+        typeButton="button"
+        (buttonClick)="onCancel()"
+      />
+    </div>
+    <div class="flex-none">
+      <button-custom
+        text="Transferir"
+        addClass="btn-primary"
+        typeButton="submit"
+        [isDisabled]="!canConfirm()"
+        [isLoading]="isSubmitting()"
+      />
+    </div>
+  </div>
+
+</form>

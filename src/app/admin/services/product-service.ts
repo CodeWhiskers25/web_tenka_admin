@@ -1,0 +1,98 @@
+import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { catchError, map, Observable, of, timeout } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { buildPagedParams } from '../../shared/utils/http-params.utils';
+import { omitAppliesToBranches } from '../../shared/utils/omit-applies-to-branches.util';
+import { withCompanyId } from '../../shared/utils/with-company-id.util';
+import { cloneCatalogItem } from '../../shared/utils/clone-catalog-item.util';
+import { HANDLE_ERROR_LOCALLY } from '../../shared/tokens/handle-error-locally.token';
+import { normalizeCollectionClonedFromId } from '../utils/normalize-collection-cloned-from-id.util';
+import { FileUploadService } from '../../shared/services/file-upload.service';
+import { Product } from '../interfaces/product.interface';
+import { ProductResponse } from '../interfaces/product-response.interface';
+import { CreateProductBody } from '../interfaces/create-product-body.interface';
+import { UpdateProductBody } from '../interfaces/update-product-body.interface';
+import { AddComponentBody } from '../interfaces/add-component-body.interface';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ProductService {
+  private http = inject(HttpClient);
+  private baseUrl = environment.baseUrl;
+  private fileUploadService = inject(FileUploadService);
+
+  getProducts(
+    companyId: number | null | undefined,
+    page: number = 1,
+    limit: number = 10,
+    search: string = '',
+    unitMeasure: string = '',
+    isActive?: boolean,
+    all: boolean = false,
+    categoryId?: number
+  ): Observable<ProductResponse> {
+    let params = buildPagedParams(page, limit, search);
+
+    if (unitMeasure)          params = params.set('unitMeasure', unitMeasure);
+    if (isActive !== undefined) params = params.set('isActive', String(isActive));
+    if (all)                  params = params.set('all', 'true');
+    if (categoryId)           params = params.set('categoryId', String(categoryId));
+
+    return withCompanyId(companyId, (id) =>
+      this.http
+        .get<ProductResponse>(`${this.baseUrl}/product/${id}`, { params })
+        .pipe(map((resp) => normalizeCollectionClonedFromId(resp, 'products'))),
+    );
+  }
+
+  createProduct(companyId: number | null | undefined, body: CreateProductBody): Observable<Product> {
+    return withCompanyId(companyId, (id) =>
+      this.http.post<Product>(`${this.baseUrl}/product/${id}`, omitAppliesToBranches(body)),
+    );
+  }
+
+  updateProduct(companyId: number | null | undefined, productId: number, body: Partial<UpdateProductBody>): Observable<Product> {
+    return withCompanyId(companyId, (id) =>
+      this.http.put<Product>(`${this.baseUrl}/product/${id}/${productId}`, omitAppliesToBranches(body)),
+    );
+  }
+
+  deleteProduct(companyId: number | null | undefined, productId: number): Observable<void> {
+    return withCompanyId(companyId, (id) =>
+      this.http.delete<void>(`${this.baseUrl}/product/${id}/${productId}`),
+    );
+  }
+
+  addComponent(companyId: number | null | undefined, body: AddComponentBody): Observable<void> {
+    return withCompanyId(companyId, (id) =>
+      this.http.post<void>(`${this.baseUrl}/product/${id}/component`, body),
+    );
+  }
+
+  uploadProductFile(companyId: number | null | undefined, productId: number, file: File): Observable<void> {
+    return withCompanyId(companyId, (id) => this.fileUploadService.upload(id, 'product', productId, file));
+  }
+
+  getProductFileUrl(companyId: number | null | undefined, productId: number): Observable<{ url: string }> {
+    return withCompanyId(companyId, (id) => this.fileUploadService.getUrl(id, 'product', productId));
+  }
+
+  cloneProduct(companyId: number | null | undefined, productId: number, targetCompanyId: number): Observable<Product> {
+    return withCompanyId(companyId, (id) =>
+      cloneCatalogItem<Product>(this.http, this.baseUrl, 'product', id, productId, targetCompanyId),
+    );
+  }
+
+  hasProductImage(companyId: number | null | undefined, productId: number): Observable<boolean | null> {
+    const context = new HttpContext().set(HANDLE_ERROR_LOCALLY, true);
+    return withCompanyId(companyId, (id) =>
+      this.fileUploadService.getUrl(id, 'product', productId, context).pipe(
+        timeout(10000),
+        map(() => true),
+        catchError((err) => of(err instanceof HttpErrorResponse && err.status === 404 ? false : null)),
+      ),
+    );
+  }
+}

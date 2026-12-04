@@ -1,0 +1,24 @@
+input {
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border: none;
+    outline: 0;
+    background: transparent !important;
+    color: var(--color-input-text);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+}
+
+input::placeholder {
+    color: var(--color-input-text);
+    opacity: 0.5;
+}
+
+/* neutraliza el fondo blanco del autofill del browser */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px var(--color-input) inset !important;
+    -webkit-text-fill-color: var(--color-input-text) !important;
+}

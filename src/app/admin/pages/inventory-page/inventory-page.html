@@ -1,0 +1,499 @@
+<div class="p-4">
+
+  <div class="tabs-bar">
+    <button-custom
+      typeButton="button"
+      [addClass]="activeTab() === 'inventory' ? 'tab-btn active' : 'tab-btn'"
+      bgColor="transparent"
+      textColor="var(--color-base-content)"
+      text="Inventario"
+      (buttonClick)="setTab('inventory')"
+    />
+    <button-custom
+      typeButton="button"
+      [addClass]="activeTab() === 'alerts' ? 'tab-btn active' : 'tab-btn'"
+      bgColor="transparent"
+      textColor="var(--color-base-content)"
+      text="Alertas de stock"
+      (buttonClick)="setTab('alerts')"
+    />
+    <button-custom
+      typeButton="button"
+      [addClass]="activeTab() === 'movements' ? 'tab-btn active' : 'tab-btn'"
+      bgColor="transparent"
+      textColor="var(--color-base-content)"
+      text="Historial de movimientos"
+      (buttonClick)="setTab('movements')"
+    />
+  </div>
+
+  @if (activeTab() === 'inventory') {
+    <div class="flex items-center gap-3 mb-4 flex-wrap">
+
+      <div class="search-field">
+        <input-custom placeholder="Buscar por nombre, código..." (valueChange)="onInvSearch($event)" />
+      </div>
+
+      <div class="filter-field">
+        <select-custom
+          [controlForm]="unitFilterControl"
+          placeholder="Todas las unidades"
+          [options]="unitOptions"
+          (valueChange)="onFilterUnit(toString($event))"
+        />
+      </div>
+
+      <div class="flex gap-2 flex-none">
+        <button-custom
+          typeButton="button"
+          [addClass]="filterActive() === undefined ? 'filter-btn active' : 'filter-btn'"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="Todos"
+          (buttonClick)="onFilterActive(undefined)"
+        />
+        <button-custom
+          typeButton="button"
+          [addClass]="filterActive() === true ? 'filter-btn active' : 'filter-btn'"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="Activos"
+          (buttonClick)="onFilterActive(true)"
+        />
+        <button-custom
+          typeButton="button"
+          [addClass]="filterActive() === false ? 'filter-btn active' : 'filter-btn'"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="Inactivos"
+          (buttonClick)="onFilterActive(false)"
+        />
+      </div>
+
+      @if (canCreate()) {
+        <div class="flex-none ml-auto">
+          <button-custom addClass="btn-primary" text="Nuevo registro" (buttonClick)="openCreateModal()" />
+        </div>
+      }
+    </div>
+
+    <table-custom
+      [columns]="inventoryColumns"
+      [data]="inventoryData()"
+      [paginate]="true"
+      [total]="inventoryTotal()"
+      [(page)]="inventoryPage"
+      [(pageSize)]="inventoryPageSize"
+      actionsPosition="end"
+      (pageEvent)="onInvPageChange($event)"
+    >
+      <ng-template cellDef="isActive" let-value>
+        <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+      </ng-template>
+
+      <ng-template cellDef="stock" let-value let-row="row">
+        <span [class.text-warning]="isLowStock(row)">
+          {{ value }}
+        </span>
+      </ng-template>
+
+      <ng-template #actions let-row>
+        <div class="flex gap-1">
+          @if (canCreate()) {
+            <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-primary)"
+              iconSize="20px"
+              icon="icon-plus"
+              title="Registrar movimiento"
+              (buttonClick)="openMovementModal(row)"
+            />
+          }
+          @if (canUpdate()) {
+            <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-secondary)"
+              iconSize="20px"
+              icon="icon-edit"
+              title="Editar"
+              (buttonClick)="openEditModal(row)"
+            />
+          }
+          @if (canDelete()) {
+            <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-error)"
+              iconSize="20px"
+              icon="icon-trash"
+              title="Eliminar"
+              (buttonClick)="openDeleteModal(row)"
+            />
+          }
+        </div>
+      </ng-template>
+    </table-custom>
+  }
+
+  @if (activeTab() === 'alerts') {
+    <div class="alert-banner mb-4">
+      <span class="alert-icon">⚠️</span>
+      Productos con stock igual o por debajo del mínimo configurado.
+    </div>
+
+    <table-custom
+      [columns]="inventoryColumns"
+      [data]="alertsData()"
+      [paginate]="true"
+      [total]="alertsTotal()"
+      [(page)]="alertsPage"
+      [(pageSize)]="alertsPageSize"
+      actionsPosition="end"
+      (pageEvent)="onAlertsPageChange($event)"
+    >
+      <ng-template cellDef="isActive" let-value>
+        <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+      </ng-template>
+
+      <ng-template cellDef="stock" let-value let-row="row">
+        <span class="text-warning font-semibold">{{ value }}</span>
+      </ng-template>
+
+      <ng-template #actions let-row>
+        <div class="flex gap-1">
+          @if (canCreate()) {
+            <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-primary)"
+              iconSize="20px"
+              icon="icon-plus"
+              title="Registrar movimiento"
+              (buttonClick)="openMovementModal(row)"
+            />
+          }
+          @if (canUpdate()) {
+            <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-secondary)"
+              iconSize="20px"
+              icon="icon-edit"
+              title="Editar"
+              (buttonClick)="openEditModal(row)"
+            />
+          }
+        </div>
+      </ng-template>
+    </table-custom>
+  }
+
+  @if (activeTab() === 'movements') {
+    <div class="flex items-center gap-3 mb-4 flex-wrap">
+
+      <div class="search-field">
+        <input-custom placeholder="Buscar por nombre, código..." (valueChange)="onMovSearch($event)" />
+      </div>
+
+      <div class="filter-field">
+        <select-custom
+          [controlForm]="movTypeFilterControl"
+          placeholder="Todos los tipos"
+          [options]="movTypeFilterOptions"
+          (valueChange)="onFilterMovType(toString($event))"
+        />
+      </div>
+
+      <div class="filter-field">
+        <select-custom
+          [controlForm]="reasonTypeFilterControl"
+          placeholder="Todas las razones"
+          [options]="reasonTypeFilterOptions"
+          (valueChange)="onFilterReasonType(toString($event))"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="filter-date-label">Desde</label>
+        <input type="date" class="filter-date" [max]="today" (change)="onMovDateFrom($any($event.target).value)" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="filter-date-label">Hasta</label>
+        <input type="date" class="filter-date" [max]="today" (change)="onMovDateTo($any($event.target).value)" />
+      </div>
+
+    </div>
+
+    <table-custom
+      [columns]="movementColumns"
+      [data]="movementsData()"
+      [paginate]="true"
+      [total]="movementsTotal()"
+      [(page)]="movementsPage"
+      [(pageSize)]="movementsPageSize"
+      (pageEvent)="onMovPageChange($event)"
+    >
+      <ng-template cellDef="type" let-value>
+        <span class="mov-badge" [style.background]="movTypeColor(value)" [style.color]="'#fff'">
+          {{ movTypeLabel(value) }}
+        </span>
+      </ng-template>
+
+      <ng-template cellDef="reasonType" let-value>
+        <span class="reason-badge">{{ reasonTypeLabel(value) }}</span>
+      </ng-template>
+    </table-custom>
+  }
+
+</div>
+
+@if (showCreateModal()) {
+  <div class="modal-overlay" (click)="closeAll()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">Nuevo registro de inventario</h3>
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="closeAll()"
+        />
+      </div>
+
+      <form [formGroup]="createForm" (submit)="onCreateSubmit()" class="flex flex-col gap-3">
+
+        <div class="flex flex-col gap-1">
+          <label>Producto <span class="text-error">*</span></label>
+          <select-paginated-custom
+            [controlForm]="createForm.controls['productId']"
+            placeholder="Seleccionar producto..."
+            [options]="productOptions()"
+            [hasMore]="productsHasMore()"
+            [isLoading]="productsLoading()"
+            (loadMore)="onLoadMoreProducts()"
+          />
+        </div>
+
+        <div class="flex gap-4">
+          <div class="flex flex-col flex-1 gap-1">
+            <label>Stock inicial <span class="text-error">*</span></label>
+            <input-custom
+              [controlForm]="createForm.controls['stock']"
+              type="number"
+              placeholder="0"
+            />
+          </div>
+          <div class="flex flex-col flex-1 gap-1">
+            <label>Stock mínimo <span class="text-error">*</span></label>
+            <input-custom
+              [controlForm]="createForm.controls['minStock']"
+              type="number"
+              placeholder="0"
+            />
+          </div>
+        </div>
+
+        <div class="flex gap-2 justify-end mt-2">
+          <div class="flex-none">
+            <button-custom text="Cancelar" bgColor="#e8488a" typeButton="button" (buttonClick)="closeAll()" />
+          </div>
+          <div class="flex-none">
+            <button-custom
+              text="Registrar"
+              addClass="btn-primary"
+              typeButton="submit"
+              [isLoading]="isLoading()"
+            />
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+}
+
+@if (showMovementModal()) {
+  <div class="modal-overlay" (click)="closeAll()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">Registrar movimiento</h3>
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="closeAll()"
+        />
+      </div>
+
+      @if (selectedItem()) {
+        <div class="product-info-card mb-4">
+          <span class="product-info-code">{{ selectedItem()!.product.code }}</span>
+          <span class="product-info-name">{{ selectedItem()!.product.name }}</span>
+          <span class="product-info-stock">
+            Stock actual: <strong>{{ selectedItem()!.stock }} {{ selectedItem()!.product.unitMeasure }}</strong>
+          </span>
+        </div>
+      }
+
+      <form [formGroup]="movementForm" (submit)="onMovementSubmit()" class="flex flex-col gap-3">
+
+        <div class="flex gap-4">
+          <div class="flex flex-col flex-1 gap-1">
+            <label>Tipo <span class="text-error">*</span></label>
+            <select-custom
+              [controlForm]="$any(movementForm.controls['type'])"
+              placeholder="Seleccionar tipo..."
+              [options]="movTypeOptions"
+            />
+          </div>
+          <div class="flex flex-col flex-1 gap-1">
+            <label>Razón <span class="text-error">*</span></label>
+            <select-custom
+              [controlForm]="$any(movementForm.controls['reasonType'])"
+              placeholder="Seleccionar razón..."
+              [options]="reasonTypeOptions"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label>Cantidad <span class="text-error">*</span></label>
+          <input-custom
+            [controlForm]="movementForm.controls['quantity']"
+            type="number"
+            placeholder="0.00"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label>Descripción <span class="text-error">*</span></label>
+          <input-custom
+            [controlForm]="movementForm.controls['reason']"
+            placeholder="Ej: Compra semanal proveedor X"
+          />
+        </div>
+
+        <div class="flex gap-2 justify-end mt-2">
+          <div class="flex-none">
+            <button-custom text="Cancelar" bgColor="#e8488a" typeButton="button" (buttonClick)="closeAll()" />
+          </div>
+          <div class="flex-none">
+            <button-custom
+              text="Registrar movimiento"
+              addClass="btn-primary"
+              typeButton="submit"
+              [isLoading]="isLoading()"
+            />
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+}
+
+@if (showEditModal()) {
+  <div class="modal-overlay" (click)="closeAll()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">Editar inventario</h3>
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="closeAll()"
+        />
+      </div>
+
+      @if (selectedItem()) {
+        <div class="product-info-card mb-4">
+          <span class="product-info-code">{{ selectedItem()!.product.code }}</span>
+          <span class="product-info-name">{{ selectedItem()!.product.name }}</span>
+        </div>
+      }
+
+      <form [formGroup]="editForm" (submit)="onEditSubmit()" class="flex flex-col gap-3">
+
+        <div class="flex flex-col gap-1">
+          <label>Stock mínimo <span class="text-error">*</span></label>
+          <input-custom
+            [controlForm]="editForm.controls['minStock']"
+            type="number"
+            placeholder="0"
+          />
+        </div>
+
+        <div class="flex items-center gap-3">
+          <switch-custom
+            label="Registro activo"
+            [checked]="!!editForm.controls['isActive'].value"
+            (checkedChange)="editForm.controls['isActive'].setValue($event)"
+          />
+        </div>
+
+        <div class="flex gap-2 justify-end mt-2">
+          <div class="flex-none">
+            <button-custom text="Cancelar" bgColor="#e8488a" typeButton="button" (buttonClick)="closeAll()" />
+          </div>
+          <div class="flex-none">
+            <button-custom
+              text="Actualizar"
+              addClass="btn-primary"
+              typeButton="submit"
+              [isLoading]="isLoading()"
+            />
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+}
+
+@if (showDeleteModal()) {
+  <div class="modal-overlay" (click)="closeAll()">
+    <div class="modal-content modal-content--sm" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">Eliminar registro</h3>
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="closeAll()"
+        />
+      </div>
+
+      <p class="mb-4" style="font-size: var(--text-sm); opacity: 0.8;">
+        ¿Estás seguro de que deseas eliminar el registro de
+        <strong>{{ selectedItem()?.product?.name }}</strong>?
+        Esta acción no se puede deshacer.
+      </p>
+
+      <div class="flex gap-2 justify-end">
+        <div class="flex-none">
+          <button-custom text="Cancelar" bgColor="var(--color-neutral)" typeButton="button" (buttonClick)="closeAll()" />
+        </div>
+        <div class="flex-none">
+          <button-custom
+            text="Eliminar"
+            bgColor="var(--color-error)"
+            typeButton="button"
+            [isLoading]="isLoading()"
+            (buttonClick)="onDeleteConfirm()"
+          />
+        </div>
+      </div>
+
+    </div>
+  </div>
+}

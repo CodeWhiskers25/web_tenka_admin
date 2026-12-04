@@ -1,0 +1,46 @@
+<div 
+    class="rounded-3 flex justify-center"
+    [style]="{
+        'background-color': bgColor()
+    }"
+    >
+    @if(!isLoading()){
+        <button 
+            [type]="typeButton()"
+            [class.flex-auto]="!icon()"
+            [class.flex]="icon()"
+            [class.flex-row]="icon()"
+            [class.items-center]="icon()"
+            [class.gap-2]="icon()"
+            [class]="`rounded-3 bg-transparent gap-2 ${addClass()}`"
+            [style]="{
+                'color': textColor()
+            }"
+            (click)="onSubmit()"
+            >
+            @if(icon() && !isIconRight()) {
+                <span
+                    [class]="icon()"
+                    class="icon icon-left"
+                    [style]="{'background-color': iconColor() ?? textColor(), 'width': iconSize(), 'height': iconSize()}"
+                    >
+                </span>
+            }
+            <label class="items-center">{{ text() }}</label>
+            @if(icon() && isIconRight()) {
+                <span
+                    [class]="icon()"
+                    class="icon icon-left"
+                    [style]="{'background-color': iconColor() ?? textColor(), 'width': iconSize(), 'height': iconSize()}"
+                    >
+                </span>
+            }
+        </button>
+
+    } @else {
+        <spinner-custom
+            [color]="spinnerColor()"
+            class="spinner"
+        />
+    }
+</div>

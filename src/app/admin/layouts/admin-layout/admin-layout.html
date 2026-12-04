@@ -1,0 +1,17 @@
+@if (isLoading()) {
+  <div class="flex w-screen h-screen items-center justify-center bg-300">
+    <div class="loading-spinner">
+      <spinner-custom color="#6366f1" />
+    </div>
+  </div>
+} @else {
+  <div class="flex w-screen h-screen bg-300">
+    <app-side-bar></app-side-bar>
+    <div class="flex flex-col flex-1 overflow-hidden" style="min-width: 0;">
+        <app-nav-bar></app-nav-bar>
+        <div class="overflow-y-auto px-4 pt-4" style="flex: 1; min-height: 0;">
+            <router-outlet/>
+        </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,93 @@
+<div class="p-4">
+  <div class="flex items-center gap-3 mb-4">
+    <h2 class="flex-1">Sucursales</h2>
+    <div class="search-field">
+      <input-custom
+        placeholder="Buscar por nombre o documento..."
+        (valueChange)="onSearch($event)"
+      />
+    </div>
+    @if (canCreate()) {
+      <div class="flex-none">
+        <button-custom
+          addClass="btn-primary"
+          text="Nueva Sucursal"
+          (buttonClick)="newBranch()"
+        />
+      </div>
+    }
+  </div>
+
+  <table-custom
+    [columns]="columns"
+    [data]="data()"
+    [paginate]="true"
+    [total]="total()"
+    [(page)]="page"
+    [(pageSize)]="pageSize"
+    (pageEvent)="onPageChange($event)"
+  >
+    <ng-template #actions let-row>
+      <div class="flex items-center gap-1">
+        @if (canDelete()) {
+          <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-error)"
+              iconSize="20px"
+              icon="icon-trash"
+              (buttonClick)="deleteBranch(row)"
+          />
+        }
+        @if (canUpdate()) {
+          <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-secondary)"
+              iconSize="20px"
+              icon="icon-edit"
+              (buttonClick)="editBranch(row)"
+          />
+        }
+      </div>
+    </ng-template>
+  </table-custom>
+</div>
+
+@if (showModal()) {
+  <div class="modal-overlay" (click)="onCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">{{ selectedBranch() ? 'Editar Sucursal' : (modalStep() === 2 ? 'Foto de perfil' : 'Nueva Sucursal') }}</h3>
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="onCancel()"
+        />
+      </div>
+
+      <app-form-branch
+        [branch]="selectedBranch()"
+        [isLoading]="isLoading()"
+        (savedCreate)="onSavedCreate($event)"
+        (savedUpdate)="onSavedUpdate($event)"
+        (cancelled)="onCancel()"
+      />
+
+    </div>
+  </div>
+}
+
+@if (branchToDelete(); as branch) {
+  <modal-custom
+    typeAlert="WARNING"
+    [msg]="'¿Seguro que deseas eliminar la sucursal \'' + branch.name + '\'? Esta acción la desactivará.'"
+    textOkButton="Eliminar"
+    bgOkColor="var(--color-error)"
+    textCloseButton="Cancelar"
+    (buttonOkClick)="onDeleteConfirmed()"
+    (buttonCloseClick)="onDeleteCancelled()"
+  />
+}

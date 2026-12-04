@@ -1,0 +1,8 @@
+.nav-bar {
+    border-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+
+.icon {
+    width: 25px !important;
+    height: 25px !important;
+}

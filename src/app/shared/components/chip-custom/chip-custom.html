@@ -1,0 +1,9 @@
+<button-custom
+  typeButton="button"
+  addClass="chip-button"
+  [bgColor]="selected() ? 'var(--color-primary)' : 'transparent'"
+  [textColor]="selected() ? 'var(--color-primary-content)' : 'var(--color-base-content)'"
+  [text]="text()"
+  [isDisabled]="isDisabled()"
+  (buttonClick)="chipClick.emit()"
+/>

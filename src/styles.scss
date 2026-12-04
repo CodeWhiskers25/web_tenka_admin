@@ -1,0 +1,51 @@
+@use './styles/theme' as *;
+
+@use './styles/align_items' as *;
+@use './styles/border' as *;
+@use './styles/box_shadow' as *;
+@use './styles/color' as *;
+@use './styles/display' as *;
+@use './styles/font_face' as *;
+@use './styles/font-size' as *;
+@use './styles/font-weight' as *;
+@use './styles/height' as *;
+@use './styles/icon' as *;
+@use './styles/justify_content' as *;
+@use './styles/margin' as *;
+@use './styles/modal-overlay' as *;
+@use './styles/overflow' as *;
+@use './styles/padding' as *;
+@use './styles/position' as *;
+@use './styles/rounded' as *;
+@use './styles/text-align' as *;
+@use './styles/width' as *;
+@use './styles/table' as *;
+
+* {
+    margin:  0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+body, p, span, li, input, textarea, label, a {
+    font-family: var(--font-body);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-title);
+}
+
+h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-subtitle);
+}
+
+.divide {
+    background-color: var(--color-base-content);
+    opacity: .1;
+    height: 1px;
+}

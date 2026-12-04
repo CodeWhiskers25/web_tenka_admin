@@ -1,0 +1,45 @@
+<div class="profile relative">
+    <div class="flex items-center gap-3 cursor-pointer" (click)="toggle()">
+        <avatar-custom
+            [src]="activeCompany()?.logoUrl ?? null"
+            size="30px"
+        />
+        <div class="profile-info">
+            <p class="font-bold ellipsis">{{profile()?.firstName ?? '--'}} {{profile()?.secondLastName ?? '--'}}</p>
+            <p class="ellipsis">{{ truncate(activeCompany()?.name ?? '--', 30) }}</p>
+        </div>
+        @if (isSelecting()) {
+            <spinner-custom color="var(--color-primary)" />
+        } @else {
+            <span class="icon icon-chevron-down"></span>
+        }
+    </div>
+
+    @if (selectError()) {
+        <alert-custom
+            typeAlert="ERROR"
+            [text]="selectError()!"
+            class="block mt-2"
+        />
+    }
+
+    @if (isOpen()) {
+        <div class="switcher-menu bg-100 rounded-3 mt-2">
+            @if (isLoadingBranches()) {
+                <div class="flex justify-center p-3">
+                    <spinner-custom color="var(--color-primary)" />
+                </div>
+            } @else {
+                @for (option of options(); track option.companyId) {
+                    <div
+                        class="switcher-option flex items-center gap-3 px-3 py-2 cursor-pointer"
+                        (click)="onSelect(option)"
+                    >
+                        <avatar-custom [src]="option.logoUrl" size="28px" />
+                        <span class="ellipsis">{{ truncate(option.name, 40) }}</span>
+                    </div>
+                }
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,134 @@
+@if (canRead()) {
+  <div class="p-4">
+    <div class="flex items-center gap-3 mb-4">
+      <h2 class="flex-1">Roles</h2>
+
+      <div class="flex-none">
+        <button-custom
+          addClass="btn-primary"
+          text="Nuevo rol"
+          [isDisabled]="!canCreateInCompany()"
+          (buttonClick)="newRole()"
+        />
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading-wrapper">
+        <spinner-custom color="var(--color-primary)" />
+      </div>
+    }
+
+    <table-custom
+      [columns]="columns"
+      [data]="data()"
+      [paginate]="true"
+      [total]="total()"
+      [(page)]="page"
+      [(pageSize)]="pageSize"
+      (pageEvent)="onPageChange($event)"
+    >
+      <ng-template cellDef="scope" let-row="row">
+        <badge-custom
+          [value]="true"
+          [trueText]="scopeOf(row).label"
+          [trueColor]="scopeOf(row).color"
+        />
+      </ng-template>
+
+      <ng-template cellDef="isActive" let-value>
+        <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+      </ng-template>
+
+      <ng-template #actions let-row>
+        <div class="flex items-center gap-1" [attr.title]="rowActionTitle(row) || null">
+          @if (canReadPermissions()) {
+            <button-custom
+              addClass="btn-primary"
+              text="Permisos"
+              (buttonClick)="openPermissions(row)"
+            />
+          }
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-secondary)"
+            iconSize="20px"
+            icon="icon-edit"
+            [isDisabled]="!canEditRow(row)"
+            (buttonClick)="editRole(row)"
+          />
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-error)"
+            iconSize="20px"
+            icon="icon-trash"
+            [isDisabled]="!canDeleteRow(row)"
+            (buttonClick)="deleteRole(row)"
+          />
+        </div>
+      </ng-template>
+    </table-custom>
+
+    @if (!isLoading() && data().length === 0) {
+      <p class="empty-message">No se encontraron roles.</p>
+    }
+  </div>
+
+  @if (showModal()) {
+    <div class="modal-overlay" (click)="onCancel()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="flex items-center mb-4">
+          <h3 class="flex-1">{{ selectedRole() ? 'Editar rol' : 'Nuevo rol' }}</h3>
+          <button-custom
+            typeButton="button"
+            addClass="modal-close"
+            bgColor="transparent"
+            textColor="var(--color-base-content)"
+            text="✕"
+            (buttonClick)="onCancel()"
+          />
+        </div>
+
+        <app-form-role
+          [role]="selectedRole()"
+          [isLoading]="isLoading()"
+          (savedCreate)="onSavedCreate($event)"
+          (savedUpdate)="onSavedUpdate($event)"
+          (cancelled)="onCancel()"
+        />
+      </div>
+    </div>
+  }
+
+  @if (permissionsRole(); as role) {
+    <div class="modal-overlay" (click)="closePermissions()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="flex items-center mb-4">
+          <div class="flex-1"></div>
+          <button-custom
+            typeButton="button"
+            addClass="modal-close"
+            bgColor="transparent"
+            textColor="var(--color-base-content)"
+            text="✕"
+            (buttonClick)="closePermissions()"
+          />
+        </div>
+
+        <app-role-permissions-panel [role]="role" />
+      </div>
+    </div>
+  }
+
+  @if (roleToDelete(); as role) {
+    <modal-custom
+      typeAlert="WARNING"
+      [msg]="'¿Seguro que deseas eliminar el rol \'' + role.name + '\'?'"
+      textOkButton="Eliminar"
+      bgOkColor="var(--color-error)"
+      textCloseButton="Cancelar"
+      (buttonOkClick)="onDeleteConfirmed()"
+      (buttonCloseClick)="onDeleteCancelled()"
+    />
+  }
+}

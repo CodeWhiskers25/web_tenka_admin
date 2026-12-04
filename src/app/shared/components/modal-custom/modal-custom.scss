@@ -1,0 +1,18 @@
+.modal {
+    top: 0;
+    left: 0;
+    z-index: 1055;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+    background-color: oklab(55.1% -.00265162 -.0268695 / .75);
+}
+
+.modal-dialog {
+    transform: none;
+}
+
+.icon {
+    width: 100px;
+    height: 100px;
+}

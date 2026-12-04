@@ -1,0 +1,21 @@
+@use '../../../../styles/modal-overlay' as *;
+
+.search-box {
+    width: var(--container-2xs);
+    flex: none;
+}
+
+.loading-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--spacing) * 6) 0;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--color-base-content);
+    opacity: 0.6;
+    font-size: var(--text-sm);
+    padding: calc(var(--spacing) * 6) 0;
+}

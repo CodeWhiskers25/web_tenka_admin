@@ -1,0 +1,45 @@
+<div class="h-screen side-bar bg-100 flex flex-col overflow-hidden">
+    <div class="header py-3 px-4">
+        <h2 class="text-center text-primary">TENKA <span class="text-secondary">| ADMIN</span></h2>
+    </div>
+    <div class="divide mx-6 mb-2"></div>
+    <div class="list-menu flex-1 overflow-y-auto">
+        <ul class="mx-6">
+            @for (menu of menus(); track menu.id) {
+                <li class="my-3">
+                    <app-item-menu
+                        [menuI]="menu"
+                    >
+                        @if(menu.menus.length > 0){
+                            @for (subMenu of menu.menus; track subMenu.id) {
+                                <app-item-menu 
+                                    [menuI]="subMenu">
+                                </app-item-menu>
+                            }
+                        }
+                    </app-item-menu>
+                </li>
+            }
+        </ul>
+    </div>
+    <div class="divide mx-6 mb-2"></div>
+    <div class="footer w-full mb-2 flex flex-col gap-2">
+        @if (canReadSettings()) {
+            <button-custom
+                addClass="btn-menu px-2"
+                icon="icon-settings"
+                iconColor="var(--color-base-content)"
+                textColor="var(--color-base-content)"
+                iconSize="25px"
+                text="Configuración"
+                (buttonClick)="onOpenSettings()"
+            />
+        }
+        <button-custom
+            addClass="btn-primary"
+            icon="icon-door-arrow-left"
+            text="Cerrar Sesión"
+            (click)="onLogout()"
+        />
+    </div>
+</div>

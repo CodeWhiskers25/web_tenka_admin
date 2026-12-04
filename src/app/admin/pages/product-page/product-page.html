@@ -1,0 +1,315 @@
+<div class="p-4">
+  <div class="flex items-center gap-3 mb-4">
+    <h2 class="flex-1">Productos</h2>
+
+    <div class="search-field">
+      <input-custom placeholder="Buscar por nombre, código..." (valueChange)="onSearch($event)" />
+    </div>
+
+    <div class="filter-field">
+      <select-custom
+        [controlForm]="unitFilterControl"
+        placeholder="Todas las unidades"
+        [options]="unitOptions"
+        (valueChange)="onFilterUnit(toString($event))"
+      />
+    </div>
+
+    <div class="filter-field">
+      <select-custom
+        [controlForm]="categoryFilterControl"
+        placeholder="Todas las categorías"
+        [options]="categoryFilterOptions()"
+        (valueChange)="onFilterCategory($event)"
+      />
+    </div>
+
+    <div class="flex gap-2 flex-none">
+      <button-custom
+        typeButton="button"
+        [addClass]="filterActive() === undefined ? 'filter-btn active' : 'filter-btn'"
+        bgColor="transparent"
+        textColor="var(--color-base-content)"
+        text="Todos"
+        (buttonClick)="onFilterActive(undefined)"
+      />
+      <button-custom
+        typeButton="button"
+        [addClass]="filterActive() === true ? 'filter-btn active' : 'filter-btn'"
+        bgColor="transparent"
+        textColor="var(--color-base-content)"
+        text="Activos"
+        (buttonClick)="onFilterActive(true)"
+      />
+      <button-custom
+        typeButton="button"
+        [addClass]="filterActive() === false ? 'filter-btn active' : 'filter-btn'"
+        bgColor="transparent"
+        textColor="var(--color-base-content)"
+        text="Inactivos"
+        (buttonClick)="onFilterActive(false)"
+      />
+    </div>
+
+    @if (canCreate()) {
+      <div class="flex-none">
+        <button-custom addClass="btn-primary" text="Nuevo Producto" (buttonClick)="newProduct()" />
+      </div>
+    }
+  </div>
+
+  @if (listError(); as message) {
+    <alert-custom typeAlert="ERROR" [text]="message" />
+  }
+
+  <table-custom
+    [columns]="columns"
+    [data]="data()"
+    [paginate]="true"
+    [total]="total()"
+    [(page)]="page"
+    [(pageSize)]="pageSize"
+    actionsPosition="start"
+    (pageEvent)="onPageChange($event)"
+  >
+    <ng-template cellDef="name" let-value let-row="row">
+      <span class="flex items-center gap-2">
+        {{ value }}
+        @if (isCloned(row)) {
+          <badge-custom [value]="true" trueText="Clonado" trueColor="var(--color-info)" />
+        }
+      </span>
+    </ng-template>
+
+    <ng-template cellDef="category" let-value>
+      {{ value?.name ?? 'Sin categoría' }}
+    </ng-template>
+
+    <ng-template cellDef="isActive" let-value>
+      <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
+    </ng-template>
+
+    <ng-template #expandedRow let-row>
+      <div class="component-panel">
+        <p class="component-title">Componentes</p>
+
+        @if (row.components?.length) {
+          <table class="component-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Cantidad</th>
+                <th>Unidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (comp of row.components; track comp.child.id) {
+                <tr>
+                  <td>{{ comp.child.code }}</td>
+                  <td>{{ comp.child.name }}</td>
+                  <td>{{ comp.quantity }}</td>
+                  <td>{{ comp.child.unitMeasure }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="component-empty">Sin componentes</p>
+        }
+
+        <div class="component-form" [formGroup]="componentForm">
+          <div class="flex-1">
+            <select-paginated-custom
+              [controlForm]="componentForm.controls['childrenProductId']"
+              placeholder="Seleccionar producto..."
+              [options]="getComponentOptions(row.id)"
+              [hasMore]="allProductsHasMore()"
+              [isLoading]="allProductsLoading()"
+              (loadMore)="onLoadMoreProducts()"
+            />
+          </div>
+          <div class="quantity-field">
+            <input-custom
+              [controlForm]="componentForm.controls['quantity']"
+              type="number"
+              placeholder="Cantidad"
+            />
+          </div>
+          <div class="flex-none">
+            <button-custom
+              text="Agregar"
+              addClass="btn-primary"
+              typeButton="button"
+              [isLoading]="isAddingComponent()"
+              (buttonClick)="onAddComponent(row)"
+            />
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #actions let-row>
+      @if (canClone()) {
+        <button-custom
+          addClass="btn-primary"
+          text="Enviar a sucursal"
+          (buttonClick)="sendToBranch(row)"
+        />
+      }
+      @if (canUpdate()) {
+        <div class="flex gap-1">
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-secondary)"
+            iconSize="20px"
+            icon="icon-edit"
+            (buttonClick)="editProduct(row)"
+          />
+          <button-custom
+            bgColor="transparent"
+            [iconColor]="row.isActive ? 'var(--color-success)' : 'var(--color-neutral)'"
+            iconSize="20px"
+            icon="icon-toggle-active"
+            [title]="row.isActive ? 'Inactivar' : 'Activar'"
+            (buttonClick)="toggleActive(row)"
+          />
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-error)"
+            iconSize="20px"
+            icon="icon-trash"
+            title="Eliminar"
+            (buttonClick)="deleteProduct(row)"
+          />
+        </div>
+      }
+    </ng-template>
+  </table-custom>
+</div>
+
+@if (companyId(); as activeCompanyId) {
+  <app-catalog-clone-panel kind="product" [companyId]="activeCompanyId" (listChanged)="onListChanged()" />
+}
+
+@if (showModal()) {
+  <div class="modal-overlay" (click)="onCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">
+          @if (isEditMode) { Editar Producto }
+          @else if (modalStep() === 2) { Foto del producto }
+          @else { Nuevo Producto }
+        </h3>
+        @if (!isEditMode) {
+          <span style="font-size: var(--text-sm); opacity: 0.5; margin-right: 0.5rem;">
+            {{ modalStep() }} / 2
+          </span>
+        }
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="onCancel()"
+        />
+      </div>
+
+      @if (modalStep() === 1) {
+        <form [formGroup]="form" (submit)="onSubmit()" class="flex flex-col gap-3">
+
+          @if (isEditMode) {
+            <div class="flex justify-center mb-2">
+              <upload-file-custom
+                [imageUrl]="imageUrl()"
+                fallbackUrl="/logo.png"
+                (fileSelected)="onFileSelected($event)"
+              />
+            </div>
+          }
+
+          <div class="flex gap-4">
+            <div class="flex flex-col flex-1 gap-1">
+              <label>Nombre <span class="text-error">*</span></label>
+              <input-custom [controlForm]="form.controls['name']" placeholder="Nombre del producto" />
+            </div>
+            <div class="flex flex-col flex-1 gap-1">
+              <label>Código <span class="text-error">*</span></label>
+              <input-custom [controlForm]="form.controls['code']" placeholder="PROD001" />
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex flex-col flex-1 gap-1">
+              <label>Unidad de medida <span class="text-error">*</span></label>
+              <select formControlName="unitMeasure" class="select-input">
+                @for (unit of UNITS; track unit) {
+                  <option [value]="unit">{{ unit }}</option>
+                }
+              </select>
+            </div>
+            <div class="flex flex-col flex-1 gap-1">
+              <label>Categoría <span class="text-error">*</span></label>
+              <select-paginated-custom
+                [controlForm]="form.controls['categoryId']"
+                placeholder="Seleccionar categoría..."
+                [options]="categories()"
+                [hasMore]="false"
+                [isLoading]="categoriesLoading()"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label>Descripción</label>
+            <input-custom [controlForm]="form.controls['description']" placeholder="Descripción del producto" />
+          </div>
+
+          <div class="flex gap-2 justify-end mt-2">
+            <div class="flex-none">
+              <button-custom text="Cancelar" bgColor="#e8488a" (buttonClick)="onCancel()" />
+            </div>
+            <div class="flex-none">
+              <button-custom
+                [text]="isEditMode ? 'Actualizar' : 'Crear producto'"
+                addClass="btn-primary"
+                typeButton="submit"
+                [isLoading]="isLoading() || isUploading()"
+              />
+            </div>
+          </div>
+
+        </form>
+      }
+
+      @if (modalStep() === 2) {
+        <div class="flex flex-col items-center gap-4">
+
+          <upload-file-custom
+            fallbackUrl="/logo.png"
+            (fileSelected)="onFileSelected($event)"
+          />
+
+          <div class="flex gap-2 justify-end w-full mt-2">
+            <div class="flex-none">
+              <button-custom text="Omitir" bgColor="var(--color-neutral)" (buttonClick)="onSkipPhoto()" />
+            </div>
+            <div class="flex-none">
+              <button-custom
+                text="Subir foto"
+                addClass="btn-primary"
+                [isDisabled]="!selectedFile()"
+                [isLoading]="isUploading()"
+                (buttonClick)="onUploadPhoto()"
+              />
+            </div>
+          </div>
+
+        </div>
+      }
+
+    </div>
+  </div>
+}

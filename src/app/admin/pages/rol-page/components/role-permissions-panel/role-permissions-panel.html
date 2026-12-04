@@ -1,0 +1,68 @@
+@if (canRead()) {
+  @if (mode() === 'assign') {
+    <app-role-permission-assigner
+      [role]="role()"
+      [permissions]="permissions()"
+      [isSaving]="isSaving()"
+      (assigned)="onAssigned($event)"
+      (cancelled)="cancelAssign()"
+    />
+  } @else {
+    <div class="flex items-center gap-3 mb-4">
+      <h3 class="flex-1">Permisos de {{ role().name }}</h3>
+
+      @if (canAssign()) {
+        <div class="flex-none">
+          <button-custom
+            addClass="btn-primary"
+            text="Asignar permisos"
+            (buttonClick)="startAssign()"
+          />
+        </div>
+      }
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading-wrapper">
+        <spinner-custom color="var(--color-primary)" />
+      </div>
+    }
+
+    <table-custom [columns]="columns" [data]="permissions()">
+      <ng-template cellDef="moduleId" let-row="row">{{ getModuleLabel(row) }}</ng-template>
+      <ng-template cellDef="application" let-row="row">{{ getApplication(row) }}</ng-template>
+      <ng-template cellDef="companyId" let-row="row">{{ getCompanyLabel(row) }}</ng-template>
+      @if (hasRowActions()) {
+        <ng-template #actions let-row>
+          <div class="flex items-center gap-1">
+            @if (canDeleteRow(row)) {
+              <button-custom
+                bgColor="transparent"
+                iconColor="var(--color-error)"
+                iconSize="20px"
+                icon="icon-trash"
+                (buttonClick)="deletePermission(row)"
+              />
+            }
+          </div>
+        </ng-template>
+      }
+    </table-custom>
+
+    @if (!isLoading() && permissions().length === 0) {
+      <p class="empty-message">Este rol no tiene permisos asignados.</p>
+    }
+  }
+
+  @if (toDelete()) {
+    <modal-custom
+      typeAlert="WARNING"
+      msg="¿Seguro que deseas eliminar este permiso?"
+      textOkButton="Eliminar"
+      bgOkColor="var(--color-error)"
+      textCloseButton="Cancelar"
+      (buttonOkClick)="onDeleteConfirmed()"
+      (buttonCloseClick)="onDeleteCancelled()"
+    />
+  }
+}
