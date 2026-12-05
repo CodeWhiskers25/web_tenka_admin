@@ -9,6 +9,7 @@ import { cloneCatalogItem } from '../../shared/utils/clone-catalog-item.util';
 import { HANDLE_ERROR_LOCALLY } from '../../shared/tokens/handle-error-locally.token';
 import { normalizeCollectionClonedFromId } from '../utils/normalize-collection-cloned-from-id.util';
 import { FileUploadService } from '../../shared/services/file-upload.service';
+import { ProductType } from '../interfaces/product-type.type';
 import { Product } from '../interfaces/product.interface';
 import { ProductResponse } from '../interfaces/product-response.interface';
 import { CreateProductBody } from '../interfaces/create-product-body.interface';
@@ -31,7 +32,8 @@ export class ProductService {
     unitMeasure: string = '',
     isActive?: boolean,
     all: boolean = false,
-    categoryId?: number
+    categoryId?: number,
+    type?: ProductType
   ): Observable<ProductResponse> {
     let params = buildPagedParams(page, limit, search);
 
@@ -39,6 +41,7 @@ export class ProductService {
     if (isActive !== undefined) params = params.set('isActive', String(isActive));
     if (all)                  params = params.set('all', 'true');
     if (categoryId)           params = params.set('categoryId', String(categoryId));
+    if (type)                 params = params.set('type', type);
 
     return withCompanyId(companyId, (id) =>
       this.http

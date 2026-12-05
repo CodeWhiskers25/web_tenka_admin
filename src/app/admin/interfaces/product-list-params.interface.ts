@@ -1,3 +1,5 @@
+import { ProductType } from './product-type.type';
+
 export interface ProductListParams {
   page: number;
   limit: number;
@@ -5,4 +7,5 @@ export interface ProductListParams {
   unitMeasure: string;
   isActive: boolean | undefined;
   categoryId: number | undefined;
+  type: ProductType;
 }

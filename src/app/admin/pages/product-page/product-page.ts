@@ -13,6 +13,7 @@ import { SelectCustom } from '../../../shared/components/select-custom/select-cu
 import { ProductService } from '../../services/product-service';
 import { CategoryService } from '../../services/category-service';
 import { UserService } from '../../services/user-service';
+import { ProductType } from '../../interfaces/product-type.type';
 import { Product } from '../../interfaces/product.interface';
 import { ProductListParams } from '../../interfaces/product-list-params.interface';
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
@@ -36,7 +37,7 @@ export class ProductPage {
   private productList = createCompanyScopedList<ProductListParams, Product>({
     fetch: (companyId, p) =>
       this.productService
-        .getProducts(companyId, p.page, p.limit, p.search, p.unitMeasure, p.isActive, false, p.categoryId)
+        .getProducts(companyId, p.page, p.limit, p.search, p.unitMeasure, p.isActive, false, p.categoryId, p.type)
         .pipe(map(resp => ({ items: resp.products, total: resp.total }))),
     errorMessage: 'No se pudieron cargar los productos.',
   });
@@ -64,6 +65,12 @@ export class ProductPage {
     ...this.UNITS.map(unit => ({ value: unit, label: unit })),
   ];
 
+  readonly typeOptions: SelectOption[] = [
+    { value: 'product',   label: 'Productos' },
+    { value: 'component', label: 'Sub productos' },
+  ];
+
+  typeFilterControl     = new FormControl<string | number>('product', { nonNullable: true });
   unitFilterControl     = new FormControl<string>('', { nonNullable: true });
   categoryFilterControl = new FormControl<string | number>('', { nonNullable: true });
 
@@ -86,6 +93,7 @@ export class ProductPage {
   filterUnit        = signal('');
   filterActive      = signal<boolean | undefined>(undefined);
   filterCategory    = signal<number | undefined>(undefined);
+  filterType        = signal<ProductType>('product');
 
   categoryFilterOptions = computed<SelectOption[]>(() => [
     { value: '', label: 'Todas las categorías' },
@@ -185,6 +193,7 @@ export class ProductPage {
       unitMeasure: this.filterUnit(),
       isActive:    this.filterActive(),
       categoryId:  this.filterCategory(),
+      type:        this.filterType(),
     });
   }
 
@@ -219,6 +228,11 @@ export class ProductPage {
 
   onFilterUnit(unit: string) {
     this.filterUnit.set(unit);
+    this.reloadFromFirstPage();
+  }
+
+  onFilterType(value: string | number) {
+    this.filterType.set(value === 'component' ? 'component' : 'product');
     this.reloadFromFirstPage();
   }
 

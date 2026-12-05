@@ -8,6 +8,14 @@
 
     <div class="filter-field">
       <select-custom
+        [controlForm]="typeFilterControl"
+        placeholder="Tipo"
+        [options]="typeOptions"
+        (valueChange)="onFilterType($event)"
+      />
+    </div>
+    <div class="filter-field">
+      <select-custom
         [controlForm]="unitFilterControl"
         placeholder="Todas las unidades"
         [options]="unitOptions"
