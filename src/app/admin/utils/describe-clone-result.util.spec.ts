@@ -38,7 +38,7 @@ describe('describeCloneResult', () => {
         expect(message).toContain(targetBranchName);
         expect(showActivate).toBe(copy.isActive === false && canUpdate);
 
-        if (copy.isActive && copy.clonedFromId === null) {
+        if (copy.isActive && 'clonedFromId' in copy && copy.clonedFromId === null) {
           expect(message).toContain('reutilizó un elemento ya existente');
           expect(showActivate).toBeFalse();
         }

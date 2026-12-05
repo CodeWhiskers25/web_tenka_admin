@@ -9,6 +9,5 @@ export interface ProductPublic {
   unitMeasure: string;
   isActive: boolean;
   category: ProductCategory | null;
-  clonedFromId: number | null;
   components: ProductComponent[];
 }

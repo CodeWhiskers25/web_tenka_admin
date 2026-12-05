@@ -10,7 +10,7 @@ export function describeCloneResult(
   canUpdate: boolean,
 ): CloneResultDescription {
   const { copy, kind, targetBranchName } = result;
-  const isReused = copy.isActive && copy.clonedFromId === null;
+  const isReused = copy.isActive && 'clonedFromId' in copy && copy.clonedFromId === null;
 
   const message = isReused
     ? `Se reutilizó un elemento ya existente en la sucursal "${targetBranchName}": "${copy.name}".`
