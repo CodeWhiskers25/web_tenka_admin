@@ -109,15 +109,43 @@
                 <th>Nombre</th>
                 <th>Cantidad</th>
                 <th>Unidad</th>
+                @if (canUpdate()) {
+                  <th></th>
+                }
               </tr>
             </thead>
             <tbody>
-              @for (comp of row.components; track comp.child.id) {
+              @for (comp of row.components; track comp.id) {
                 <tr>
                   <td>{{ comp.child.code }}</td>
                   <td>{{ comp.child.name }}</td>
-                  <td>{{ comp.quantity }}</td>
+                  <td>
+                    @if (canUpdate()) {
+                      <input
+                        #quantityInput
+                        class="component-quantity-input"
+                        type="number"
+                        min="1"
+                        [value]="comp.quantity"
+                        (change)="onUpdateComponent(comp, quantityInput.value)"
+                      />
+                    } @else {
+                      {{ comp.quantity }}
+                    }
+                  </td>
                   <td>{{ comp.child.unitMeasure }}</td>
+                  @if (canUpdate()) {
+                    <td>
+                      <button-custom
+                        bgColor="transparent"
+                        iconColor="var(--color-error)"
+                        iconSize="20px"
+                        icon="icon-trash"
+                        title="Quitar componente"
+                        (buttonClick)="onRemoveComponent(comp)"
+                      />
+                    </td>
+                  }
                 </tr>
               }
             </tbody>

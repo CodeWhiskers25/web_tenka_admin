@@ -15,6 +15,7 @@ import { ProductResponse } from '../interfaces/product-response.interface';
 import { CreateProductBody } from '../interfaces/create-product-body.interface';
 import { UpdateProductBody } from '../interfaces/update-product-body.interface';
 import { AddComponentBody } from '../interfaces/add-component-body.interface';
+import { UpdateComponentBody } from '../interfaces/update-component-body.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -71,6 +72,18 @@ export class ProductService {
   addComponent(companyId: number | null | undefined, body: AddComponentBody): Observable<void> {
     return withCompanyId(companyId, (id) =>
       this.http.post<void>(`${this.baseUrl}/product/${id}/component`, body),
+    );
+  }
+
+  updateComponent(companyId: number | null | undefined, componentId: number, body: UpdateComponentBody): Observable<void> {
+    return withCompanyId(companyId, (id) =>
+      this.http.put<void>(`${this.baseUrl}/product/${id}/${componentId}/component`, body),
+    );
+  }
+
+  removeComponent(companyId: number | null | undefined, componentId: number): Observable<void> {
+    return withCompanyId(companyId, (id) =>
+      this.http.delete<void>(`${this.baseUrl}/product/${id}/${componentId}/component`),
     );
   }
 

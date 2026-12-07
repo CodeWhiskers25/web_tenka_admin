@@ -13,6 +13,7 @@ import { SelectCustom } from '../../../shared/components/select-custom/select-cu
 import { ProductService } from '../../services/product-service';
 import { CategoryService } from '../../services/category-service';
 import { UserService } from '../../services/user-service';
+import { ProductComponent } from '../../interfaces/product-component.interface';
 import { ProductType } from '../../interfaces/product-type.type';
 import { Product } from '../../interfaces/product.interface';
 import { ProductListParams } from '../../interfaces/product-list-params.interface';
@@ -403,6 +404,25 @@ export class ProductPage {
         this.loadAllProducts(1);
       },
       error: (err: unknown) => console.error('Error al eliminar producto:', err),
+    });
+  }
+
+  onUpdateComponent(component: ProductComponent, value: string) {
+    const quantity = Number(value);
+    const companyId = this.companyId();
+    if (!companyId || !Number.isFinite(quantity) || quantity < 1) return;
+    this.productService.updateComponent(companyId, component.id, { quantity }).subscribe({
+      next: () => this.loadProducts(this.page(), this.pageSize()),
+      error: (err: unknown) => console.error('Error al actualizar componente:', err),
+    });
+  }
+
+  onRemoveComponent(component: ProductComponent) {
+    const companyId = this.companyId();
+    if (!companyId) return;
+    this.productService.removeComponent(companyId, component.id).subscribe({
+      next: () => this.loadProducts(this.page(), this.pageSize()),
+      error: (err: unknown) => console.error('Error al eliminar componente:', err),
     });
   }
 

@@ -56,6 +56,7 @@ export type { ProductListParams } from './product-list-params.interface';
 export type { CreateProductBody } from './create-product-body.interface';
 export type { UpdateProductBody } from './update-product-body.interface';
 export type { AddComponentBody } from './add-component-body.interface';
+export type { UpdateComponentBody } from './update-component-body.interface';
 
 export type { MenuItem } from './menu-item.interface';
 export type { MenuItemResponse } from './menu-item-response.interface';
