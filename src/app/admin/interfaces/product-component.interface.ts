@@ -1,4 +1,5 @@
 export interface ProductComponent {
+  id: number;
   quantity: number;
   isActive: boolean;
   child: {
