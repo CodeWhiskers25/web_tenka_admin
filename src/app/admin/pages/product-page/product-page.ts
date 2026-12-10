@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, finalize, map, Subject } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,6 +19,7 @@ import { ProductType } from '../../interfaces/product-type.type';
 import { Product } from '../../interfaces/product.interface';
 import { ProductListParams } from '../../interfaces/product-list-params.interface';
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
+import { FileAccessService } from '../../services/file-access.service';
 import { CatalogCloneAccessService } from '../../services/catalog-clone-access-service';
 import { isCloned } from '../../utils/is-cloned.util';
 import { createCompanyScopedList } from '../../../shared/utils/create-company-scoped-list.util';
@@ -87,6 +89,7 @@ export class ProductPage {
   createdProduct    = signal<Product | null>(null);
   selectedFile      = signal<File | null>(null);
   imageUrl          = signal<string | null>(null);
+  hasImage          = signal(false);
   categories        = signal<SelectOption[]>([]);
   allCategories     = signal<SelectOption[]>([]);
   categoriesLoading = signal(false);
@@ -105,6 +108,7 @@ export class ProductPage {
 
   canCreate = this.userService.hasPermission('product', 'C');
   canUpdate = this.userService.hasPermission('product', 'U');
+  fileAccess = inject(FileAccessService).access('product', this.companyId, this.hasImage);
 
   form = this.fb.group({
     name:        ['', Validators.required],
@@ -257,7 +261,7 @@ export class ProductPage {
     this.selectedProduct.set(null);
     this.createdProduct.set(null);
     this.selectedFile.set(null);
-    this.imageUrl.set(null);
+    this.clearImage();
     this.modalStep.set(1);
     this.form.reset({ unitMeasure: 'kg' });
     this.showModal.set(true);
@@ -267,7 +271,7 @@ export class ProductPage {
     this.selectedProduct.set(product);
     this.createdProduct.set(null);
     this.selectedFile.set(null);
-    this.imageUrl.set(null);
+    this.clearImage();
     this.form.patchValue({
       name:        product.name,
       code:        product.code,
@@ -276,13 +280,35 @@ export class ProductPage {
       categoryId:  String(product.category?.id ?? ''),
     });
     const companyId = this.companyId();
-    if (companyId && product.id) {
+    if (companyId && product.id && this.fileAccess().canRead) {
       this.productService.getProductFileUrl(companyId, product.id).subscribe({
-        next: (resp) => this.imageUrl.set(resp.url),
-        error: () => this.imageUrl.set(null),
+        next: (resp) => this.showImage(resp.url),
+        error: () => this.clearImage(),
       });
     }
     this.showModal.set(true);
+  }
+
+  private showImage(url: string | null) {
+    this.imageUrl.set(url);
+    this.hasImage.set(url !== null);
+  }
+
+  private clearImage() {
+    this.showImage(null);
+  }
+
+  onDeleteImage() {
+    const companyId = this.companyId();
+    const productId = this.selectedProduct()?.id;
+    if (!companyId || !productId) return;
+
+    this.productService.deleteProductFile(companyId, productId).subscribe({
+      next: () => this.clearImage(),
+      error: (err: unknown) => {
+        if (err instanceof HttpErrorResponse && err.status === 404) this.clearImage();
+      },
+    });
   }
 
   onSubmit() {
@@ -311,15 +337,22 @@ export class ProductPage {
         .pipe(finalize(() => this.isLoading.set(false)))
         .subscribe({
           next: () => {
-            if (file) {
-              this.isUploading.set(true);
-              this.productService.uploadProductFile(companyId, productId, file).pipe(
-                finalize(() => this.isUploading.set(false))
-              ).subscribe({ error: (err: unknown) => console.error('Error al subir imagen:', err) });
-            }
-            this.closeModal();
             this.loadProducts(this.page(), this.pageSize());
             this.loadAllProducts(1);
+            if (!file) {
+              this.closeModal();
+              return;
+            }
+            this.isUploading.set(true);
+            this.productService.uploadProductFile(companyId, productId, file).pipe(
+              finalize(() => this.isUploading.set(false))
+            ).subscribe({
+              next: (resp) => {
+                this.showImage(resp.url);
+                this.closeModal();
+              },
+              error: (err: unknown) => console.error('Error al subir imagen:', err),
+            });
           },
           error: (err: unknown) => console.error('Error al actualizar producto:', err),
         });
@@ -358,7 +391,10 @@ export class ProductPage {
     this.productService.uploadProductFile(companyId, product.id, file).pipe(
       finalize(() => this.isUploading.set(false))
     ).subscribe({
-      next: () => this.closeModal(),
+      next: (resp) => {
+        this.showImage(resp.url);
+        this.closeModal();
+      },
       error: (err: unknown) => console.error('Error al subir imagen:', err),
     });
   }
@@ -372,7 +408,7 @@ export class ProductPage {
     this.selectedProduct.set(null);
     this.createdProduct.set(null);
     this.selectedFile.set(null);
-    this.imageUrl.set(null);
+    this.clearImage();
     this.modalStep.set(1);
     this.showModal.set(false);
   }

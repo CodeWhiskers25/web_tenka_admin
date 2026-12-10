@@ -1,4 +1,5 @@
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, map } from 'rxjs';
 import { TableCustom, PageEvent } from '../../../shared/components/table-custom/table-custom';
@@ -10,6 +11,7 @@ import { UploadFileCustom } from '../../../shared/components/upload-file-custom/
 import { SwitchCustom } from '../../../shared/components/switch-custom/switch-custom';
 import { CategoryService } from '../../services/category-service';
 import { UserService } from '../../services/user-service';
+import { FileAccessService } from '../../services/file-access.service';
 import { CatalogCloneAccessService } from '../../services/catalog-clone-access-service';
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
 import { Category } from '../../interfaces/category.interface';
@@ -27,6 +29,7 @@ export class CategoryPage {
   private userService     = inject(UserService);
   private fb              = inject(FormBuilder);
   private cloneAccess     = inject(CatalogCloneAccessService);
+  private fileAccess      = inject(FileAccessService);
 
   private list = createCompanyScopedList<{ page: number; limit: number }, Category>({
     fetch: (companyId, { page, limit }) =>
@@ -57,6 +60,8 @@ export class CategoryPage {
   selectedFile     = signal<File | null>(null);
   imageUrl         = signal<string | null>(null);
 
+  hasImage   = computed(() => this.imageUrl() !== null);
+  imageAccess = this.fileAccess.access('category', this.companyId, this.hasImage);
   canCreate = this.userService.hasPermission('category', 'C');
   canUpdate = this.userService.hasPermission('category', 'U');
   clonePanel = viewChild(CatalogClonePanel);
@@ -107,7 +112,7 @@ export class CategoryPage {
       isActive:    category.isActive,
     });
     const companyId = this.companyId();
-    if (companyId && category.id) {
+    if (companyId && category.id && this.imageAccess().canRead) {
       this.categoryService.getCategoryFileUrl(companyId, category.id).subscribe({
         next: (resp) => this.imageUrl.set(resp.url),
         error: () => this.imageUrl.set(null),
@@ -136,14 +141,21 @@ export class CategoryPage {
         isActive:    v.isActive ?? true,
       }).pipe(finalize(() => this.isLoading.set(false))).subscribe({
         next: () => {
-          if (file) {
-            this.isUploading.set(true);
-            this.categoryService.uploadCategoryFile(companyId, catId, file).pipe(
-              finalize(() => this.isUploading.set(false))
-            ).subscribe({ error: (err: unknown) => console.error('Error al subir imagen:', err) });
-          }
-          this.closeModal();
           this.loadCategories(this.page(), this.pageSize());
+          if (!file) {
+            this.closeModal();
+            return;
+          }
+          this.isUploading.set(true);
+          this.categoryService.uploadCategoryFile(companyId, catId, file).pipe(
+            finalize(() => this.isUploading.set(false))
+          ).subscribe({
+            next: (resp) => {
+              this.imageUrl.set(resp.url);
+              this.closeModal();
+            },
+            error: (err: unknown) => console.error('Error al subir imagen:', err),
+          });
         },
         error: (err: unknown) => console.error('Error al actualizar categoría:', err),
       });
@@ -192,6 +204,21 @@ export class CategoryPage {
     this.selectedFile.set(file);
   }
 
+  onDeleteImage() {
+    const category  = this.selectedCategory() ?? this.createdCategory();
+    const companyId = this.companyId();
+    if (!category?.id || !companyId) return;
+    this.categoryService.deleteCategoryFile(companyId, category.id).subscribe({
+      next: () => this.clearImage(),
+      error: (err: unknown) => {
+        if (err instanceof HttpErrorResponse && err.status === 404) this.clearImage();
+      },
+    });
+  }
+  private clearImage() {
+    this.imageUrl.set(null);
+    this.selectedFile.set(null);
+  }
   onUploadPhoto() {
       const file      = this.selectedFile();
       const category  = this.createdCategory();
@@ -202,7 +229,10 @@ export class CategoryPage {
       this.categoryService.uploadCategoryFile(companyId, category.id, file).pipe(
         finalize(() => this.isUploading.set(false))
       ).subscribe({
-        next: () => this.closeModal(),
+        next: (resp) => {
+          this.imageUrl.set(resp.url);
+          this.closeModal();
+        },
         error: (err: unknown) => console.error('Error al subir imagen:', err),
       }); 
   }

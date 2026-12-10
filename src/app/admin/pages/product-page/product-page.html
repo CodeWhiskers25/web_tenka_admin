@@ -261,7 +261,10 @@
               <upload-file-custom
                 [imageUrl]="imageUrl()"
                 fallbackUrl="/logo.png"
+                [canUpload]="fileAccess().canUpload"
+                [canDelete]="fileAccess().canDelete"
                 (fileSelected)="onFileSelected($event)"
+                (deleteRequested)="onDeleteImage()"
               />
             </div>
           }
@@ -325,6 +328,7 @@
 
           <upload-file-custom
             fallbackUrl="/logo.png"
+            [canUpload]="fileAccess().canUpload"
             (fileSelected)="onFileSelected($event)"
           />
 

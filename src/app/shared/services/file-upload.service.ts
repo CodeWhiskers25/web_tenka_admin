@@ -1,38 +1,56 @@
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { ImageUrlResponse } from '../interfaces/image-url-response.interface';
+import { HANDLE_ERROR_LOCALLY } from '../tokens/handle-error-locally.token';
+import { ResourceType } from '../types/resource-type.type';
+import { buildFileRoute } from '../utils/build-file-route.util';
+import { resolveImageUrl } from '../utils/resolve-image-url.util';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FileUploadService {
   private http = inject(HttpClient);
-  private baseUrl = environment.baseUrl;
 
   upload(
     companyId: string | number,
-    resourceType: string,
+    resourceType: ResourceType,
     id: string | number,
     file: File,
-  ): Observable<any> {
+  ): Observable<ImageUrlResponse> {
     const formData = new FormData();
-    formData.append('file', file, 'logo');
-    return this.http.post(
-      `${this.baseUrl}/file/${companyId}/${resourceType}/${id}/logo`,
-      formData,
-    );
+    formData.append('file', file);
+    return this.http
+      .post<ImageUrlResponse>(this.route(companyId, resourceType, id), formData)
+      .pipe(map(this.withResolvedUrl));
   }
 
   getUrl(
     companyId: string | number,
-    resourceType: string,
+    resourceType: ResourceType,
     id: string | number,
-    context?: HttpContext,
-  ): Observable<{ url: string }> {
-    return this.http.get<{ url: string }>(
-      `${this.baseUrl}/file/${companyId}/${resourceType}/${id}/logo`,
-      { context },
-    );
+    context: HttpContext = new HttpContext().set(HANDLE_ERROR_LOCALLY, true),
+  ): Observable<ImageUrlResponse> {
+    return this.http
+      .get<ImageUrlResponse>(this.route(companyId, resourceType, id), { context })
+      .pipe(map(this.withResolvedUrl));
+  }
+
+  delete(
+    companyId: string | number,
+    resourceType: ResourceType,
+    id: string | number,
+  ): Observable<void> {
+    return this.http.delete<void>(this.route(companyId, resourceType, id));
+  }
+
+  private route(companyId: string | number, resourceType: ResourceType, id: string | number): string {
+    return buildFileRoute(environment.baseUrl, companyId, resourceType, id);
+  }
+
+  private withResolvedUrl(response: ImageUrlResponse): ImageUrlResponse {
+    return { url: resolveImageUrl(response.url) ?? '' };
   }
 }

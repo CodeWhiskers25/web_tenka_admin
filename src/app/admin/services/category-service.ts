@@ -7,6 +7,7 @@ import { omitAppliesToBranches } from '../../shared/utils/omit-applies-to-branch
 import { withCompanyId } from '../../shared/utils/with-company-id.util';
 import { cloneCatalogItem } from '../../shared/utils/clone-catalog-item.util';
 import { normalizeCollectionClonedFromId } from '../utils/normalize-collection-cloned-from-id.util';
+import { ImageUrlResponse } from '../../shared/interfaces/image-url-response.interface';
 import { FileUploadService } from '../../shared/services/file-upload.service';
 import { Category } from '../interfaces/category.interface';
 import { CategoryResponse } from '../interfaces/category-response.interface';
@@ -51,12 +52,16 @@ export class CategoryService {
     );
   }
 
-  uploadCategoryFile(companyId: number | null | undefined, categoryId: number, file: File): Observable<void> {
+  uploadCategoryFile(companyId: number | null | undefined, categoryId: number, file: File): Observable<ImageUrlResponse> {
     return withCompanyId(companyId, (id) => this.fileUploadService.upload(id, 'category', categoryId, file));
   }
 
-  getCategoryFileUrl(companyId: number | null | undefined, categoryId: number): Observable<{ url: string }> {
+  getCategoryFileUrl(companyId: number | null | undefined, categoryId: number): Observable<ImageUrlResponse> {
     return withCompanyId(companyId, (id) => this.fileUploadService.getUrl(id, 'category', categoryId));
+  }
+
+  deleteCategoryFile(companyId: number | null | undefined, categoryId: number): Observable<void> {
+    return withCompanyId(companyId, (id) => this.fileUploadService.delete(id, 'category', categoryId));
   }
 
   cloneCategory(companyId: number | null | undefined, categoryId: number, targetCompanyId: number): Observable<Category> {

@@ -8,8 +8,14 @@
     />
   </div>
 
-  <label class="upload-label">
-    <input type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
-    <span>{{ selectedFile() ? 'Cambiar imagen' : 'Seleccionar imagen' }}</span>
-  </label>
+  @if (canUpload()) {
+    <label class="upload-label">
+      <input type="file" [accept]="acceptedTypes" (change)="onFileSelected($event)" hidden />
+      <span>{{ selectedFile() ? 'Cambiar imagen' : 'Seleccionar imagen' }}</span>
+    </label>
+  }
+
+  @if (canDelete()) {
+    <button type="button" class="upload-label" (click)="onDeleteClick()">Eliminar</button>
+  }
 </div>

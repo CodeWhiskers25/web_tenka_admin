@@ -1,10 +1,12 @@
-import { Component, inject, input, OnInit, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, OnInit, output, signal, untracked } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonCustom } from '../../../../../shared/components/button-custom/button-custom';
 import { InputCustom } from '../../../../../shared/components/input-custom/input-custom';
 import { UploadFileCustom } from '../../../../../shared/components/upload-file-custom/upload-file-custom';
 import { SwitchCustom } from '../../../../../shared/components/switch-custom/switch-custom';
 import { Branch } from '../../../../interfaces/branch.interface';
+import { CompanyService } from '../../../../services/company-service';
+import { FileAccessService } from '../../../../services/file-access.service';
 
 @Component({
   selector: 'app-form-branch',
@@ -14,6 +16,8 @@ import { Branch } from '../../../../interfaces/branch.interface';
 })
 export class FormBranch implements OnInit {
   private fb             = inject(FormBuilder);
+  private companyService = inject(CompanyService);
+  private fileAccessService = inject(FileAccessService);
 
   branch    = input<Branch | null>(null);
   isLoading = input<boolean>(false);
@@ -29,6 +33,21 @@ export class FormBranch implements OnInit {
   isUploading   = signal(false);
   selectedFile  = signal<File | null>(null);
   imageUrl      = signal<string | null>(null);
+
+  private ownerCompanyId = computed(() => this.createdBranch()?.id ?? null);
+  private hasImage       = computed(() => this.imageUrl() !== null);
+
+  fileAccess = this.fileAccessService.access('company', this.ownerCompanyId, this.hasImage);
+
+  private loadImage = effect(() => {
+    const ownerId = this.ownerCompanyId();
+    if (!this.isEditMode || ownerId === null || !this.fileAccess().canRead) return;
+
+    untracked(() => this.companyService.getBranchFileUrl(ownerId).subscribe({
+      next: ({ url }) => this.imageUrl.set(url),
+      error: () => this.imageUrl.set(null),
+    }));
+  });
 
   form = this.fb.group({
     name:                        ['', Validators.required],
@@ -112,6 +131,15 @@ export class FormBranch implements OnInit {
     if (!file || !branch?.id) return;
 
     this.isUploading.set(true);
+  }
+
+  onDeleteRequested() {
+    const branchId = this.ownerCompanyId();
+    if (branchId === null) return;
+
+    this.companyService.deleteBranchFile(branchId).subscribe({
+      next: () => this.imageUrl.set(null),
+    });
   }
 
   onSkip() {

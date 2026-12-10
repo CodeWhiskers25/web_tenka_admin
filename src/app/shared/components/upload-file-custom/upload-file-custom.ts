@@ -1,4 +1,9 @@
-import { Component, effect, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { MAX_IMAGE_BYTES } from '../../constants/max-image-bytes.constant';
+import { SUPPORTED_IMAGE_TYPES } from '../../constants/supported-image-types.constant';
+import { UNSUPPORTED_IMAGE_FORMAT_MESSAGE } from '../../constants/unsupported-image-format-message.constant';
+import { MainService } from '../../services/main-service';
+import { isSupportedImageType } from '../../utils/is-supported-image-type.util';
 
 @Component({
   selector: 'upload-file-custom',
@@ -7,11 +12,18 @@ import { Component, effect, input, output, signal } from '@angular/core';
   styleUrl: './upload-file-custom.scss'
 })
 export class UploadFileCustom {
+  private mainService = inject(MainService);
+
   imageUrl    = input<string | null>(null);
   fallbackUrl = input<string>('/logo.png');
-  maxSize     = input<number>(10 * 1024 * 1024);
+  maxSize     = input<number>(MAX_IMAGE_BYTES);
+  canUpload   = input<boolean>(true);
+  canDelete   = input<boolean>(false);
 
-  fileSelected = output<File>();
+  fileSelected    = output<File>();
+  deleteRequested = output<void>();
+
+  readonly acceptedTypes = SUPPORTED_IMAGE_TYPES.join(',');
 
   previewUrl   = signal<string | null>(null);
   selectedFile = signal<File | null>(null);
@@ -19,7 +31,7 @@ export class UploadFileCustom {
   constructor() {
     effect(() => {
       const url = this.imageUrl();
-      if (url && !this.selectedFile()) {
+      if (!this.selectedFile()) {
         this.previewUrl.set(url);
       }
     });
@@ -33,20 +45,33 @@ export class UploadFileCustom {
     this.previewUrl.set(this.fallbackUrl());
   }
 
+  onDeleteClick() {
+    this.deleteRequested.emit();
+  }
+
   onFileSelected(event: Event) {
-    const file = (event.target as HTMLInputElement).files?.[0];
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
     if (!file) return;
+
+    if (!isSupportedImageType(file.type)) {
+      input.value = '';
+      this.mainService.errorModal(UNSUPPORTED_IMAGE_FORMAT_MESSAGE);
+      return;
+    }
+
     this.previewUrl.set(URL.createObjectURL(file));
 
     if (file.size > this.maxSize()) {
-      this.compressImage(file).then(compressed => {
-        this.selectedFile.set(compressed);
-        this.fileSelected.emit(compressed);
-      });
+      this.compressImage(file).then(compressed => this.acceptFile(compressed));
     } else {
-      this.selectedFile.set(file);
-      this.fileSelected.emit(file);
+      this.acceptFile(file);
     }
+  }
+
+  private acceptFile(file: File) {
+    this.selectedFile.set(file);
+    this.fileSelected.emit(file);
   }
 
   private compressImage(file: File, maxWidth = 800, quality = 0.7): Promise<File> {

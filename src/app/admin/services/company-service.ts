@@ -3,6 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 
 import { environment } from '../../../environments/environment';
 import { buildPagedParams } from '../../shared/utils/http-params.utils';
+import { ImageUrlResponse } from '../../shared/interfaces/image-url-response.interface';
 import { FileUploadService } from '../../shared/services/file-upload.service';
 import { Company } from '../interfaces/company.interface';
 import { Branch } from '../interfaces/branch.interface';
@@ -104,12 +105,16 @@ export class CompanyService {
     return this.http.post<Branch>(`${this.baseUrl}/company/branches`, body);
   }
 
-  uploadBranchFile(companyId: number, file: File): Observable<void> {
+  uploadBranchFile(companyId: number, file: File): Observable<ImageUrlResponse> {
     return this.fileUploadService.upload(companyId, 'company', companyId, file);
   }
 
-  getBranchFileUrl(companyId: number): Observable<{ url: string }> {
+  getBranchFileUrl(companyId: number): Observable<ImageUrlResponse> {
     return this.fileUploadService.getUrl(companyId, 'company', companyId);
+  }
+
+  deleteBranchFile(companyId: number): Observable<void> {
+    return this.fileUploadService.delete(companyId, 'company', companyId);
   }
 
   updateBranch(companyId: number, body: Branch): Observable<Branch> {

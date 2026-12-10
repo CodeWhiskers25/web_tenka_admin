@@ -7,7 +7,10 @@
         <upload-file-custom
           [imageUrl]="imageUrl()"
           [fallbackUrl]="FALLBACK_IMG"
+          [canUpload]="fileAccess().canUpload"
+          [canDelete]="fileAccess().canDelete"
           (fileSelected)="onFileSelected($event)"
+          (deleteRequested)="onDeleteRequested()"
         />
       </div>
     }
@@ -89,8 +92,12 @@
     <upload-file-custom
       [imageUrl]="imageUrl()"
       [fallbackUrl]="FALLBACK_IMG"
+      [canUpload]="fileAccess().canUpload"
+      [canDelete]="fileAccess().canDelete"
       (fileSelected)="onFileSelected($event)"
+      (deleteRequested)="onDeleteRequested()"
     />
+
 
     <div class="flex gap-2 justify-end w-full mt-2">
       <div class="flex-none">

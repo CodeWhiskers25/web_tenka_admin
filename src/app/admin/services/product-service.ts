@@ -1,13 +1,15 @@
-import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, map, Observable, of, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildPagedParams } from '../../shared/utils/http-params.utils';
 import { omitAppliesToBranches } from '../../shared/utils/omit-applies-to-branches.util';
 import { withCompanyId } from '../../shared/utils/with-company-id.util';
+import { toImageCheckResult } from '../../shared/utils/to-image-check-result.util';
 import { cloneCatalogItem } from '../../shared/utils/clone-catalog-item.util';
 import { HANDLE_ERROR_LOCALLY } from '../../shared/tokens/handle-error-locally.token';
 import { normalizeCollectionClonedFromId } from '../utils/normalize-collection-cloned-from-id.util';
+import { ImageUrlResponse } from '../../shared/interfaces/image-url-response.interface';
 import { FileUploadService } from '../../shared/services/file-upload.service';
 import { ProductType } from '../interfaces/product-type.type';
 import { Product } from '../interfaces/product.interface';
@@ -87,12 +89,16 @@ export class ProductService {
     );
   }
 
-  uploadProductFile(companyId: number | null | undefined, productId: number, file: File): Observable<void> {
+  uploadProductFile(companyId: number | null | undefined, productId: number, file: File): Observable<ImageUrlResponse> {
     return withCompanyId(companyId, (id) => this.fileUploadService.upload(id, 'product', productId, file));
   }
 
-  getProductFileUrl(companyId: number | null | undefined, productId: number): Observable<{ url: string }> {
+  getProductFileUrl(companyId: number | null | undefined, productId: number): Observable<ImageUrlResponse> {
     return withCompanyId(companyId, (id) => this.fileUploadService.getUrl(id, 'product', productId));
+  }
+
+  deleteProductFile(companyId: number | null | undefined, productId: number): Observable<void> {
+    return withCompanyId(companyId, (id) => this.fileUploadService.delete(id, 'product', productId));
   }
 
   cloneProduct(companyId: number | null | undefined, productId: number, targetCompanyId: number): Observable<Product> {
@@ -107,7 +113,7 @@ export class ProductService {
       this.fileUploadService.getUrl(id, 'product', productId, context).pipe(
         timeout(10000),
         map(() => true),
-        catchError((err) => of(err instanceof HttpErrorResponse && err.status === 404 ? false : null)),
+        catchError((err) => of(toImageCheckResult(err))),
       ),
     );
   }
