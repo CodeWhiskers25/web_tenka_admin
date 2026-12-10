@@ -1,15 +1,14 @@
 import { EnvironmentProviders, Provider, signal } from '@angular/core';
 import { of } from 'rxjs';
-
 import { Company } from '../../admin/interfaces/company.interface';
 import { BranchCountService } from '../../admin/services/branch-count-service';
 import { CompanyService } from '../../admin/services/company-service';
 import { provideComponentTestDeps } from './provide-component-test-deps';
-
 export const provideCatalogPageTesting = (
   dataProviders: Provider[],
+  baseProviders: (Provider | EnvironmentProviders)[] = provideComponentTestDeps(),
 ): (Provider | EnvironmentProviders)[] => [
-  ...provideComponentTestDeps(),
+  ...baseProviders,
   {
     provide: CompanyService,
     useValue: {
