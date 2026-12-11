@@ -23,12 +23,6 @@
     [(pageSize)]="pageSize"
     (pageEvent)="onPageChange($event)"
   >
-    <ng-template cellDef="name" let-value let-row="row">
-      {{ value }}
-      @if (isCloned(row)) {
-        <badge-custom [value]="true" trueText="Clonado" />
-      }
-    </ng-template>
 
     <ng-template cellDef="isActive" let-value>
       <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />

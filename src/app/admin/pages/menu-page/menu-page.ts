@@ -15,7 +15,6 @@ import { Menu } from '../../interfaces/menu.interface';
 import { createCompanyScopedList } from '../../../shared/utils/create-company-scoped-list.util';
 import { CatalogCloneAccessService } from '../../services/catalog-clone-access-service';
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
-import { isCloned } from '../../utils/is-cloned.util';
 import { MenuListParams } from '../../interfaces/menu-list-params.interface';
 
 @Component({
@@ -58,7 +57,6 @@ export class MenuPage {
   canCreate = this.userService.hasPermission('menu', 'C');
   canUpdate = this.userService.hasPermission('menu', 'U');
   canClone  = this.cloneAccess.canClone('menu');
-  isCloned  = isCloned;
 
   clonePanel = viewChild(CatalogClonePanel);
 

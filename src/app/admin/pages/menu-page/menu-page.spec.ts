@@ -10,8 +10,8 @@ import { BranchCountService } from '../../services/branch-count-service';
 import { Menu } from '../../interfaces/menu.interface';
 
 const menus = [
-  { id: 1, name: 'Original', isActive: true, clonedFromId: null },
-  { id: 2, name: 'Copia', isActive: true, clonedFromId: 4 },
+  { id: 1, name: 'Original', isActive: true },
+  { id: 2, name: 'Copia', isActive: true },
 ] as unknown as Menu[];
 
 describe('MenuPage', () => {
@@ -71,8 +71,4 @@ describe('MenuPage', () => {
     expect(element.textContent).not.toContain('Enviar a sucursal');
   });
 
-  it('renderiza Clonado solo en filas con clonedFromId', () => {
-    const element = render({ menu: ['R'] }, 0);
-    expect(element.textContent?.match(/Clonado/g)?.length).toBe(1);
-  });
 });
