@@ -1,0 +1,371 @@
+{
+  "pbtResults": {
+    "2.8 Escribir prueba de propiedad para la derivación del módulo": {
+      "status": "passed",
+      "lastRunTimestamp": 1796924575202
+    }
+  },
+  "executionHistory": {
+    "1. Crear tipos, constantes e interfaces compartidos": [
+      {
+        "executionId": "a522784d-409d-40aa-a8d3-8f6447532e4e",
+        "chatSessionId": "sess_8e9585e6-2940-4904-a8fb-3533dc455bbf",
+        "timestamp": 1796924070107
+      },
+      {
+        "executionId": "a522784d-409d-40aa-a8d3-8f6447532e4e",
+        "chatSessionId": "sess_8e9585e6-2940-4904-a8fb-3533dc455bbf",
+        "timestamp": 1796924112677
+      }
+    ],
+    "2.1 Crear `buildFileRoute` en `shared/utils/build-file-route.util.ts`": [
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924159160
+      },
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924221316
+      }
+    ],
+    "2.3 Crear `resolveImageUrl` en `shared/utils/resolve-image-url.util.ts`": [
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924161268
+      },
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924222110
+      }
+    ],
+    "2.5 Crear `toImageCheckResult` en `shared/utils/to-image-check-result.util.ts`": [
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924163110
+      },
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924222657
+      }
+    ],
+    "2.7 Crear `getFileModule` en `shared/utils/get-file-module.util.ts`": [
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924164754
+      },
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924223488
+      }
+    ],
+    "2.9 Crear `resolveFileAccess` en `shared/utils/resolve-file-access.util.ts`": [
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924166914
+      },
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924224294
+      }
+    ],
+    "2.11 Crear `isSupportedImageType` en `shared/utils/is-supported-image-type.util.ts`": [
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924180935
+      },
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924224753
+      }
+    ],
+    "2. Implementar utilidades puras": [
+      {
+        "executionId": "3d567785-4fcf-4da6-ad41-dae72661af3c",
+        "chatSessionId": "sess_fe59e6ac-97e2-4b77-b994-f263bb16d093",
+        "timestamp": 1796924224788
+      }
+    ],
+    "2.2 Escribir prueba de propiedad para la construcción de la ruta": [
+      {
+        "executionId": "34724be1-80b2-4b6c-abc6-ba226a08dfea",
+        "chatSessionId": "sess_3624fa04-7ba4-4098-bcd1-88a5fb9b58f4",
+        "timestamp": 1796924244439
+      },
+      {
+        "executionId": "34724be1-80b2-4b6c-abc6-ba226a08dfea",
+        "chatSessionId": "sess_3624fa04-7ba4-4098-bcd1-88a5fb9b58f4",
+        "timestamp": 1796924289936
+      }
+    ],
+    "2.4 Escribir prueba de propiedad para la resolución de URL": [
+      {
+        "executionId": "1c483359-cde0-41e6-a640-e00cf74a01a6",
+        "chatSessionId": "sess_0ae6c5f8-293a-4832-9a20-d226ef464ab6",
+        "timestamp": 1796924316725
+      },
+      {
+        "executionId": "1c483359-cde0-41e6-a640-e00cf74a01a6",
+        "chatSessionId": "sess_0ae6c5f8-293a-4832-9a20-d226ef464ab6",
+        "timestamp": 1796924404404
+      }
+    ],
+    "2.6 Escribir prueba de propiedad para la clasificación de la consulta": [
+      {
+        "executionId": "5d79d077-ef43-4c25-8f82-0a8b090242d2",
+        "chatSessionId": "sess_d2027334-0f3d-4f38-b647-66aaa79a7e52",
+        "timestamp": 1796924436032
+      },
+      {
+        "executionId": "5d79d077-ef43-4c25-8f82-0a8b090242d2",
+        "chatSessionId": "sess_d2027334-0f3d-4f38-b647-66aaa79a7e52",
+        "timestamp": 1796924477180
+      }
+    ],
+    "2.8 Escribir prueba de propiedad para la derivación del módulo": [
+      {
+        "executionId": "7d24c335-8149-4cfa-b78a-cca998d3e07b",
+        "chatSessionId": "sess_91a1d055-1216-4268-92c7-5f572726a72a",
+        "timestamp": 1796924516146
+      },
+      {
+        "executionId": "7d24c335-8149-4cfa-b78a-cca998d3e07b",
+        "chatSessionId": "sess_91a1d055-1216-4268-92c7-5f572726a72a",
+        "timestamp": 1796924583357
+      }
+    ],
+    "2.10 Escribir prueba de propiedad para la política de acceso": [
+      {
+        "executionId": "f7d2445a-c518-47c8-9ba3-cd1ac4dc8c45",
+        "chatSessionId": "sess_11d9cdc8-b54f-4b92-904c-d4bace2a91a6",
+        "timestamp": 1796924630458
+      },
+      {
+        "executionId": "f7d2445a-c518-47c8-9ba3-cd1ac4dc8c45",
+        "chatSessionId": "sess_11d9cdc8-b54f-4b92-904c-d4bace2a91a6",
+        "timestamp": 1796924685089
+      }
+    ],
+    "2.12 Escribir prueba de propiedad para la validación de tipo de archivo": [
+      {
+        "executionId": "9fa6be90-669b-439b-947a-edc5f743f670",
+        "chatSessionId": "sess_3882a55b-4a41-4051-b9ff-c18e9429ac73",
+        "timestamp": 1796924699936
+      },
+      {
+        "executionId": "9fa6be90-669b-439b-947a-edc5f743f670",
+        "chatSessionId": "sess_3882a55b-4a41-4051-b9ff-c18e9429ac73",
+        "timestamp": 1796924780991
+      }
+    ],
+    "3. Checkpoint de utilidades": [
+      {
+        "executionId": "1420facf-6422-44b2-a630-0de5719b20cd",
+        "chatSessionId": "sess_1555ae63-8ac3-4c81-b38a-635eac344ff8",
+        "timestamp": 1796924819080
+      },
+      {
+        "executionId": "1420facf-6422-44b2-a630-0de5719b20cd",
+        "chatSessionId": "sess_1555ae63-8ac3-4c81-b38a-635eac344ff8",
+        "timestamp": 1796924978710
+      }
+    ],
+    "4.1 Usar `buildFileRoute`, agregar `delete` y resolver la URL en `upload` y `getUrl`": [
+      {
+        "executionId": "a1306385-ceb7-4b76-b028-ea042ad2be54",
+        "chatSessionId": "sess_fdc7ace4-212c-49c5-b074-53e6c30ccfc1",
+        "timestamp": 1796925024876
+      },
+      {
+        "executionId": "a1306385-ceb7-4b76-b028-ea042ad2be54",
+        "chatSessionId": "sess_fdc7ace4-212c-49c5-b074-53e6c30ccfc1",
+        "timestamp": 1796925076865
+      }
+    ],
+    "4. Extender `FileUploadService`": [
+      {
+        "executionId": "a1306385-ceb7-4b76-b028-ea042ad2be54",
+        "chatSessionId": "sess_fdc7ace4-212c-49c5-b074-53e6c30ccfc1",
+        "timestamp": 1796925076893
+      }
+    ],
+    "4.2 Escribir pruebas de ejemplo con `HttpTestingController`": [
+      {
+        "executionId": "cd578cd4-f05d-4891-b2c8-cf2f19aec4dd",
+        "chatSessionId": "sess_0d5ac4c0-70ab-444e-a30d-2a6874bc6cb7",
+        "timestamp": 1796925096191
+      },
+      {
+        "executionId": "cd578cd4-f05d-4891-b2c8-cf2f19aec4dd",
+        "chatSessionId": "sess_0d5ac4c0-70ab-444e-a30d-2a6874bc6cb7",
+        "timestamp": 1796925165254
+      }
+    ],
+    "5. Extender servicios de dominio": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925206486
+      },
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925316772
+      }
+    ],
+    "5.2 Cambiar `ProductService.hasProductImage` para usar `toImageCheckResult`": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925321892
+      }
+    ],
+    "5.1 Agregar `deleteCategoryFile`, `deleteProductFile` y `deleteBranchFile`": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925326249
+      }
+    ],
+    "6.1 Implementar `admin/services/file-access.service.ts`": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925331449
+      },
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925450405
+      }
+    ],
+    "7.1 Agregar inputs `canUpload` y `canDelete`, output `deleteRequested` y validación de tipo": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925333954
+      },
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925450956
+      }
+    ],
+    "6. Crear `FileAccessService`": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925450480
+      }
+    ],
+    "7. Actualizar `UploadFileCustom`": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925450993
+      }
+    ],
+    "8.1 Actualizar `CategoryPage`": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925457686
+      },
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925539569
+      }
+    ],
+    "8.2 Actualizar `ProductPage` con el mismo comportamiento": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925460101
+      },
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925540271
+      }
+    ],
+    "8.3 Actualizar `FormBranch`": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925462188
+      },
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925540634
+      }
+    ],
+    "8. Integrar en las páginas": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925540667
+      }
+    ],
+    "9. Checkpoint final": [
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925543820
+      },
+      {
+        "executionId": "1fca2d6c-576d-4c49-aba4-3d249a0b8e46",
+        "chatSessionId": "sess_fae0e58f-7e7b-4d5a-9513-de5eb1315ba4",
+        "timestamp": 1796925583685
+      }
+    ],
+    "7.2 Escribir pruebas de ejemplo del componente": [
+      {
+        "executionId": "eadff742-a434-4995-bef8-daf696d5a256",
+        "chatSessionId": "sess_b99786d5-555a-4cbc-84cc-09017fcbbe4d",
+        "timestamp": 1796925606537
+      },
+      {
+        "executionId": "eadff742-a434-4995-bef8-daf696d5a256",
+        "chatSessionId": "sess_b99786d5-555a-4cbc-84cc-09017fcbbe4d",
+        "timestamp": 1796925654001
+      }
+    ],
+    "8.4 Escribir pruebas de ejemplo de las páginas": [
+      {
+        "executionId": "80bd59d1-c441-4fa1-b9f3-57c86d633ada",
+        "chatSessionId": "sess_22775104-5cc4-4761-9a84-979b7411d1b8",
+        "timestamp": 1796925671388
+      },
+      {
+        "executionId": "80bd59d1-c441-4fa1-b9f3-57c86d633ada",
+        "chatSessionId": "sess_22775104-5cc4-4761-9a84-979b7411d1b8",
+        "timestamp": 1796925853430
+      }
+    ],
+    "8.5 Escribir pruebas de ejemplo de mensajes del interceptor": [
+      {
+        "executionId": "88a68eef-a2d7-413a-8458-c04a55311dd7",
+        "chatSessionId": "sess_0e88d018-66c9-4d79-81d4-fe3f8629bf52",
+        "timestamp": 1796925884021
+      },
+      {
+        "executionId": "88a68eef-a2d7-413a-8458-c04a55311dd7",
+        "chatSessionId": "sess_0e88d018-66c9-4d79-81d4-fe3f8629bf52",
+        "timestamp": 1796925953793
+      }
+    ]
+  }
+}
