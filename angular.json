@@ -51,7 +51,14 @@
               "sourceMap": true
             },
             "production": {
-              "optimization": false,
+              "optimization": {
+                "scripts": false,
+                "styles": {
+                  "minify": false,
+                  "inlineCritical": false
+                },
+                "fonts": false
+              },
               "extractLicenses": false,
               "outputHashing": "all",
               "fileReplacements": [
