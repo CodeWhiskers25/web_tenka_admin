@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
+import { map } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonCustom } from '../../../../../shared/components/button-custom/button-custom';
 import { TableCustom, PageEvent } from '../../../../../shared/components/table-custom/table-custom';
 import { BadgeCustom } from '../../../../../shared/components/badge-custom/badge-custom';
 import { TableCellDef } from '../../../../../shared/components/table-custom/table-cell-def.directive';
 import { MenuService } from '../../../../services/menu-service';
-import { UserService } from '../../../../services/user-service';
+import { createCompanyScopedList } from '../../../../../shared/utils/create-company-scoped-list.util';
 import { MenuItem } from '../../../../interfaces/menu-item.interface';
 
 @Component({
@@ -18,7 +19,6 @@ export class ItemsPage {
   private route       = inject(ActivatedRoute);
   private router      = inject(Router);
   private menuService = inject(MenuService);
-  private userService = inject(UserService);
 
   menuId = signal<number>(Number(this.route.snapshot.paramMap.get('menuId')));
 
@@ -31,27 +31,24 @@ export class ItemsPage {
     { key: 'isActive',    label: 'Activo' },
   ];
 
-  data     = signal<MenuItem[]>([]);
-  total    = signal(0);
+  itemList = createCompanyScopedList<{ page: number; limit: number }, MenuItem>({
+    fetch: (companyId, params) =>
+      this.menuService
+        .getMenuItems(companyId, this.menuId(), params.page, params.limit)
+        .pipe(map(resp => ({ items: resp.menus, total: resp.total }))),
+    errorMessage: 'No se pudo cargar la lista de items.',
+  });
+  data     = this.itemList.items;
+  total    = this.itemList.total;
   page     = signal(1);
   pageSize = signal(10);
 
   constructor() {
-    this.loadItems(1, this.pageSize());
-  }
-
-  loadItems(page: number, limit: number) {
-    const companyId = this.userService.profile()?.companyId;
-    if (!companyId) return;
-
-    this.menuService.getMenuItems(companyId, this.menuId(), page, limit).subscribe(resp => {
-      this.data.set(resp.menus);
-      this.total.set(resp.total);
-    });
+    this.itemList.reload({ page: 1, limit: this.pageSize() });
   }
 
   onPageChange(event: PageEvent) {
-    this.loadItems(event.page, event.pageSize);
+    this.itemList.reload({ page: event.page, limit: event.pageSize });
   }
 
   goBack() {
