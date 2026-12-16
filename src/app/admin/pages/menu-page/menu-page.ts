@@ -102,7 +102,7 @@ export class MenuPage {
   }
 
   viewMenu(menu: Menu) {
-    this.router.navigateByUrl(`/admin/menu/${menu.id}/items`);
+    this.router.navigateByUrl(`/admin/menu/${menu.id}/categories`);
   }
 
   newMenu() {

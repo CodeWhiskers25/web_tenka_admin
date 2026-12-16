@@ -8,8 +8,20 @@
       (buttonClick)="goBack()"
     />
     <h2 class="flex-1">Categorías del menú</h2>
+    <div class="search-field">
+      <input-custom placeholder="Buscar categoría..." (valueChange)="onSearch($event)" />
+    </div>
+    @if (canViewItems()) {
+      <div class="flex-none">
+        <button-custom text="Ver todos los items" (buttonClick)="viewItems()" />
+      </div>
+    }
+    @if (canCreate()) {
+      <div class="flex-none">
+        <button-custom addClass="btn-primary" text="Nueva categoría" (buttonClick)="newCategory()" />
+      </div>
+    }
   </div>
-
   <table-custom
     [columns]="columns"
     [data]="data()"
@@ -17,11 +29,97 @@
     [total]="total()"
     [(page)]="page"
     [(pageSize)]="pageSize"
-    actionsPosition="start"
     (pageEvent)="onPageChange($event)"
   >
     <ng-template cellDef="isActive" let-value>
       <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
     </ng-template>
+    <ng-template #actions let-row>
+      <div class="flex gap-1">
+        @if (canViewItems()) {
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-info)"
+            iconSize="20px"
+            icon="icon-eye"
+            title="Ver items"
+            (buttonClick)="viewItems(row)"
+          />
+        }
+        @if (canUpdate()) {
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-secondary)"
+            iconSize="20px"
+            icon="icon-edit"
+            title="Editar"
+            (buttonClick)="editCategory(row)"
+          />
+          <button-custom
+            bgColor="transparent"
+            [iconColor]="row.isActive ? 'var(--color-success)' : 'var(--color-neutral)'"
+            iconSize="20px"
+            icon="icon-toggle-active"
+            [title]="row.isActive ? 'Inactivar' : 'Activar'"
+            (buttonClick)="toggleActive(row)"
+          />
+        }
+        @if (canDelete()) {
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-error)"
+            iconSize="20px"
+            icon="icon-trash"
+            title="Eliminar"
+            (buttonClick)="deleteCategory(row)"
+          />
+        }
+      </div>
+    </ng-template>
   </table-custom>
 </div>
+@if (showModal()) {
+  <div class="modal-overlay" (click)="onCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">{{ isEditMode ? 'Editar categoría' : 'Nueva categoría' }}</h3>
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="onCancel()"
+        />
+      </div>
+      <form [formGroup]="form" (submit)="onSubmit()" class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label>Nombre <span class="text-error">*</span></label>
+          <input-custom [controlForm]="form.controls['name']" placeholder="Ej: Bebidas" />
+        </div>
+        @if (isEditMode) {
+          <div class="flex items-center gap-2">
+            <switch-custom
+              label="Activo"
+              [checked]="!!form.controls['isActive'].value"
+              (checkedChange)="form.controls['isActive'].setValue($event)"
+            />
+          </div>
+        }
+        <div class="flex gap-2 justify-end mt-2">
+          <div class="flex-none">
+            <button-custom text="Cancelar" bgColor="#e8488a" (buttonClick)="onCancel()" />
+          </div>
+          <div class="flex-none">
+            <button-custom
+              [text]="isEditMode ? 'Actualizar' : 'Guardar'"
+              addClass="btn-primary"
+              typeButton="submit"
+              [isLoading]="isLoading()"
+            />
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+}

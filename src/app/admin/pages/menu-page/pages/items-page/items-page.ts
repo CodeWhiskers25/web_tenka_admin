@@ -1,57 +1,219 @@
-import { Component, inject, signal } from '@angular/core';
-import { map } from 'rxjs';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { finalize, map } from 'rxjs';
 import { ButtonCustom } from '../../../../../shared/components/button-custom/button-custom';
+import { InputCustom } from '../../../../../shared/components/input-custom/input-custom';
+import { SelectCustom } from '../../../../../shared/components/select-custom/select-custom';
+import { SwitchCustom } from '../../../../../shared/components/switch-custom/switch-custom';
 import { TableCustom, PageEvent } from '../../../../../shared/components/table-custom/table-custom';
 import { BadgeCustom } from '../../../../../shared/components/badge-custom/badge-custom';
 import { TableCellDef } from '../../../../../shared/components/table-custom/table-cell-def.directive';
-import { MenuService } from '../../../../services/menu-service';
+import { SelectOption } from '../../../../../shared/interfaces/select-option.interface';
 import { createCompanyScopedList } from '../../../../../shared/utils/create-company-scoped-list.util';
+import { MenuItemService } from '../../../../services/menu-item-service';
+import { MenuCategoryService } from '../../../../services/menu-category-service';
+import { ProductService } from '../../../../services/product-service';
+import { UserService } from '../../../../services/user-service';
 import { MenuItem } from '../../../../interfaces/menu-item.interface';
+import { MenuItemListParams } from '../../../../interfaces/menu-item-list-params.interface';
+import { MenuCategory } from '../../../../interfaces/menu-category.interface';
+import { Product } from '../../../../interfaces/product.interface';
+
+const ALL_CATEGORIES = 0;
+const CATALOG_PAGE_SIZE = 100;
 
 @Component({
   selector: 'app-items-page',
-  imports: [ButtonCustom, TableCustom, BadgeCustom, TableCellDef],
+  imports: [ButtonCustom, InputCustom, SelectCustom, SwitchCustom, TableCustom, BadgeCustom, TableCellDef, ReactiveFormsModule],
   templateUrl: './items-page.html',
   styleUrl: './items-page.scss'
 })
 export class ItemsPage {
-  private route       = inject(ActivatedRoute);
-  private router      = inject(Router);
-  private menuService = inject(MenuService);
+  private route               = inject(ActivatedRoute);
+  private router              = inject(Router);
+  private fb                  = inject(FormBuilder);
+  private menuItemService     = inject(MenuItemService);
+  private menuCategoryService = inject(MenuCategoryService);
+  private productService      = inject(ProductService);
+  private userService         = inject(UserService);
 
   menuId = signal<number>(Number(this.route.snapshot.paramMap.get('menuId')));
+  categoryFilter = signal<number>(Number(this.route.snapshot.queryParamMap.get('menuCategoryId')) || ALL_CATEGORIES);
 
   columns = [
-    { key: 'code',        label: 'Código' },
-    { key: 'name',        label: 'Nombre',      expand: true },
-    { key: 'category',    label: 'Categoría' },
-    { key: 'price',       label: 'Precio' },
-    { key: 'unitMeasure', label: 'Unidad' },
-    { key: 'isActive',    label: 'Activo' },
+    { key: 'productName',  label: 'Producto', expand: true },
+    { key: 'categoryName', label: 'Categoría' },
+    { key: 'price',        label: 'Precio' },
+    { key: 'isActive',     label: 'Activo' },
   ];
 
-  itemList = createCompanyScopedList<{ page: number; limit: number }, MenuItem>({
+  itemList = createCompanyScopedList<MenuItemListParams, MenuItem>({
     fetch: (companyId, params) =>
-      this.menuService
-        .getMenuItems(companyId, this.menuId(), params.page, params.limit)
-        .pipe(map(resp => ({ items: resp.menus, total: resp.total }))),
+      this.menuItemService
+        .getMenuItems(companyId, this.menuId(), params.page, params.limit, params.menuCategoryId)
+        .pipe(map(resp => ({ items: resp.items, total: resp.total }))),
     errorMessage: 'No se pudo cargar la lista de items.',
   });
-  data     = this.itemList.items;
-  total    = this.itemList.total;
-  page     = signal(1);
-  pageSize = signal(10);
+
+  categories = signal<MenuCategory[]>([]);
+  products   = signal<Product[]>([]);
+
+  rows = computed(() => {
+    const categoryNames = new Map(this.categories().map(c => [c.id, c.name]));
+    const productNames = new Map(this.products().map(p => [p.id, p.name]));
+    return this.itemList.items().map(item => ({
+      ...item,
+      productName: productNames.get(item.productId) ?? `Producto #${item.productId}`,
+      categoryName: categoryNames.get(item.menuCategoryId) ?? `Categoría #${item.menuCategoryId}`,
+    }));
+  });
+
+  categoryFilterOptions = computed<SelectOption[]>(() => [
+    { value: ALL_CATEGORIES, label: 'Todas las categorías' },
+    ...this.categories().map(c => ({ value: c.id, label: c.name })),
+  ]);
+  categoryOptions = computed<SelectOption[]>(() =>
+    this.categories().filter(c => c.isActive).map(c => ({ value: c.id, label: c.name })),
+  );
+  productOptions = computed<SelectOption[]>(() =>
+    this.products().filter(p => p.isActive).map(p => ({ value: p.id, label: `${p.code} - ${p.name}` })),
+  );
+
+  total     = this.itemList.total;
+  page      = signal(1);
+  pageSize  = signal(10);
+  showModal = signal(false);
+  isLoading = signal(false);
+  selectedItem = signal<MenuItem | null>(null);
+
+  canCreate = this.userService.hasPermission('menu_item', 'C');
+  canUpdate = this.userService.hasPermission('menu_item', 'U');
+  canDelete = this.userService.hasPermission('menu_item', 'D');
+
+  get isEditMode() { return this.selectedItem() !== null; }
+
+  filterControl = this.fb.control<number>(this.categoryFilter());
+
+  form = this.fb.group({
+    menuCategoryId: [null as number | null, Validators.required],
+    productId:      [null as number | null, Validators.required],
+    price:          [null as number | null, [Validators.required, Validators.min(0)]],
+    isActive:       [true],
+  });
 
   constructor() {
-    this.itemList.reload({ page: 1, limit: this.pageSize() });
+    this.loadItems(1, this.pageSize());
+    effect(() => {
+      if (this.itemList.companyId() === null) return;
+      untracked(() => this.loadCatalogs());
+    });
+  }
+
+  private loadCatalogs() {
+    const companyId = this.itemList.companyId();
+    if (!companyId) return;
+    this.menuCategoryService
+      .getMenuCategories(companyId, this.menuId(), 1, CATALOG_PAGE_SIZE)
+      .subscribe(resp => this.categories.set(resp.categories));
+    this.productService
+      .getProducts(companyId, 1, CATALOG_PAGE_SIZE, '', '', undefined, true)
+      .subscribe(resp => this.products.set(resp.products));
+  }
+
+  loadItems(page: number, limit: number) {
+    const menuCategoryId = this.categoryFilter() || null;
+    this.itemList.reload({ page, limit, menuCategoryId });
+  }
+
+  reloadCurrent() {
+    this.loadItems(this.page(), this.pageSize());
+  }
+
+  onCategoryFilterChange(value: string | number) {
+    this.categoryFilter.set(Number(value));
+    this.page.set(1);
+    this.loadItems(1, this.pageSize());
   }
 
   onPageChange(event: PageEvent) {
-    this.itemList.reload({ page: event.page, limit: event.pageSize });
+    this.loadItems(event.page, event.pageSize);
+  }
+
+  newItem() {
+    this.selectedItem.set(null);
+    this.form.reset({ menuCategoryId: this.categoryFilter() || null, productId: null, price: null, isActive: true });
+    this.form.controls.menuCategoryId.enable();
+    this.showModal.set(true);
+  }
+
+  editItem(item: MenuItem) {
+    this.selectedItem.set(item);
+    this.form.reset({
+      menuCategoryId: item.menuCategoryId,
+      productId: item.productId,
+      price: item.price,
+      isActive: item.isActive,
+    });
+    this.form.controls.menuCategoryId.disable();
+    this.showModal.set(true);
+  }
+
+  onSubmit() {
+    this.form.markAllAsTouched();
+    if (this.form.invalid) return;
+    const companyId = this.itemList.companyId();
+    if (!companyId) return;
+    const v = this.form.getRawValue();
+    const price = Number(v.price);
+    this.isLoading.set(true);
+    const current = this.selectedItem();
+    const request$ = current
+      ? this.menuItemService.updateMenuItem(companyId, this.menuId(), current.menuCategoryId, current.id, {
+          price,
+          productId: v.productId!,
+          isActive: v.isActive ?? true,
+        })
+      : this.menuItemService.createMenuItem(companyId, this.menuId(), v.menuCategoryId!, {
+          price,
+          productId: v.productId!,
+        });
+    request$.pipe(finalize(() => this.isLoading.set(false))).subscribe({
+      next: () => {
+        this.onCancel();
+        this.reloadCurrent();
+      },
+      error: (err: unknown) => console.error('Error al guardar item del menú:', err),
+    });
+  }
+
+  onCancel() {
+    this.form.reset();
+    this.selectedItem.set(null);
+    this.showModal.set(false);
+  }
+
+  toggleActive(item: MenuItem) {
+    const companyId = this.itemList.companyId();
+    if (!companyId) return;
+    this.menuItemService
+      .updateMenuItem(companyId, this.menuId(), item.menuCategoryId, item.id, { isActive: !item.isActive })
+      .subscribe({
+        next: () => this.reloadCurrent(),
+        error: (err: unknown) => console.error('Error al cambiar estado:', err),
+      });
+  }
+
+  deleteItem(item: MenuItem) {
+    const companyId = this.itemList.companyId();
+    if (!companyId) return;
+    this.menuItemService.deleteMenuItem(companyId, this.menuId(), item.menuCategoryId, item.id).subscribe({
+      next: () => this.reloadCurrent(),
+      error: (err: unknown) => console.error('Error al eliminar item del menú:', err),
+    });
   }
 
   goBack() {
-    this.router.navigateByUrl('/admin/menu');
+    this.router.navigate(['/admin/menu', this.menuId(), 'categories']);
   }
 }
