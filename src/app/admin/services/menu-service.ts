@@ -1,17 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildPagedParams } from '../../shared/utils/http-params.utils';
 import { omitAppliesToBranches } from '../../shared/utils/omit-applies-to-branches.util';
 import { withCompanyId } from '../../shared/utils/with-company-id.util';
 import { cloneCatalogItem } from '../../shared/utils/clone-catalog-item.util';
-import { extractCollection } from '../../shared/utils/extract-collection.util';
-import { normalizeCollectionClonedFromId } from '../utils/normalize-collection-cloned-from-id.util';
 import { Menu } from '../interfaces/menu.interface';
 import { MenuResponse } from '../interfaces/menu-response.interface';
-import { MenuItem } from '../interfaces/menu-item.interface';
-import { MenuItemResponse } from '../interfaces/menu-item-response.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -24,9 +20,7 @@ export class MenuService {
     const params = buildPagedParams(page, limit, search);
 
     return withCompanyId(companyId, (id) =>
-      this.http
-        .get<MenuResponse>(`${this.baseUrl}/menu/${id}`, { params })
-        .pipe(map((resp) => normalizeCollectionClonedFromId(resp, 'menus'))),
+      this.http.get<MenuResponse>(`${this.baseUrl}/menu/${id}`, { params }),
     );
   }
 
@@ -42,15 +36,6 @@ export class MenuService {
 
   deleteMenu(companyId: number | null | undefined, menuId: number): Observable<void> {
     return withCompanyId(companyId, (id) => this.http.delete<void>(`${this.baseUrl}/menu/${id}/${menuId}`));
-  }
-
-  getMenuItems(companyId: number | null | undefined, menuId: number, page: number = 1, limit: number = 10): Observable<MenuItemResponse> {
-    const params = buildPagedParams(page, limit);
-    return withCompanyId(companyId, (id) =>
-      this.http
-        .get<MenuItemResponse>(`${this.baseUrl}/menu/${id}/${menuId}`, { params })
-        .pipe(map((resp) => ({ ...resp, menus: extractCollection<MenuItem>(resp, 'menus') }))),
-    );
   }
 
   cloneMenu(companyId: number | null | undefined, menuId: number, targetCompanyId: number): Observable<Menu> {

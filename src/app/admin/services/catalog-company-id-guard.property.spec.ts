@@ -7,6 +7,9 @@ import * as fc from 'fast-check';
 import { CategoryService } from './category-service';
 import { ProductService } from './product-service';
 import { MenuService } from './menu-service';
+import { MenuCategoryService } from './menu-category-service';
+import { MenuItemService } from './menu-item-service';
+import { CreateMenuItemBody } from '../interfaces/create-menu-item-body.interface';
 import { CreateCategoryBody } from '../interfaces/create-category-body.interface';
 import { CreateProductBody } from '../interfaces/create-product-body.interface';
 import { AddComponentBody } from '../interfaces/add-component-body.interface';
@@ -27,6 +30,8 @@ describe('Guarda de companyId en servicios de catálogo', () => {
     const category = TestBed.inject(CategoryService);
     const product = TestBed.inject(ProductService);
     const menu = TestBed.inject(MenuService);
+    const menuCategory = TestBed.inject(MenuCategoryService);
+    const menuItem = TestBed.inject(MenuItemService);
     const file = new File(['x'], 'x.png');
 
     calls = {
@@ -49,8 +54,15 @@ describe('Guarda de companyId en servicios de catálogo', () => {
       'MenuService.createMenu': (id) => menu.createMenu(id as null, 'menú'),
       'MenuService.updateMenu': (id) => menu.updateMenu(id as null, 1, {}),
       'MenuService.deleteMenu': (id) => menu.deleteMenu(id as null, 1),
-      'MenuService.getMenuItems': (id) => menu.getMenuItems(id as null, 1),
       'MenuService.cloneMenu': (id) => menu.cloneMenu(id as null, 1, 2),
+      'MenuCategoryService.getMenuCategories': (id) => menuCategory.getMenuCategories(id as null, 1),
+      'MenuCategoryService.createMenuCategory': (id) => menuCategory.createMenuCategory(id as null, 1, 'x'),
+      'MenuCategoryService.updateMenuCategory': (id) => menuCategory.updateMenuCategory(id as null, 1, 2, {}),
+      'MenuCategoryService.deleteMenuCategory': (id) => menuCategory.deleteMenuCategory(id as null, 1, 2),
+      'MenuItemService.getMenuItems': (id) => menuItem.getMenuItems(id as null, 1),
+      'MenuItemService.createMenuItem': (id) => menuItem.createMenuItem(id as null, 1, 2, {} as CreateMenuItemBody),
+      'MenuItemService.updateMenuItem': (id) => menuItem.updateMenuItem(id as null, 1, 2, 3, {}),
+      'MenuItemService.deleteMenuItem': (id) => menuItem.deleteMenuItem(id as null, 1, 2, 3),
     };
   });
 

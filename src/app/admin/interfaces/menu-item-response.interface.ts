@@ -6,5 +6,5 @@ export interface MenuItemResponse {
   limit: number;
   totalPages: number;
   hasNextPage: boolean;
-  menus: MenuItem[];
+  items: MenuItem[];
 }

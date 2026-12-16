@@ -1,11 +1,7 @@
 export interface MenuItem {
   id: number;
-  idCategory: number;
-  name: string;
-  category: string;
+  menuCategoryId: number;
+  productId: number;
   price: number;
-  code: string;
-  description: string;
-  unitMeasure: string;
   isActive: boolean;
 }
