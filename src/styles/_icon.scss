@@ -156,6 +156,18 @@ span.icon.icon-toggle-active {
     height: 20px;
 }
 
+span.icon.icon-transfer {
+    -webkit-mask-image: url(/assets/icons/transfer.svg);
+    mask-image: url(/assets/icons/transfer.svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    background-color: #000;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
 span.icon.icon-trash {
     -webkit-mask-image: url(/assets/icons/trash.svg);
     mask-image: url(/assets/icons/trash.svg);

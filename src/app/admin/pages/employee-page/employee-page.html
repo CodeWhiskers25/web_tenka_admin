@@ -104,12 +104,27 @@
   }
 
   @if (showTransfer()) {
-    <app-transfer-employee
-      [companyId]="companyId()"
-      [employee]="selectedEmployee()"
-      (transferred)="onTransferred()"
-      (cancel)="onTransferCancel()"
-    />
+    <div class="modal-overlay" (click)="onTransferCancel()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="flex items-center mb-4">
+          <h3 class="flex-1">Transferir a {{ selectedEmployee()?.fullName }}</h3>
+          <button-custom
+            typeButton="button"
+            addClass="modal-close"
+            bgColor="transparent"
+            textColor="var(--color-base-content)"
+            text="✕"
+            (buttonClick)="onTransferCancel()"
+          />
+        </div>
+        <app-transfer-employee
+          [companyId]="companyId()"
+          [employee]="selectedEmployee()"
+          (transferred)="onTransferred()"
+          (cancel)="onTransferCancel()"
+        />
+      </div>
+    </div>
   }
 
   @if (showAssignRoles()) {
