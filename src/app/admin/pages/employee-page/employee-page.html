@@ -59,6 +59,15 @@
             [isDisabled]="!canTransfer()"
             (buttonClick)="openTransfer(row)"
           />
+          <button-custom
+            bgColor="transparent"
+            [iconColor]="row.isActive ? 'var(--color-success)' : 'var(--color-neutral)'"
+            iconSize="20px"
+            icon="icon-toggle-active"
+            [title]="row.isActive ? 'Inactivar' : 'Activar'"
+            [isDisabled]="!canToggleActive() || togglingAuthId() !== null"
+            (buttonClick)="toggleActive(row)"
+          />
         </div>
       </ng-template>
     </table-custom>

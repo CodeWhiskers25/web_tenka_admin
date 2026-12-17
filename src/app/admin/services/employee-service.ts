@@ -7,6 +7,7 @@ import { buildPagedParams } from '../../shared/utils/http-params.utils';
 import { EmployeeCreateRequest } from '../interfaces/employee-create-request.interface';
 import { EmployeeCreateResponse } from '../interfaces/employee-create-response.interface';
 import { EmployeeListResponse } from '../interfaces/employee-list-response.type';
+import { EmployeeToggleActiveResponse } from '../interfaces/employee-toggle-active-response.interface';
 import { EmployeeTransferRequest } from '../interfaces/employee-transfer-request.interface';
 import { EmployeeTransferResponse } from '../interfaces/employee-transfer-response.interface';
 import { UserDocumentView } from '../interfaces/user-document-view.interface';
@@ -63,6 +64,12 @@ export class EmployeeService {
     return this.http.put<EmployeeTransferResponse>(
       `${this.baseUrl}/employee/${companyId}`,
       body,
+    );
+  }
+  toggleActive(authId: number): Observable<EmployeeToggleActiveResponse> {
+    return this.http.put<EmployeeToggleActiveResponse>(
+      `${this.baseUrl}/auth/${authId}/toggle-active`,
+      {},
     );
   }
 }

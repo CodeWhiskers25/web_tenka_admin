@@ -76,6 +76,8 @@ export class EmployeePage {
   canCreate = this.userService.hasPermission('employee', 'C');
   canTransfer = this.userService.hasPermission('employee', 'U');
   canAssignRoles = this.userService.hasPermission('employee', 'U');
+  canToggleActive = this.userService.hasPermission('employee', 'U');
+  togglingAuthId = signal<number | null>(null);
 
   private search$ = new Subject<string>();
 
@@ -157,6 +159,29 @@ export class EmployeePage {
     this.showAssignRoles.set(true);
     this.loadAssignableRoles();
     this.loadCurrentRoles(employee.authId);
+  }
+
+  toggleActive(employee: Employee): void {
+    if (!this.canToggleActive()) {
+      this.showPermissionError();
+      return;
+    }
+    if (this.togglingAuthId() !== null) return;
+    this.togglingAuthId.set(employee.authId);
+    this.employeeService
+      .toggleActive(employee.authId)
+      .pipe(
+        catchError(() => EMPTY),
+        finalize(() => this.togglingAuthId.set(null)),
+      )
+      .subscribe((resp) => {
+        this.mainService.successModal(resp.msg);
+        this.data.update((employees) =>
+          employees.map((item) =>
+            item.authId === employee.authId ? { ...item, isActive: resp.isActive } : item,
+          ),
+        );
+      });
   }
 
   onAssignRolesChange(roleIds: number[]): void {
