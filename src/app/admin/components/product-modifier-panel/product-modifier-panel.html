@@ -1,0 +1,86 @@
+@if (isVisible()) {
+    <section class="product-modifier-panel flex flex-col gap-2">
+        <header class="flex items-center">
+            <h4 class="flex-1 product-modifier-title">{{ texts.title }}</h4>
+            @if (canCreate()) {
+                <div class="flex-none">
+                    <button-custom
+                        addClass="btn-primary"
+                        typeButton="button"
+                        [text]="texts.assign"
+                        (buttonClick)="openCreate()"
+                    />
+                </div>
+            }
+        </header>
+        @for (message of panelErrors(); track $index) {
+            <alert-custom typeAlert="ERROR" [text]="message" />
+        }
+        @for (assignment of assignments(); track assignment.assignmentId) {
+            <article class="product-modifier-item flex flex-col gap-1">
+                <header class="flex flex-wrap items-center gap-2">
+                    <span class="product-modifier-name flex-1">{{ assignment.groupName }}</span>
+                    <span class="product-modifier-limits">
+                        {{ texts.minimum }}: {{ assignment.minSelection }} · {{ texts.maximum }}: {{ assignment.maxSelection }}
+                    </span>
+                    <span class="product-modifier-badge" [class.product-modifier-badge-required]="isSelectionRequired(assignment.minSelection)">
+                        {{ isSelectionRequired(assignment.minSelection) ? texts.required : texts.optional }}
+                    </span>
+                    @if (canUpdate()) {
+                        <button-custom
+                            typeButton="button"
+                            bgColor="transparent"
+                            iconColor="var(--color-secondary)"
+                            iconSize="20px"
+                            icon="icon-edit"
+                            [title]="texts.edit"
+                            (buttonClick)="openEdit(assignment)"
+                        />
+                    }
+                    @if (canDelete()) {
+                        <button-custom
+                            typeButton="button"
+                            bgColor="transparent"
+                            iconColor="var(--color-error)"
+                            iconSize="20px"
+                            icon="icon-trash"
+                            [title]="texts.remove"
+                            (buttonClick)="askRemoval(assignment)"
+                        />
+                    }
+                </header>
+                <ul class="product-modifier-options">
+                    @for (option of assignment.options; track option.id) {
+                        <li>{{ option.name }}</li>
+                    } @empty {
+                        <li class="product-modifier-empty">{{ texts.noOptions }}</li>
+                    }
+                </ul>
+            </article>
+        } @empty {
+            <p class="product-modifier-empty">{{ texts.empty }}</p>
+        }
+        @if (isFormOpen()) {
+            <app-product-modifier-form
+                [groups]="availableGroups()"
+                [assignment]="editing()"
+                [isSaving]="isSaving()"
+                [errors]="formErrors()"
+                (submitted)="save($event)"
+                (cancelled)="closeForm()"
+            />
+        }
+    </section>
+    @if (pendingRemoval()) {
+        <modal-custom
+            typeAlert="WARNING"
+            [msg]="texts.confirmRemove"
+            [textOkButton]="texts.remove"
+            [textCloseButton]="texts.cancel"
+            [okLoading]="isRemoving()"
+            [okDisabled]="isRemoving()"
+            (buttonOkClick)="confirmRemoval()"
+            (buttonCloseClick)="cancelRemoval()"
+        />
+    }
+}

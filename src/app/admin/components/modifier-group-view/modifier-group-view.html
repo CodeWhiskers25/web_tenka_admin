@@ -1,0 +1,30 @@
+@if (modifiers().length > 0) {
+    <section class="modifier-groups flex flex-col gap-2">
+        <h4 class="modifier-groups-title">{{ texts.title }}</h4>
+        @for (group of modifiers(); track group.groupId) {
+            <article class="modifier-group flex flex-col gap-1">
+                <header class="modifier-group-header flex flex-wrap items-center gap-2">
+                    <span class="modifier-group-name">{{ group.groupName }}</span>
+                    <span class="modifier-group-limits">
+                        {{ texts.minimum }}: {{ group.minSelection }} · {{ texts.maximum }}: {{ group.maxSelection }}
+                    </span>
+                    <span class="modifier-group-badge" [class.modifier-group-badge-required]="isSelectionRequired(group.minSelection)">
+                        {{ isSelectionRequired(group.minSelection) ? texts.required : texts.optional }}
+                    </span>
+                </header>
+                <ul class="modifier-options">
+                    @for (option of group.options; track option.id) {
+                        <li class="modifier-option flex justify-between">
+                            <span>{{ option.name }}</span>
+                            @if (option.extraPrice !== undefined && option.extraPrice !== null) {
+                                <span class="modifier-option-price">{{ formatPrice(option.extraPrice) }}</span>
+                            }
+                        </li>
+                    } @empty {
+                        <li class="modifier-option-empty">{{ texts.noOptions }}</li>
+                    }
+                </ul>
+            </article>
+        }
+    </section>
+}

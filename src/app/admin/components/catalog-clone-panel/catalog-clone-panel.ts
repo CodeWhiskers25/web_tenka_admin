@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { MainService } from '../../../shared/services/main-service';
 import { CATALOG_BASE_MODULE } from '../../constants/catalog-base-module.constant';
+import { CLONE_MODIFIERS_NOTICE } from '../../constants/clone-modifiers-notice.constant';
 import { CatalogCloneSource } from '../../interfaces/catalog-clone-source.interface';
 import { CloneResult } from '../../interfaces/clone-result.interface';
 import { CatalogCloneService } from '../../services/catalog-clone-service';
@@ -37,6 +38,8 @@ export class CatalogClonePanel {
   activeItem = signal<CatalogCloneSource | null>(null);
   cloneResult = signal<CloneResult | null>(null);
   showImageNotice = signal(false);
+  hasModifiers = signal(false);
+  modifiersNotice = CLONE_MODIFIERS_NOTICE;
 
   selectorItems = computed(() => {
     const item = this.activeItem();
@@ -47,6 +50,7 @@ export class CatalogClonePanel {
 
   open(item: CatalogCloneSource): void {
     this.activeItem.set({ id: item.id, name: item.name });
+    this.hasModifiers.set(this.kind() === 'product' && (item.modifiers?.length ?? 0) > 0);
   }
 
   closeSelector(): void {

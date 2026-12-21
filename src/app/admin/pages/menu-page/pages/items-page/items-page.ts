@@ -15,6 +15,9 @@ import { MenuItemService } from '../../../../services/menu-item-service';
 import { MenuCategoryService } from '../../../../services/menu-category-service';
 import { ProductService } from '../../../../services/product-service';
 import { UserService } from '../../../../services/user-service';
+import { ModifierGroupsView } from '../../../../components/modifier-group-view/modifier-group-view';
+import { SelectionValidatorPanel } from '../../../../components/selection-validator-panel/selection-validator-panel';
+import { AlertCustom } from '../../../../../shared/components/alert-custom/alert-custom';
 import { MenuItem } from '../../../../interfaces/menu-item.interface';
 import { MenuItemListParams } from '../../../../interfaces/menu-item-list-params.interface';
 import { MenuCategory } from '../../../../interfaces/menu-category.interface';
@@ -25,7 +28,7 @@ const CATALOG_PAGE_SIZE = 100;
 
 @Component({
   selector: 'app-items-page',
-  imports: [ButtonCustom, InputCustom, SelectCustom, SwitchCustom, TableCustom, BadgeCustom, TableCellDef, ReactiveFormsModule],
+  imports: [ButtonCustom, InputCustom, SelectCustom, SwitchCustom, TableCustom, BadgeCustom, TableCellDef, ModifierGroupsView, SelectionValidatorPanel, AlertCustom, ReactiveFormsModule],
   templateUrl: './items-page.html',
   styleUrl: './items-page.scss'
 })
@@ -90,6 +93,10 @@ export class ItemsPage {
   canCreate = this.userService.hasPermission('menu_item', 'C');
   canUpdate = this.userService.hasPermission('menu_item', 'U');
   canDelete = this.userService.hasPermission('menu_item', 'D');
+
+  canValidateSelection = this.userService.hasPermission('modifier_selection', 'R');
+  validatingItemId = signal<number | null>(null);
+  selectionNotice = signal<string | null>(null);
 
   get isEditMode() { return this.selectedItem() !== null; }
 
@@ -211,6 +218,16 @@ export class ItemsPage {
       next: () => this.reloadCurrent(),
       error: (err: unknown) => console.error('Error al eliminar item del menú:', err),
     });
+  }
+
+  openSelectionValidator(item: MenuItem) {
+    this.selectionNotice.set(null);
+    this.validatingItemId.set(item.id);
+  }
+
+  closeSelectionValidator(message: string | null) {
+    this.validatingItemId.set(null);
+    this.selectionNotice.set(message);
   }
 
   goBack() {

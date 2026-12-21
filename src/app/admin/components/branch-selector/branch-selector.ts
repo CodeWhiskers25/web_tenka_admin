@@ -33,6 +33,7 @@ export class BranchSelector implements OnInit {
   kind = input.required<CatalogKind>();
   source = input.required<{ id: number; name: string }>();
   companyId = input.required<number>();
+  extraNotice = input<string | null>(null);
 
   cloned = output<CloneResult>();
   closed = output<void>();

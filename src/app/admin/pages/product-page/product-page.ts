@@ -24,10 +24,13 @@ import { CatalogCloneAccessService } from '../../services/catalog-clone-access-s
 import { isCloned } from '../../utils/is-cloned.util';
 import { createCompanyScopedList } from '../../../shared/utils/create-company-scoped-list.util';
 import { AlertCustom } from '../../../shared/components/alert-custom/alert-custom';
+import { ModifierGroupsView } from '../../components/modifier-group-view/modifier-group-view';
+import { ProductModifierPanel } from '../../components/product-modifier-panel/product-modifier-panel';
+import { getErrorMessage } from '../../../shared/utils/http-error.utils';
 
 @Component({
   selector: 'app-product-page',
-  imports: [TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom],
+  imports: [TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom, ModifierGroupsView, ProductModifierPanel],
   templateUrl: './product-page.html',
   styleUrl: './product-page.scss'
 })
@@ -85,6 +88,7 @@ export class ProductPage {
   modalStep         = signal<1 | 2>(1);
   isLoading         = signal(false);
   isUploading       = signal(false);
+  formError         = signal<string | null>(null);
   selectedProduct   = signal<Product | null>(null);
   createdProduct    = signal<Product | null>(null);
   selectedFile      = signal<File | null>(null);
@@ -268,6 +272,7 @@ export class ProductPage {
   }
 
   editProduct(product: Product) {
+    this.formError.set(null);
     this.selectedProduct.set(product);
     this.createdProduct.set(null);
     this.selectedFile.set(null);
@@ -312,6 +317,7 @@ export class ProductPage {
   }
 
   onSubmit() {
+    this.formError.set(null);
     this.form.markAllAsTouched();
     if (this.form.invalid) return;
 
@@ -354,7 +360,7 @@ export class ProductPage {
               error: (err: unknown) => console.error('Error al subir imagen:', err),
             });
           },
-          error: (err: unknown) => console.error('Error al actualizar producto:', err),
+          error: (err: unknown) => this.handleUpdateError(err),
         });
     } else {
       this.productService.createProduct(companyId, body)
@@ -370,6 +376,14 @@ export class ProductPage {
           error: (err: unknown) => console.error('Error al crear producto:', err),
         });
     }
+  }
+
+  private handleUpdateError(err: unknown) {
+    if (err instanceof HttpErrorResponse && err.status === 409) {
+      this.formError.set(getErrorMessage(err, 'No se puede cambiar la categoría del producto.'));
+      return;
+    }
+    console.error('Error al actualizar producto:', err);
   }
 
   onCancel() {
@@ -404,6 +418,7 @@ export class ProductPage {
   }
 
   closeModal() {
+    this.formError.set(null);
     this.form.reset();
     this.selectedProduct.set(null);
     this.createdProduct.set(null);

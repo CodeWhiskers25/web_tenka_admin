@@ -17,6 +17,7 @@ import { MenuCategoryPage } from "./pages/menu-page/pages/menu-category-page/men
 import { ItemsPage } from "./pages/menu-page/pages/items-page/items-page";
 import { CategoryPage } from "./pages/category-page/category-page";
 import { CompanySettingsPage } from "./pages/company-settings-page/company-settings-page";
+import { ModifierGroupPage } from "./pages/modifier-group-page/modifier-group-page";
 
 export const adminRoutes: Routes = [
     {
@@ -93,6 +94,12 @@ export const adminRoutes: Routes = [
                 path: 'product',
                 data: { id: "product", title: "Productos" },
                 component: ProductPage,
+                canMatch: [notAuthenticatedGuardGuard, permissionGuard]
+            },
+            {
+                path: 'modifier',
+                data: { id: "modifier_group", title: "Modificadores" },
+                component: ModifierGroupPage,
                 canMatch: [notAuthenticatedGuardGuard, permissionGuard]
             },
             {

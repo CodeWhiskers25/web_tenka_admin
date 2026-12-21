@@ -6,6 +6,7 @@ import { buildPagedParams } from '../../shared/utils/http-params.utils';
 import { omitAppliesToBranches } from '../../shared/utils/omit-applies-to-branches.util';
 import { withCompanyId } from '../../shared/utils/with-company-id.util';
 import { toImageCheckResult } from '../../shared/utils/to-image-check-result.util';
+import { normalizeModifiers } from '../../shared/utils/normalize-modifiers.util';
 import { cloneCatalogItem } from '../../shared/utils/clone-catalog-item.util';
 import { HANDLE_ERROR_LOCALLY } from '../../shared/tokens/handle-error-locally.token';
 import { normalizeCollectionClonedFromId } from '../utils/normalize-collection-cloned-from-id.util';
@@ -49,7 +50,10 @@ export class ProductService {
     return withCompanyId(companyId, (id) =>
       this.http
         .get<ProductResponse>(`${this.baseUrl}/product/${id}`, { params })
-        .pipe(map((resp) => normalizeCollectionClonedFromId(resp, 'products'))),
+        .pipe(
+          map((resp) => normalizeCollectionClonedFromId(resp, 'products')),
+          map((resp) => ({ ...resp, products: resp.products.map((product) => normalizeModifiers(product)) })),
+        ),
     );
   }
 

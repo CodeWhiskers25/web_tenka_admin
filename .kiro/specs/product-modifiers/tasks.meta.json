@@ -1,0 +1,660 @@
+{
+  "pbtResults": {
+    "2.6 Escribir la prueba de propiedad de grupo obligatorio": {
+      "status": "passed",
+      "lastRunTimestamp": 1797856195796
+    },
+    "2.7 Escribir la prueba de propiedad de normalización de modificadores": {
+      "status": "passed",
+      "lastRunTimestamp": 1797856233115
+    },
+    "2.10 Escribir la prueba de propiedad de validación de selección en el cliente": {
+      "status": "passed",
+      "lastRunTimestamp": 1797856424979
+    },
+    "2.9 Escribir la prueba de propiedad del cuerpo de selección": {
+      "status": "passed",
+      "lastRunTimestamp": 1797856427579
+    },
+    "3.3 Escribir la prueba de propiedad de ruta con id de empresa": {
+      "status": "passed",
+      "lastRunTimestamp": 1797856449458
+    }
+  },
+  "executionHistory": {
+    "1.1 Crear las interfaces de modificadores en `admin/interfaces`, una por archivo, y reexportarlas en `index.ts`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855768926
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855776427
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855907394
+      }
+    ],
+    "1.2 Agregar `isSystem` a `Category`, `modifiers` a `Product` y `modifiers` con `extraPrice` a `MenuItem`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855768994
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855911366
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856092890
+      }
+    ],
+    "2.1 Implementar `validateGroupName`, `validateSelectionLimits` e `isSelectionRequired`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769147
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855914304
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856093551
+      }
+    ],
+    "2.2 Implementar `validateClientSelection` y `buildSelectionBody`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769217
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855916390
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856094292
+      }
+    ],
+    "2.3 Implementar `formatPrice`, `extractErrorMessages` y `normalizeModifiers`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769283
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855918780
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856094839
+      }
+    ],
+    "2.4 Escribir la prueba de propiedad de validación del nombre de grupo": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769345
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856099789
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856299185
+      }
+    ],
+    "2.5 Escribir la prueba de propiedad de validación de límites": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769395
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856101808
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856299895
+      }
+    ],
+    "2.6 Escribir la prueba de propiedad de grupo obligatorio": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769447
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856103406
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856300710
+      }
+    ],
+    "2.7 Escribir la prueba de propiedad de normalización de modificadores": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769502
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856105308
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856301499
+      }
+    ],
+    "2.8 Escribir la prueba de propiedad de formato de precio": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769551
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856107075
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856302061
+      }
+    ],
+    "2.9 Escribir la prueba de propiedad del cuerpo de selección": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769600
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856306033
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856457505
+      }
+    ],
+    "2.10 Escribir la prueba de propiedad de validación de selección en el cliente": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769662
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856308048
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856458288
+      }
+    ],
+    "2.11 Escribir la prueba de propiedad de extracción de mensajes de error": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769717
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856309890
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856459089
+      }
+    ],
+    "3.1 Crear `ModifierService` con las 12 operaciones usando `withCompanyId`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769825
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855921056
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856095432
+      }
+    ],
+    "3.2 Aplicar `normalizeModifiers` en `ProductService.getProducts` y `MenuItemService.getMenuItems`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769886
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856312317
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856459880
+      }
+    ],
+    "3.3 Escribir la prueba de propiedad de ruta con id de empresa": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769947
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856314285
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856460553
+      }
+    ],
+    "3.4 Escribir pruebas de ejemplo de `ModifierService` con `HttpTestingController`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855769995
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856465652
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856687509
+      }
+    ],
+    "4. Checkpoint: modelos, utilidades y servicio": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770047
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856690325
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856900840
+      }
+    ],
+    "5.1 Registrar la ruta `modifier` (`id: 'modifier_group'`) en `admin.routes.ts` y la entrada de menú en `side-bar.ts`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770098
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856905951
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857043186
+      }
+    ],
+    "5.2 Crear `ModifierGroupPage` y `ModifierGroupForm` con listado, crear, editar y eliminar con confirmación": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770148
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857051320
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857439439
+      }
+    ],
+    "5.3 Crear `ModifierOptionList` con selector de productos de la categoría de sistema, activar o desactivar y quitar opción": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770196
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857447574
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857781959
+      }
+    ],
+    "5.4 Escribir pruebas de ejemplo de `ModifierGroupPage`, `ModifierGroupForm` y `ModifierOptionList`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770246
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857786605
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858228312
+      }
+    ],
+    "6.1 Crear `ModifierGroupsView` de solo lectura con límites, obligatoriedad y `extraPrice` opcional": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770303
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856908613
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857043962
+      }
+    ],
+    "6.2 Crear `ProductModifierForm` y `ProductModifierPanel` con listar, asignar, editar límites y quitar": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770362
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857054260
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857438426
+      }
+    ],
+    "6.3 Integrar en `ProductPage` el panel en modo edición, la vista de modificadores en el listado y el error `409` de cambio de categoría": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770416
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857450390
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857780303
+      }
+    ],
+    "6.4 Escribir pruebas de ejemplo de `ProductModifierPanel` y de la integración en `ProductPage`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770480
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857789409
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858229247
+      }
+    ],
+    "7.1 Actualizar `CategoryPage` para deshabilitar renombrar, desactivar y eliminar cuando `isSystem` es `true`, mostrar la insignia \"Sistema\" y mostrar el error `409`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770531
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856910652
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857045010
+      }
+    ],
+    "7.2 Escribir pruebas de ejemplo de `CategoryPage` con una categoría de sistema": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770584
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857056485
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857441267
+      }
+    ],
+    "8.1 Mostrar en `ItemsPage` los modificadores con `extraPrice` usando `ModifierGroupsView`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770647
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857058815
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857440466
+      }
+    ],
+    "8.2 Crear `SelectionValidatorPanel` e integrarlo en `ItemsPage`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770701
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857453764
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857781077
+      }
+    ],
+    "8.3 Escribir pruebas de ejemplo de `SelectionValidatorPanel` y de `ItemsPage`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770762
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857791628
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858229973
+      }
+    ],
+    "9.1 Agregar en `CatalogClonePanel` el aviso de clonado de modificadores cuando el producto tiene modificadores": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770818
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856912901
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857045929
+      }
+    ],
+    "9.2 Escribir pruebas de ejemplo del aviso de clonado y del mensaje de permisos `400`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770876
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857061102
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857442139
+      }
+    ],
+    "10. Checkpoint final": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797855770935
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858233396
+      },
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858392546
+      }
+    ],
+    "1. Modelos de datos": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856093074
+      }
+    ],
+    "2. Utilidades puras en `shared/utils`": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856459129
+      }
+    ],
+    "3. Servicio de modificadores": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797856687573
+      }
+    ],
+    "7. Categoría de sistema": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857441340
+      }
+    ],
+    "9. Clonación y errores globales": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797857442206
+      }
+    ],
+    "5. Página de grupos y opciones": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858228439
+      }
+    ],
+    "6. Asignación de grupos a productos": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858229294
+      }
+    ],
+    "8. Ítems de menú y validación de selección": [
+      {
+        "executionId": "cc7762e7-e5ee-407c-993f-80fa0054ff58",
+        "chatSessionId": "sess_440ea9d1-e984-4c80-b2f8-e46c78e8d708",
+        "timestamp": 1797858230029
+      }
+    ]
+  }
+}

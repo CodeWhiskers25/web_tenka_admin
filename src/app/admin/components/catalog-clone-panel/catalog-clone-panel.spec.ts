@@ -10,6 +10,7 @@ import { CompanyService } from '../../services/company-service';
 import { UserService } from '../../services/user-service';
 import { MainService } from '../../../shared/services/main-service';
 import { CloneResult } from '../../interfaces/clone-result.interface';
+import { CLONE_MODIFIERS_NOTICE } from '../../constants/clone-modifiers-notice.constant';
 import { CatalogKind } from '../../type/catalog-kind.type';
 
 describe('CatalogClonePanel', () => {
@@ -121,5 +122,26 @@ describe('CatalogClonePanel', () => {
     const fixture = createPanel('category');
     fixture.componentInstance.onCloned(buildResult('category'));
     expect(checkProductImage).not.toHaveBeenCalled();
+  });
+  it('muestra el aviso de clonado de modificadores en un producto con modificadores', () => {
+    const fixture = createPanel('product');
+    fixture.componentInstance.open({ id: 1, name: 'Hamburguesa', modifiers: [{ id: 5 }] } as never);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.hasModifiers()).toBeTrue();
+    expect(noticeText(fixture)).toContain(CLONE_MODIFIERS_NOTICE);
+  });
+  it('omite el aviso de modificadores en un producto sin modificadores', () => {
+    const fixture = createPanel('product');
+    fixture.componentInstance.open({ id: 1, name: 'Agua', modifiers: [] } as never);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.hasModifiers()).toBeFalse();
+    expect(noticeText(fixture)).not.toContain(CLONE_MODIFIERS_NOTICE);
+  });
+  it('omite el aviso de modificadores en una categoría', () => {
+    const fixture = createPanel('category');
+    fixture.componentInstance.open({ id: 1, name: 'Bebidas', modifiers: [{ id: 5 }] } as never);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.hasModifiers()).toBeFalse();
+    expect(noticeText(fixture)).not.toContain(CLONE_MODIFIERS_NOTICE);
   });
 });

@@ -1,0 +1,30 @@
+.modifier-groups-title {
+    font-weight: 600;
+}
+.modifier-group {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 0.5rem;
+}
+.modifier-group-name {
+    font-weight: 600;
+}
+.modifier-group-limits,
+.modifier-option {
+    font-size: var(--text-sm);
+}
+.modifier-group-badge {
+    font-size: var(--text-xs);
+}
+.modifier-group-badge-required {
+    font-weight: 600;
+}
+.modifier-options {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.modifier-option-empty {
+    font-size: var(--text-sm);
+    opacity: 0.7;
+}

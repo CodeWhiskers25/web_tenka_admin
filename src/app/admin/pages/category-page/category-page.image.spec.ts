@@ -2,7 +2,7 @@ import { describeImagePageBehavior } from '../../../shared/testing/image-page/de
 import { Category } from '../../interfaces/category.interface';
 import { CategoryPage } from './category-page';
 
-const category: Category = { id: 5, name: 'Bebidas', description: '', isActive: true, clonedFromId: null };
+const category: Category = { id: 5, name: 'Bebidas', description: '', isActive: true, isSystem: false, clonedFromId: null };
 
 describeImagePageBehavior<CategoryPage>({
   resourceType: 'category',

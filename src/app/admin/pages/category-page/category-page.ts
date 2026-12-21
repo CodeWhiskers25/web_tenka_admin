@@ -16,6 +16,8 @@ import { CatalogCloneAccessService } from '../../services/catalog-clone-access-s
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
 import { Category } from '../../interfaces/category.interface';
 import { isCloned } from '../../utils/is-cloned.util';
+import { MainService } from '../../../shared/services/main-service';
+import { getErrorMessage } from '../../../shared/utils/http-error.utils';
 import { createCompanyScopedList } from '../../../shared/utils/create-company-scoped-list.util';
 
 @Component({
@@ -30,6 +32,7 @@ export class CategoryPage {
   private fb              = inject(FormBuilder);
   private cloneAccess     = inject(CatalogCloneAccessService);
   private fileAccess      = inject(FileAccessService);
+  private mainService     = inject(MainService);
 
   private list = createCompanyScopedList<{ page: number; limit: number }, Category>({
     fetch: (companyId, { page, limit }) =>
@@ -157,7 +160,7 @@ export class CategoryPage {
             error: (err: unknown) => console.error('Error al subir imagen:', err),
           });
         },
-        error: (err: unknown) => console.error('Error al actualizar categoría:', err),
+        error: (err: unknown) => this.handleMutationError(err, 'Error al actualizar categoría:'),
       });
 
     } else {
@@ -186,7 +189,7 @@ export class CategoryPage {
       isActive:    !category.isActive,
     }).subscribe({
       next: () => this.loadCategories(this.page(), this.pageSize()),
-      error: (err: unknown) => console.error('Error al cambiar estado:', err),
+      error: (err: unknown) => this.handleMutationError(err, 'Error al cambiar estado:'),
     });
   }
 
@@ -196,7 +199,7 @@ export class CategoryPage {
 
     this.categoryService.deleteCategory(companyId, category.id).subscribe({
       next: () => this.loadCategories(this.page(), this.pageSize()),
-      error: (err: unknown) => console.error('Error al eliminar categoría:', err),
+      error: (err: unknown) => this.handleMutationError(err, 'Error al eliminar categoría:'),
     });
   }
 
@@ -214,6 +217,13 @@ export class CategoryPage {
         if (err instanceof HttpErrorResponse && err.status === 404) this.clearImage();
       },
     });
+  }
+  private handleMutationError(err: unknown, logLabel: string) {
+    if (err instanceof HttpErrorResponse && err.status === 409) {
+      this.mainService.errorModal(getErrorMessage(err, 'No se puede modificar la categoría de sistema.'));
+      return;
+    }
+    console.error(logLabel, err);
   }
   private clearImage() {
     this.imageUrl.set(null);

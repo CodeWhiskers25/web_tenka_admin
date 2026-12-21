@@ -98,6 +98,7 @@
     </ng-template>
 
     <ng-template #expandedRow let-row>
+      <app-modifier-groups-view [modifiers]="row.modifiers ?? []" />
       <div class="component-panel">
         <p class="component-title">Componentes</p>
 
@@ -306,6 +307,10 @@
             <input-custom [controlForm]="form.controls['description']" placeholder="Descripción del producto" />
           </div>
 
+          @if (formError(); as message) {
+            <alert-custom typeAlert="ERROR" [text]="message" />
+          }
+
           <div class="flex gap-2 justify-end mt-2">
             <div class="flex-none">
               <button-custom text="Cancelar" bgColor="#e8488a" (buttonClick)="onCancel()" />
@@ -321,6 +326,12 @@
           </div>
 
         </form>
+
+        @if (selectedProduct(); as product) {
+          @if (companyId(); as activeCompanyId) {
+            <app-product-modifier-panel [companyId]="activeCompanyId" [product]="product" />
+          }
+        }
       }
 
       @if (modalStep() === 2) {

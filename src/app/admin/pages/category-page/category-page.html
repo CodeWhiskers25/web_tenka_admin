@@ -22,6 +22,12 @@
       <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
     </ng-template>
 
+    <ng-template cellDef="name" let-value let-row="row">
+      <span>{{ value }}</span>
+      @if (row.isSystem) {
+        <badge-custom [value]="true" trueText="Sistema" trueColor="var(--color-neutral)" />
+      }
+    </ng-template>
     <ng-template cellDef="clonedFromId" let-row="row">
       @if (isCloned(row)) {
         <badge-custom [value]="true" trueText="Clonado" />
@@ -44,6 +50,7 @@
             iconColor="var(--color-secondary)"
             iconSize="20px"
             icon="icon-edit"
+            [isDisabled]="row.isSystem"
             (buttonClick)="editCategory(row)"
           />
           <button-custom
@@ -52,6 +59,7 @@
             iconSize="20px"
             icon="icon-toggle-active"
             [title]="row.isActive ? 'Inactivar' : 'Activar'"
+            [isDisabled]="row.isSystem"
             (buttonClick)="toggleActive(row)"
           />
           <button-custom
@@ -60,6 +68,7 @@
             iconSize="20px"
             icon="icon-trash"
             title="Eliminar"
+            [isDisabled]="row.isSystem"
             (buttonClick)="deleteCategory(row)"
           />
         </div>

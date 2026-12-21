@@ -3,5 +3,6 @@ export interface Category {
   name: string;
   description: string;
   isActive: boolean;
+  isSystem: boolean;
   clonedFromId: number | null;
 }

@@ -11,6 +11,9 @@
             <p class="branch-selector-scope mb-3">{{ scopeText() }}</p>
         }
 
+        @if (extraNotice()) {
+            <alert-custom class="block mb-3" typeAlert="WARNING" [text]="extraNotice()!" />
+        }
         @if (isLoadingBranches()) {
             <div class="flex justify-center p-3">
                 <spinner-custom />
