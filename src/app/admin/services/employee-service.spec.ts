@@ -525,6 +525,7 @@ describe('EmployeeService — superficie de la API y migración (smoke)', () => 
     'getUserByDocument',
     'createEmployee',
     'transferEmployee',
+    'toggleActive',
   ] as const;
 
   // Métodos del flujo previo que ya no deben existir en el servicio.
@@ -536,7 +537,6 @@ describe('EmployeeService — superficie de la API y migración (smoke)', () => 
     'uploadUserFile',
     'getProfilePhotoUrl',
     'deleteProfilePhoto',
-    'toggleActive',
     'deleteEmployee',
   ] as const;
 
