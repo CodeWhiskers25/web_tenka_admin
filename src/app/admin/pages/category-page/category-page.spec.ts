@@ -12,8 +12,8 @@ import { MainService } from '../../../shared/services/main-service';
 import { Category } from '../../interfaces/category.interface';
 
 const categories = [
-  { id: 1, name: 'Original', description: '', isActive: true, clonedFromId: null },
-  { id: 2, name: 'Copia', description: '', isActive: true, clonedFromId: 7 },
+  { id: 1, name: 'Original', description: '', isActive: true },
+  { id: 2, name: 'Copia', description: '', isActive: true },
 ] as Category[];
 
 describe('CategoryPage', () => {
@@ -73,15 +73,11 @@ describe('CategoryPage', () => {
     expect(element.textContent).not.toContain('Enviar a sucursal');
   });
 
-  it('renderiza Clonado solo en filas con clonedFromId', () => {
-    const element = render({ category: ['R'] }, 0);
-    expect(element.textContent?.match(/Clonado/g)?.length).toBe(1);
-  });
 });
 
 describe('CategoryPage con categoría de sistema', () => {
   const systemMessage = 'La categoría de sistema no se puede modificar';
-  const systemCategory = { id: 9, name: 'Modificadores', description: '', isActive: true, isSystem: true, clonedFromId: null } as Category;
+  const systemCategory = { id: 9, name: 'Modificadores', description: '', isActive: true, isSystem: true } as Category;
   const conflict = () => throwError(() => new HttpErrorResponse({ status: 409, error: [{ msg: systemMessage }] }));
   let fixture: ComponentFixture<CategoryPage>;
   let categoryService: { getCategories: jasmine.Spy; updateCategory: jasmine.Spy; deleteCategory: jasmine.Spy };

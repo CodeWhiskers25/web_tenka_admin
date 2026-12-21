@@ -1,6 +1,6 @@
 import { catchError, map, Observable, of } from 'rxjs';
 import { CategoryService } from '../services/category-service';
-const ALL_CATEGORIES_LIMIT = 1000;
+const ALL_CATEGORIES_LIMIT = 100;
 export function resolveSystemCategoryId(
   categoryService: CategoryService,
   companyId: number,

@@ -1,12 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildPagedParams } from '../../shared/utils/http-params.utils';
 import { omitAppliesToBranches } from '../../shared/utils/omit-applies-to-branches.util';
 import { withCompanyId } from '../../shared/utils/with-company-id.util';
 import { cloneCatalogItem } from '../../shared/utils/clone-catalog-item.util';
-import { normalizeCollectionClonedFromId } from '../utils/normalize-collection-cloned-from-id.util';
 import { ImageUrlResponse } from '../../shared/interfaces/image-url-response.interface';
 import { FileUploadService } from '../../shared/services/file-upload.service';
 import { Category } from '../interfaces/category.interface';
@@ -28,9 +27,7 @@ export class CategoryService {
     if (all) params = params.set('all', 'true');
 
     return withCompanyId(companyId, (id) =>
-      this.http
-        .get<CategoryResponse>(`${this.baseUrl}/category/${id}`, { params })
-        .pipe(map((resp) => normalizeCollectionClonedFromId(resp, 'categories'))),
+      this.http.get<CategoryResponse>(`${this.baseUrl}/category/${id}`, { params }),
     );
   }
 

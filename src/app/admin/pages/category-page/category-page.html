@@ -28,11 +28,6 @@
         <badge-custom [value]="true" trueText="Sistema" trueColor="var(--color-neutral)" />
       }
     </ng-template>
-    <ng-template cellDef="clonedFromId" let-row="row">
-      @if (isCloned(row)) {
-        <badge-custom [value]="true" trueText="Clonado" />
-      }
-    </ng-template>
 
     <ng-template #actions let-row>
       @if (canClone()) {

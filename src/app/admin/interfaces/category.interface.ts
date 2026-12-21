@@ -4,5 +4,4 @@ export interface Category {
   description: string;
   isActive: boolean;
   isSystem: boolean;
-  clonedFromId: number | null;
 }

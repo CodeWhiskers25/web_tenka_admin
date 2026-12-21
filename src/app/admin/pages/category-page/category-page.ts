@@ -15,7 +15,6 @@ import { FileAccessService } from '../../services/file-access.service';
 import { CatalogCloneAccessService } from '../../services/catalog-clone-access-service';
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
 import { Category } from '../../interfaces/category.interface';
-import { isCloned } from '../../utils/is-cloned.util';
 import { MainService } from '../../../shared/services/main-service';
 import { getErrorMessage } from '../../../shared/utils/http-error.utils';
 import { createCompanyScopedList } from '../../../shared/utils/create-company-scoped-list.util';
@@ -46,7 +45,6 @@ export class CategoryPage {
     { key: 'name',        label: 'Nombre',      expand: true },
     { key: 'description', label: 'Descripción', expand: true },
     { key: 'isActive',    label: 'Activo' },
-    { key: 'clonedFromId', label: 'Origen' },
   ];
 
   data             = this.list.items;
@@ -69,7 +67,6 @@ export class CategoryPage {
   canUpdate = this.userService.hasPermission('category', 'U');
   clonePanel = viewChild(CatalogClonePanel);
   canClone  = this.cloneAccess.canClone('category');
-  isCloned  = isCloned;
 
   get isEditMode() { return this.selectedCategory() !== null; }
 
