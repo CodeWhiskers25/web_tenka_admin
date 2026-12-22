@@ -1,4 +1,4 @@
-<div class="p-4">
+<div class="page-fill p-4">
   <div class="flex items-center mb-4">
     <h2 class="flex-1">Categorías</h2>
     @if (canCreate()) {
@@ -12,6 +12,7 @@
     [columns]="columns"
     [data]="data()"
     [paginate]="true"
+    [fillHeight]="true"
     [total]="total()"
     [(page)]="page"
     [(pageSize)]="pageSize"

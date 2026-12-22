@@ -1,8 +1,15 @@
 .table-container {
     width: 100%;
-    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     border-radius: calc(var(--radius) * 4);
     box-shadow: var(--shadow-sm);
+}
+.table-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
 }
 
 table {
@@ -16,6 +23,10 @@ table {
         color: var(--color-primary-content);
 
         th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: var(--color-primary);
             padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
             text-align: left;
             font-weight: 600;

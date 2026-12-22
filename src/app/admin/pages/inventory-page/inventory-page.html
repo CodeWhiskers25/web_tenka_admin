@@ -1,4 +1,4 @@
-<div class="p-4">
+<div class="page-fill p-4">
 
   <div class="tabs-bar">
     <button-custom
@@ -81,6 +81,7 @@
       [columns]="inventoryColumns"
       [data]="inventoryData()"
       [paginate]="true"
+      [fillHeight]="true"
       [total]="inventoryTotal()"
       [(page)]="inventoryPage"
       [(pageSize)]="inventoryPageSize"
@@ -144,6 +145,7 @@
       [columns]="inventoryColumns"
       [data]="alertsData()"
       [paginate]="true"
+      [fillHeight]="true"
       [total]="alertsTotal()"
       [(page)]="alertsPage"
       [(pageSize)]="alertsPageSize"
@@ -226,6 +228,7 @@
       [columns]="movementColumns"
       [data]="movementsData()"
       [paginate]="true"
+      [fillHeight]="true"
       [total]="movementsTotal()"
       [(page)]="movementsPage"
       [(pageSize)]="movementsPageSize"

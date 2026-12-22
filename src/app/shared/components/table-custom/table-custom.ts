@@ -9,13 +9,17 @@ export type { PageEvent } from '../../interfaces/page-event.interface';
   selector: 'table-custom',
   imports: [NgTemplateOutlet],
   templateUrl: './table-custom.html',
-  styleUrl: './table-custom.scss'
+  styleUrl: './table-custom.scss',
+  host: {
+    '[class.fill-height]': 'fillHeight()'
+  }
 })
 export class TableCustom<T extends Record<string, any>> implements AfterContentInit {
   data = input.required<T[]>();
   columns = input.required<{ key: string; label: string; expand?: boolean }[]>();
 
   paginate = input<boolean>(false);
+  fillHeight = input<boolean>(false);
   pageSize = model<number>(10);
   page = model<number>(1);
   pageSizeOptions = input<number[]>([5, 10, 25, 50]);

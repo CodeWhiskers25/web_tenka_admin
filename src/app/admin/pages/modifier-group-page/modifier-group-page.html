@@ -1,4 +1,4 @@
-<div class="p-4">
+<div class="page-fill p-4">
   <div class="flex items-center mb-4">
     <h2 class="flex-1">{{ texts.title }}</h2>
     @if (canCreate()) {
@@ -17,7 +17,7 @@
   } @else if (groups().length === 0) {
     <p style="opacity: 0.6;">{{ texts.empty }}</p>
   } @else {
-    <table-custom [columns]="columns" [data]="groups()" actionsPosition="end">
+    <table-custom [columns]="columns" [data]="groups()" [fillHeight]="true" actionsPosition="end">
       <ng-template cellDef="isActive" let-value>
         <badge-custom [value]="value" [trueText]="texts.active" [falseText]="texts.inactive" />
       </ng-template>
