@@ -7,7 +7,6 @@ import { SelectPaginatedCustom } from '../../../shared/components/select-paginat
 import { SwitchCustom } from '../../../shared/components/switch-custom/switch-custom';
 import { SelectOption } from '../../../shared/interfaces/select-option.interface';
 import { ADD_OPTION_STATUS_MESSAGES } from '../../constants/add-option-status-messages.constant';
-import { MODIFIERS_CATEGORY_ID } from '../../constants/modifiers-category-id.constant';
 import { MODIFIER_OPTION_TEXTS } from '../../constants/modifier-option-texts.constant';
 import { ModifierGroup } from '../../interfaces/modifier-group.interface';
 import { ModifierOption } from '../../interfaces/modifier-option.interface';
@@ -58,7 +57,7 @@ export class ModifierOptionList {
   loadMoreProducts(): void {
     this.isLoadingProducts.set(true);
     this.productService
-      .getProducts(this.companyId(), this.nextPage, PRODUCTS_PAGE_SIZE, '', '', true, false, MODIFIERS_CATEGORY_ID)
+      .getProducts(this.companyId(), this.nextPage, PRODUCTS_PAGE_SIZE, '', '', true, false, undefined, 'modifier')
       .pipe(finalize(() => this.isLoadingProducts.set(false)))
       .subscribe({
         next: (response) => {

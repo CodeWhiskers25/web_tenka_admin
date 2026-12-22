@@ -1,1 +1,1 @@
-export type ProductType = 'product' | 'component';
+export type ProductType = 'product' | 'component' | 'modifier';

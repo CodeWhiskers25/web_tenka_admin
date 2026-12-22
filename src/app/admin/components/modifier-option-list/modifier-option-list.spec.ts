@@ -4,7 +4,6 @@ import { of, throwError } from 'rxjs';
 import { buildModifierGroup } from '../../../shared/testing/build-modifier-group';
 import { provideComponentTestDeps } from '../../../shared/testing/provide-component-test-deps';
 import { buildPermissions } from '../../../shared/testing/build-permissions';
-import { MODIFIERS_CATEGORY_ID } from '../../constants/modifiers-category-id.constant';
 import { MODIFIER_OPTION_TEXTS } from '../../constants/modifier-option-texts.constant';
 import { ModifierService } from '../../services/modifier-service';
 import { ProductService } from '../../services/product-service';
@@ -66,7 +65,7 @@ describe('ModifierOptionList', () => {
 
     it('carga los productos de la categoría de sistema al abrir el selector', () => {
       component.openSelector();
-      expect(productService.getProducts).toHaveBeenCalledWith(1, 1, 10, '', '', true, false, MODIFIERS_CATEGORY_ID);
+      expect(productService.getProducts).toHaveBeenCalledWith(1, 1, 10, '', '', true, false, undefined, 'modifier');
       expect(component.productOptions()).toEqual([{ value: 100, label: 'Picante' }]);
     });
 
