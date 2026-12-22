@@ -1,5 +1,6 @@
 <div class="select-wrapper">
   <div
+    #triggerRef
     class="select-trigger"
     [class.open]="isOpen()"
     [class.has-error]="controlForm()?.touched && controlForm()?.invalid"
@@ -11,7 +12,16 @@
     <span class="select-arrow">▾</span>
   </div>
 
-  <div class="select-dropdown" #listRef [hidden]="!isOpen()" (scroll)="onScroll($event)">
+  <div
+    class="select-dropdown"
+    #listRef
+    [hidden]="!isOpen()"
+    [style.top.px]="dropdownPosition().top"
+    [style.bottom.px]="dropdownPosition().bottom"
+    [style.left.px]="dropdownPosition().left"
+    [style.width.px]="dropdownPosition().width"
+    (scroll)="onScroll($event)"
+  >
       @for (opt of options(); track opt.value) {
         <div
           class="select-option"

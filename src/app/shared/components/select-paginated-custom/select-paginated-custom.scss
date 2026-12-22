@@ -40,10 +40,7 @@
 }
 
 .select-dropdown {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
+    position: fixed;
     z-index: 1100;
     background-color: var(--color-base-100);
     border: 1px solid var(--color-base-300);
