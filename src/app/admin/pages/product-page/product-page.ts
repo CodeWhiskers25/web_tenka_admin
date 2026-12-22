@@ -16,6 +16,8 @@ import { CategoryService } from '../../services/category-service';
 import { UserService } from '../../services/user-service';
 import { ProductComponent } from '../../interfaces/product-component.interface';
 import { ProductType } from '../../interfaces/product-type.type';
+import { toProductType } from '../../utils/to-product-type.util';
+import { TabsCustom } from '../../../shared/components/tabs-custom/tabs-custom';
 import { Product } from '../../interfaces/product.interface';
 import { ProductListParams } from '../../interfaces/product-list-params.interface';
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
@@ -30,7 +32,7 @@ import { getErrorMessage } from '../../../shared/utils/http-error.utils';
 
 @Component({
   selector: 'app-product-page',
-  imports: [TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom, ModifierGroupsView, ProductModifierPanel],
+  imports: [TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom, ModifierGroupsView, ProductModifierPanel, TabsCustom],
   templateUrl: './product-page.html',
   styleUrl: './product-page.scss'
 })
@@ -74,9 +76,9 @@ export class ProductPage {
   readonly typeOptions: SelectOption[] = [
     { value: 'product',   label: 'Productos' },
     { value: 'component', label: 'Sub productos' },
+    { value: 'modifier',  label: 'Modificadores' },
   ];
 
-  typeFilterControl     = new FormControl<string | number>('product', { nonNullable: true });
   unitFilterControl     = new FormControl<string>('', { nonNullable: true });
   categoryFilterControl = new FormControl<string | number>('', { nonNullable: true });
 
@@ -241,7 +243,7 @@ export class ProductPage {
   }
 
   onFilterType(value: string | number) {
-    this.filterType.set(value === 'component' ? 'component' : 'product');
+    this.filterType.set(toProductType(value));
     this.reloadFromFirstPage();
   }
 

@@ -1,0 +1,14 @@
+<div class="tabs" role="tablist">
+  @for (tab of tabs(); track tab.value) {
+    <button
+      type="button"
+      role="tab"
+      class="tab"
+      [class.active]="tab.value === activeValue()"
+      [attr.aria-selected]="tab.value === activeValue()"
+      (click)="tabChange.emit(tab.value)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>
