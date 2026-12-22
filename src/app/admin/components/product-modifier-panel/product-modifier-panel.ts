@@ -4,15 +4,14 @@ import { AlertCustom } from '../../../shared/components/alert-custom/alert-custo
 import { ButtonCustom } from '../../../shared/components/button-custom/button-custom';
 import { ModalCustom } from '../../../shared/components/modal-custom/modal-custom';
 import { isSelectionRequired } from '../../../shared/utils/is-selection-required.util';
+import { MODIFIERS_CATEGORY_ID } from '../../constants/modifiers-category-id.constant';
 import { PRODUCT_MODIFIER_TEXTS } from '../../constants/product-modifier-texts.constant';
 import { CreateAssignmentBody } from '../../interfaces/create-assignment-body.interface';
 import { ModifierGroup } from '../../interfaces/modifier-group.interface';
 import { Product } from '../../interfaces/product.interface';
 import { ProductModifier } from '../../interfaces/product-modifier.interface';
-import { CategoryService } from '../../services/category-service';
 import { ModifierService } from '../../services/modifier-service';
 import { UserService } from '../../services/user-service';
-import { resolveSystemCategoryId } from '../../utils/resolve-system-category-id.util';
 import { resolveAssignmentErrors } from '../../utils/resolve-assignment-errors.util';
 import { ProductModifierForm } from '../product-modifier-form/product-modifier-form';
 
@@ -26,7 +25,6 @@ const PRODUCT_MODIFIER_MODULE = 'product_modifier';
 })
 export class ProductModifierPanel {
   private modifierService = inject(ModifierService);
-  private categoryService = inject(CategoryService);
   private userService = inject(UserService);
 
   companyId = input.required<number>();
@@ -42,7 +40,6 @@ export class ProductModifierPanel {
 
   assignments = signal<ProductModifier[]>([]);
   groups = signal<ModifierGroup[]>([]);
-  systemCategoryId = signal<number | null>(null);
   isFormOpen = signal(false);
   editing = signal<ProductModifier | null>(null);
   pendingRemoval = signal<ProductModifier | null>(null);
@@ -51,10 +48,7 @@ export class ProductModifierPanel {
   formErrors = signal<string[]>([]);
   panelErrors = signal<string[]>([]);
 
-  isSystemProduct = computed(() => {
-    const systemId = this.systemCategoryId();
-    return systemId !== null && this.product().category?.id === systemId;
-  });
+  isSystemProduct = computed(() => this.product().category?.id === MODIFIERS_CATEGORY_ID);
   isVisible = computed(() => this.canRead() && !this.isSystemProduct());
   availableGroups = computed(() => {
     const assignedIds = new Set(this.assignments().map((assignment) => assignment.groupId));
@@ -149,15 +143,11 @@ export class ProductModifierPanel {
   private loadPanel(companyId: number, productId: number): void {
     this.closeForm();
     this.panelErrors.set([]);
-    resolveSystemCategoryId(this.categoryService, companyId)
-      .subscribe((systemId) => {
-        this.systemCategoryId.set(systemId);
-        if (this.isSystemProduct()) {
-          this.assignments.set([]);
-          return;
-        }
-        this.fetchAssignments(companyId, productId);
-      });
+    if (this.isSystemProduct()) {
+      this.assignments.set([]);
+      return;
+    }
+    this.fetchAssignments(companyId, productId);
   }
 
   private reloadAssignments(): void {

@@ -7,16 +7,15 @@ import { SelectPaginatedCustom } from '../../../shared/components/select-paginat
 import { SwitchCustom } from '../../../shared/components/switch-custom/switch-custom';
 import { SelectOption } from '../../../shared/interfaces/select-option.interface';
 import { ADD_OPTION_STATUS_MESSAGES } from '../../constants/add-option-status-messages.constant';
+import { MODIFIERS_CATEGORY_ID } from '../../constants/modifiers-category-id.constant';
 import { MODIFIER_OPTION_TEXTS } from '../../constants/modifier-option-texts.constant';
 import { ModifierGroup } from '../../interfaces/modifier-group.interface';
 import { ModifierOption } from '../../interfaces/modifier-option.interface';
-import { CategoryService } from '../../services/category-service';
 import { ModifierService } from '../../services/modifier-service';
 import { ProductService } from '../../services/product-service';
 import { UserService } from '../../services/user-service';
 import { getHttpStatus } from '../../utils/get-http-status.util';
 import { resolveErrorMessage } from '../../utils/resolve-error-message.util';
-import { resolveSystemCategoryId } from '../../utils/resolve-system-category-id.util';
 const MODIFIER_OPTION_MODULE = 'modifier_option';
 const PRODUCTS_PAGE_SIZE = 10;
 const HTTP_NOT_FOUND = 404;
@@ -27,7 +26,6 @@ const HTTP_NOT_FOUND = 404;
 })
 export class ModifierOptionList {
   private modifierService = inject(ModifierService);
-  private categoryService = inject(CategoryService);
   private productService = inject(ProductService);
   private userService = inject(UserService);
   companyId = input.required<number>();
@@ -45,7 +43,6 @@ export class ModifierOptionList {
   productOptions = signal<SelectOption[]>([]);
   optionToRemove = signal<ModifierOption | null>(null);
   productControl = new FormControl<number | null>(null);
-  private systemCategoryId: number | null = null;
   private nextPage = 1;
   openSelector(): void {
     this.productControl.reset(null);
@@ -53,25 +50,15 @@ export class ModifierOptionList {
     this.nextPage = 1;
     this.hasMoreProducts.set(false);
     this.isAdding.set(true);
-    this.isLoadingProducts.set(true);
-    resolveSystemCategoryId(this.categoryService, this.companyId()).subscribe((categoryId) => {
-      this.systemCategoryId = categoryId;
-      if (categoryId === null) {
-        this.isLoadingProducts.set(false);
-        this.failed.emit(MODIFIER_OPTION_TEXTS.productsError);
-        return;
-      }
-      this.loadMoreProducts();
-    });
+    this.loadMoreProducts();
   }
   closeSelector(): void {
     this.isAdding.set(false);
   }
   loadMoreProducts(): void {
-    if (this.systemCategoryId === null) return;
     this.isLoadingProducts.set(true);
     this.productService
-      .getProducts(this.companyId(), this.nextPage, PRODUCTS_PAGE_SIZE, '', '', true, false, this.systemCategoryId)
+      .getProducts(this.companyId(), this.nextPage, PRODUCTS_PAGE_SIZE, '', '', true, false, MODIFIERS_CATEGORY_ID)
       .pipe(finalize(() => this.isLoadingProducts.set(false)))
       .subscribe({
         next: (response) => {

@@ -4,21 +4,19 @@ import { By } from '@angular/platform-browser';
 import { of, throwError } from 'rxjs';
 import { provideComponentTestDeps } from '../../../shared/testing/provide-component-test-deps';
 import { buildPermissions } from '../../../shared/testing/build-permissions';
+import { MODIFIERS_CATEGORY_ID } from '../../constants/modifiers-category-id.constant';
 import { PRODUCT_MODIFIER_TEXTS } from '../../constants/product-modifier-texts.constant';
-import { Category } from '../../interfaces/category.interface';
 import { ModifierGroup } from '../../interfaces/modifier-group.interface';
 import { Product } from '../../interfaces/product.interface';
 import { ProductModifier } from '../../interfaces/product-modifier.interface';
-import { CategoryService } from '../../services/category-service';
 import { ModifierService } from '../../services/modifier-service';
 import { UserService } from '../../services/user-service';
 import { ProductModifierForm } from '../product-modifier-form/product-modifier-form';
 import { ProductModifierPanel } from './product-modifier-panel';
 
-const SYSTEM_CATEGORY_ID = 99;
 
 const regularProduct = { id: 5, name: 'Hamburguesa', category: { id: 3, name: 'Comidas' } } as unknown as Product;
-const systemProduct = { id: 6, name: 'Queso', category: { id: SYSTEM_CATEGORY_ID, name: 'Modificadores' } } as unknown as Product;
+const systemProduct = { id: 6, name: 'Queso', category: { id: MODIFIERS_CATEGORY_ID, name: 'Modificadores' } } as unknown as Product;
 
 const assignment: ProductModifier = {
   assignmentId: 11,
@@ -85,13 +83,6 @@ describe('ProductModifierPanel', () => {
       providers: [
         ...provideComponentTestDeps(),
         { provide: ModifierService, useValue: modifierService },
-        {
-          provide: CategoryService,
-          useValue: {
-            getCategories: () =>
-              of({ categories: [{ id: SYSTEM_CATEGORY_ID, name: 'Modificadores', isSystem: true } as Category] }),
-          },
-        },
       ],
     }).compileComponents();
   });
