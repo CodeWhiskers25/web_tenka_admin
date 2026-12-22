@@ -14,12 +14,13 @@ import { ModifierService } from '../../services/modifier-service';
 import { UserService } from '../../services/user-service';
 import { resolveAssignmentErrors } from '../../utils/resolve-assignment-errors.util';
 import { ProductModifierForm } from '../product-modifier-form/product-modifier-form';
+import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
 
 const PRODUCT_MODIFIER_MODULE = 'product_modifier';
 
 @Component({
   selector: 'app-product-modifier-panel',
-  imports: [AlertCustom, ButtonCustom, ModalCustom, ProductModifierForm],
+  imports: [SentenceCasePipe, AlertCustom, ButtonCustom, ModalCustom, ProductModifierForm],
   templateUrl: './product-modifier-panel.html',
   styleUrl: './product-modifier-panel.scss'
 })

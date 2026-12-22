@@ -11,6 +11,7 @@ import { PRODUCT_MODIFIER_TEXTS } from '../../constants/product-modifier-texts.c
 import { CreateAssignmentBody } from '../../interfaces/create-assignment-body.interface';
 import { ModifierGroup } from '../../interfaces/modifier-group.interface';
 import { ProductModifier } from '../../interfaces/product-modifier.interface';
+import { toSentenceCase } from '../../../shared/utils/to-sentence-case.util';
 
 @Component({
   selector: 'app-product-modifier-form',
@@ -38,7 +39,7 @@ export class ProductModifierForm {
   validationErrors = signal<string[]>([]);
   isEditMode = computed(() => this.assignment() !== null);
   groupOptions = computed<SelectOption[]>(() =>
-    this.groups().map((group) => ({ value: group.id, label: group.name })),
+    this.groups().map((group) => ({ value: group.id, label: toSentenceCase(group.name) })),
   );
   visibleErrors = computed(() => [...this.validationErrors(), ...this.errors()]);
 

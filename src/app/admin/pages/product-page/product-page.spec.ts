@@ -48,13 +48,13 @@ describe('ProductPage', () => {
 
   it('no renderiza crear ni editar sin permisos C ni U', () => {
     const element = render({ product: ['R'] }, 1);
-    expect(element.textContent).not.toContain('Nuevo Producto');
+    expect(element.textContent).not.toContain('Nuevo producto');
     expect(element.querySelector('.icon-edit')).toBeNull();
   });
 
   it('renderiza crear y editar con permisos C y U', () => {
     const element = render({ product: ['C', 'U'] }, 1);
-    expect(element.textContent).toContain('Nuevo Producto');
+    expect(element.textContent).toContain('Nuevo producto');
     expect(element.querySelector('.icon-edit')).not.toBeNull();
   });
 

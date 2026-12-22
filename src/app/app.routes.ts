@@ -13,7 +13,7 @@ export const routes: Routes = [
         path: 'admin',
         data: {
             id: "padre_admin",
-            title: "Padre Admin"
+            title: "Padre admin"
         },
         loadChildren: () => import('./admin/admin.routes')
     },

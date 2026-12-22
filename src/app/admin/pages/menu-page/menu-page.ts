@@ -31,7 +31,7 @@ export class MenuPage {
   private router      = inject(Router);
 
   columns = [
-    { key: 'name',     label: 'Nombre', expand: true },
+    { key: 'name',     label: 'Nombre', expand: true, sentenceCase: true },
     { key: 'isActive', label: 'Activo' },
   ];
 

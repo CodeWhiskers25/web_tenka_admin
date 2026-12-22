@@ -46,13 +46,13 @@ describe('MenuPage', () => {
 
   it('no renderiza crear ni editar sin permisos C ni U', () => {
     const element = render({ menu: ['R'] }, 1);
-    expect(element.textContent).not.toContain('Nuevo Menú');
+    expect(element.textContent).not.toContain('Nuevo menú');
     expect(element.querySelector('.icon-edit')).toBeNull();
   });
 
   it('renderiza crear y editar con permisos C y U', () => {
     const element = render({ menu: ['C', 'U'] }, 1);
-    expect(element.textContent).toContain('Nuevo Menú');
+    expect(element.textContent).toContain('Nuevo menú');
     expect(element.querySelector('.icon-edit')).not.toBeNull();
   });
 

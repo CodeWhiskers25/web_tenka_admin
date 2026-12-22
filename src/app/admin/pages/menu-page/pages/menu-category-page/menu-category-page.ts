@@ -31,7 +31,7 @@ export class MenuCategoryPage {
   menuId = signal<number>(Number(this.route.snapshot.paramMap.get('menuId')));
 
   columns = [
-    { key: 'name',     label: 'Nombre', expand: true },
+    { key: 'name',     label: 'Nombre', expand: true, sentenceCase: true },
     { key: 'isActive', label: 'Activo' },
   ];
 

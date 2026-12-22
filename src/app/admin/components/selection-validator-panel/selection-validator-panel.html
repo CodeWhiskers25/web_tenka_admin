@@ -7,7 +7,7 @@
     }
     @for (group of item().modifiers; track group.groupId) {
         <fieldset class="selection-validator-group flex flex-col gap-1">
-            <legend class="selection-validator-group-name">{{ group.groupName }}</legend>
+            <legend class="selection-validator-group-name">{{ group.groupName | sentenceCase }}</legend>
             @for (option of group.options; track option.id) {
                 <label class="flex items-center gap-2">
                     <input
@@ -15,7 +15,7 @@
                         [checked]="isSelected(option.id)"
                         (change)="toggleOption(option.id, $any($event.target).checked)"
                     />
-                    <span class="flex-1">{{ option.name }}</span>
+                    <span class="flex-1">{{ option.name | sentenceCase }}</span>
                     <span class="selection-validator-price">{{ formatPrice(option.extraPrice) }}</span>
                 </label>
             }
@@ -50,7 +50,7 @@
             <ul class="selection-validator-chosen">
                 @for (option of summary.options; track option.id) {
                     <li class="flex justify-between">
-                        <span>{{ option.groupName }}: {{ option.name }}</span>
+                        <span>{{ option.groupName | sentenceCase }}: {{ option.name | sentenceCase }}</span>
                         <span>{{ formatPrice(option.extraPrice) }}</span>
                     </li>
                 } @empty {

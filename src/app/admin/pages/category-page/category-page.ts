@@ -18,10 +18,11 @@ import { Category } from '../../interfaces/category.interface';
 import { MainService } from '../../../shared/services/main-service';
 import { getErrorMessage } from '../../../shared/utils/http-error.utils';
 import { createCompanyScopedList } from '../../../shared/utils/create-company-scoped-list.util';
+import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
 
 @Component({
   selector: 'app-category-page',
-  imports: [TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, UploadFileCustom, SwitchCustom, CatalogClonePanel],
+  imports: [SentenceCasePipe, TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, UploadFileCustom, SwitchCustom, CatalogClonePanel],
   templateUrl: './category-page.html',
   styleUrl: './category-page.scss'
 })
@@ -42,8 +43,8 @@ export class CategoryPage {
   });
 
   columns = [
-    { key: 'name',        label: 'Nombre',      expand: true },
-    { key: 'description', label: 'Descripción', expand: true },
+    { key: 'name',        label: 'Nombre',      expand: true, sentenceCase: true },
+    { key: 'description', label: 'Descripción', expand: true, sentenceCase: true },
     { key: 'isActive',    label: 'Activo' },
   ];
 

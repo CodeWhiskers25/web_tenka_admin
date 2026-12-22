@@ -3,7 +3,7 @@
     <h2 class="flex-1">Categorías</h2>
     @if (canCreate()) {
       <div class="flex-none">
-        <button-custom addClass="btn-primary" text="Nueva Categoría" (buttonClick)="newCategory()" />
+        <button-custom addClass="btn-primary" text="Nueva categoría" (buttonClick)="newCategory()" />
       </div>
     }
   </div>
@@ -24,7 +24,7 @@
     </ng-template>
 
     <ng-template cellDef="name" let-value let-row="row">
-      <span>{{ value }}</span>
+      <span>{{ value | sentenceCase }}</span>
       @if (row.isSystem) {
         <badge-custom [value]="true" trueText="Sistema" trueColor="var(--color-neutral)" />
       }
@@ -87,9 +87,9 @@
 
       <div class="flex items-center mb-4">
         <h3 class="flex-1">
-          @if (isEditMode) { Editar Categoría }
+          @if (isEditMode) { Editar categoría }
           @else if (modalStep() === 2) { Foto de categoría }
-          @else { Nueva Categoría }
+          @else { Nueva categoría }
         </h3>
         @if (!isEditMode) {
           <span style="font-size: var(--text-sm); opacity: 0.5; margin-right: 0.5rem;">

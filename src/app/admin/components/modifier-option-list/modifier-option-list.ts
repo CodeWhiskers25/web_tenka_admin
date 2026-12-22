@@ -15,12 +15,14 @@ import { ProductService } from '../../services/product-service';
 import { UserService } from '../../services/user-service';
 import { getHttpStatus } from '../../utils/get-http-status.util';
 import { resolveErrorMessage } from '../../utils/resolve-error-message.util';
+import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
+import { toSentenceCase } from '../../../shared/utils/to-sentence-case.util';
 const MODIFIER_OPTION_MODULE = 'modifier_option';
 const PRODUCTS_PAGE_SIZE = 10;
 const HTTP_NOT_FOUND = 404;
 @Component({
   selector: 'app-modifier-option-list',
-  imports: [ButtonCustom, ModalCustom, SelectPaginatedCustom, SwitchCustom],
+  imports: [SentenceCasePipe, ButtonCustom, ModalCustom, SelectPaginatedCustom, SwitchCustom],
   templateUrl: './modifier-option-list.html',
 })
 export class ModifierOptionList {
@@ -65,7 +67,7 @@ export class ModifierOptionList {
           this.hasMoreProducts.set(response.hasNextPage);
           this.productOptions.update((current) => [
             ...current,
-            ...response.products.map((product) => ({ value: product.id, label: product.name })),
+            ...response.products.map((product) => ({ value: product.id, label: toSentenceCase(product.name) })),
           ]);
         },
         error: () => this.failed.emit(MODIFIER_OPTION_TEXTS.productsError),

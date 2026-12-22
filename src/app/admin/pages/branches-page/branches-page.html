@@ -11,7 +11,7 @@
       <div class="flex-none">
         <button-custom
           addClass="btn-primary"
-          text="Nueva Sucursal"
+          text="Nueva sucursal"
           (buttonClick)="newBranch()"
         />
       </div>
@@ -58,7 +58,7 @@
     <div class="modal-content" (click)="$event.stopPropagation()">
 
       <div class="flex items-center mb-4">
-        <h3 class="flex-1">{{ selectedBranch() ? 'Editar Sucursal' : (modalStep() === 2 ? 'Foto de perfil' : 'Nueva Sucursal') }}</h3>
+        <h3 class="flex-1">{{ selectedBranch() ? 'Editar sucursal' : (modalStep() === 2 ? 'Foto de perfil' : 'Nueva sucursal') }}</h3>
         <button-custom
           typeButton="button"
           addClass="modal-close"

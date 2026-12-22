@@ -29,10 +29,12 @@ import { AlertCustom } from '../../../shared/components/alert-custom/alert-custo
 import { ModifierGroupsView } from '../../components/modifier-group-view/modifier-group-view';
 import { ProductModifierPanel } from '../../components/product-modifier-panel/product-modifier-panel';
 import { getErrorMessage } from '../../../shared/utils/http-error.utils';
+import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
+import { toSentenceCase } from '../../../shared/utils/to-sentence-case.util';
 
 @Component({
   selector: 'app-product-page',
-  imports: [TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom, ModifierGroupsView, ProductModifierPanel, TabsCustom],
+  imports: [SentenceCasePipe, TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom, ModifierGroupsView, ProductModifierPanel, TabsCustom],
   templateUrl: './product-page.html',
   styleUrl: './product-page.scss'
 })
@@ -60,7 +62,7 @@ export class ProductPage {
   columns = [
     { key: 'code',        label: 'Código' },
     { key: 'name',        label: 'Nombre',      expand: true },
-    { key: 'description', label: 'Descripción', expand: true },
+    { key: 'description', label: 'Descripción', expand: true, sentenceCase: true },
     { key: 'category',    label: 'Categoría' },
     { key: 'unitMeasure', label: 'Unidad' },
     { key: 'isActive',    label: 'Activo' },
@@ -130,7 +132,7 @@ export class ProductPage {
   });
 
   componentOptions = computed<SelectOption[]>(() =>
-    this.allProducts().map(p => ({ value: p.id, label: `${p.code} - ${p.name}` }))
+    this.allProducts().map(p => ({ value: p.id, label: `${p.code} - ${toSentenceCase(p.name)}` }))
   );
 
   getComponentOptions(excludeId: number): SelectOption[] {
@@ -170,7 +172,7 @@ export class ProductPage {
     this.categoryService.getCategories(companyId, 1, 25, true).pipe(
       finalize(() => this.categoriesLoading.set(false))
     ).subscribe(resp => {
-      const toOption = (c: { id: number; name: string }): SelectOption => ({ value: c.id, label: c.name });
+      const toOption = (c: { id: number; name: string }): SelectOption => ({ value: c.id, label: toSentenceCase(c.name) });
       this.allCategories.set(resp.categories.map(toOption));
       this.categories.set(resp.categories.filter(c => c.isActive).map(toOption));
     });

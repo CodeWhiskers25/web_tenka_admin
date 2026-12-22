@@ -22,12 +22,14 @@ import { SelectOption, SelectPaginatedCustom } from '../../../shared/components/
 import { InventoryMovementType } from '../../type/inventory-movement.type';
 import { InventoryReasonType } from '../../type/inventory-reason.type';
 import { InventoryHistoryItem } from '../../interfaces/inventory-history-item.interface';
+import { toSentenceCase } from '../../../shared/utils/to-sentence-case.util';
+import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
 
 type ActiveTab = 'inventory' | 'alerts' | 'movements';
 
 @Component({
   selector: 'app-inventory-page',
-  imports: [
+  imports: [SentenceCasePipe, 
     TableCustom,
     BadgeCustom,
     TableCellDef,
@@ -55,7 +57,7 @@ export class InventoryPage implements OnInit {
 
   inventoryColumns = [
     { key: 'code', label: 'Código' },
-    { key: 'name', label: 'Producto', expand: true },
+    { key: 'name', label: 'Producto', expand: true, sentenceCase: true },
     { key: 'unitMeasure', label: 'Unidad' },
     { key: 'stock', label: 'Stock' },
     { key: 'minStock', label: 'Stock mín.' },
@@ -65,7 +67,7 @@ export class InventoryPage implements OnInit {
   movementColumns = [
     { key: 'createdAt', label: 'Fecha' },
     { key: 'productCode', label: 'Código' },
-    { key: 'productName', label: 'Producto', expand: true },
+    { key: 'productName', label: 'Producto', expand: true, sentenceCase: true },
     { key: 'unitMeasure', label: 'Unidad' },
     { key: 'type', label: 'Tipo' },
     { key: 'reasonType', label: 'Razón' },
@@ -251,7 +253,7 @@ export class InventoryPage implements OnInit {
     ).subscribe(resp => {
       const opts = resp.products
         .filter(p => p.isActive)
-        .map(p => ({ value: p.id, label: `${p.code} — ${p.name}` }));
+        .map(p => ({ value: p.id, label: `${p.code} — ${toSentenceCase(p.name)}` }));
       this.productOptions.update(prev => page === 1 ? opts : [...prev, ...opts]);
       this.productsHasMore.set(resp.hasNextPage);
       this.productsPage.set(page);

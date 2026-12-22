@@ -335,7 +335,7 @@
       @if (selectedItem()) {
         <div class="product-info-card mb-4">
           <span class="product-info-code">{{ selectedItem()!.product.code }}</span>
-          <span class="product-info-name">{{ selectedItem()!.product.name }}</span>
+          <span class="product-info-name">{{ selectedItem()!.product.name | sentenceCase }}</span>
           <span class="product-info-stock">
             Stock actual: <strong>{{ selectedItem()!.stock }} {{ selectedItem()!.product.unitMeasure }}</strong>
           </span>
@@ -418,7 +418,7 @@
       @if (selectedItem()) {
         <div class="product-info-card mb-4">
           <span class="product-info-code">{{ selectedItem()!.product.code }}</span>
-          <span class="product-info-name">{{ selectedItem()!.product.name }}</span>
+          <span class="product-info-name">{{ selectedItem()!.product.name | sentenceCase }}</span>
         </div>
       }
 
@@ -478,7 +478,7 @@
 
       <p class="mb-4" style="font-size: var(--text-sm); opacity: 0.8;">
         ¿Estás seguro de que deseas eliminar el registro de
-        <strong>{{ selectedItem()?.product?.name }}</strong>?
+        <strong>{{ selectedItem()?.product?.name | sentenceCase }}</strong>?
         Esta acción no se puede deshacer.
       </p>
 

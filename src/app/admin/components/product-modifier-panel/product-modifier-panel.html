@@ -19,7 +19,7 @@
         @for (assignment of assignments(); track assignment.assignmentId) {
             <article class="product-modifier-item flex flex-col gap-1">
                 <header class="flex flex-wrap items-center gap-2">
-                    <span class="product-modifier-name flex-1">{{ assignment.groupName }}</span>
+                    <span class="product-modifier-name flex-1">{{ assignment.groupName | sentenceCase }}</span>
                     <span class="product-modifier-limits">
                         {{ texts.minimum }}: {{ assignment.minSelection }} · {{ texts.maximum }}: {{ assignment.maxSelection }}
                     </span>
@@ -51,7 +51,7 @@
                 </header>
                 <ul class="product-modifier-options">
                     @for (option of assignment.options; track option.id) {
-                        <li>{{ option.name }}</li>
+                        <li>{{ option.name | sentenceCase }}</li>
                     } @empty {
                         <li class="product-modifier-empty">{{ texts.noOptions }}</li>
                     }
@@ -60,17 +60,33 @@
         } @empty {
             <p class="product-modifier-empty">{{ texts.empty }}</p>
         }
-        @if (isFormOpen()) {
-            <app-product-modifier-form
-                [groups]="availableGroups()"
-                [assignment]="editing()"
-                [isSaving]="isSaving()"
-                [errors]="formErrors()"
-                (submitted)="save($event)"
-                (cancelled)="closeForm()"
-            />
-        }
     </section>
+    @if (isFormOpen()) {
+        <div class="modal-overlay" (click)="closeForm()">
+            <div class="modal-content" (click)="$event.stopPropagation()">
+                <div class="flex items-center mb-4">
+                    <h3 class="flex-1">{{ editing() ? texts.edit : texts.assign }}</h3>
+                    <button-custom
+                        typeButton="button"
+                        addClass="modal-close"
+                        bgColor="transparent"
+                        textColor="var(--color-base-content)"
+                        text="✕"
+                        [isDisabled]="isSaving()"
+                        (buttonClick)="closeForm()"
+                    />
+                </div>
+                <app-product-modifier-form
+                    [groups]="availableGroups()"
+                    [assignment]="editing()"
+                    [isSaving]="isSaving()"
+                    [errors]="formErrors()"
+                    (submitted)="save($event)"
+                    (cancelled)="closeForm()"
+                />
+            </div>
+        </div>
+    }
     @if (pendingRemoval()) {
         <modal-custom
             typeAlert="WARNING"

@@ -126,8 +126,8 @@ describe('SideBar - Settings_Menu_Item (acceso a Configuración)', () => {
     router = TestBed.inject(Router);
   });
 
-  // Requirements: 4.3 — posición inmediatamente anterior al botón "Cerrar Sesión"
-  it('renderiza el botón "Configuración" inmediatamente antes de "Cerrar Sesión" en el footer, sin elementos intermedios', () => {
+  // Requirements: 4.3 — posición inmediatamente anterior al botón "Cerrar sesión"
+  it('renderiza el botón "Configuración" inmediatamente antes de "Cerrar sesión" en el footer, sin elementos intermedios', () => {
     // Con permiso de lectura, el acceso a configuración debe estar visible.
     userService.permissions.set([settingsReadPermission]);
     fixture.detectChanges();
@@ -139,16 +139,16 @@ describe('SideBar - Settings_Menu_Item (acceso a Configuración)', () => {
       footer.querySelectorAll('button-custom'),
     ) as HTMLElement[];
 
-    // El footer contiene exactamente dos botones: Configuración y Cerrar Sesión.
+    // El footer contiene exactamente dos botones: Configuración y Cerrar sesión.
     expect(footerButtons.length).toBe(2);
 
     const labels = footerButtons.map((btn) =>
       btn.querySelector('label')?.textContent?.trim(),
     );
 
-    // "Configuración" ocupa la posición inmediatamente anterior a "Cerrar Sesión".
+    // "Configuración" ocupa la posición inmediatamente anterior a "Cerrar sesión".
     const settingsIndex = labels.indexOf('Configuración');
-    const logoutIndex = labels.indexOf('Cerrar Sesión');
+    const logoutIndex = labels.indexOf('Cerrar sesión');
 
     expect(settingsIndex).toBeGreaterThanOrEqual(0);
     expect(logoutIndex).toBeGreaterThanOrEqual(0);

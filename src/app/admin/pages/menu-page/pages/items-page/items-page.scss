@@ -18,6 +18,10 @@
     max-width: 480px;
 }
 
+.modal-scrollable {
+    max-height: 90vh;
+    overflow-y: auto;
+}
 .modal-close {
     border: none;
     background: transparent;

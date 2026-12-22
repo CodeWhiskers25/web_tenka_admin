@@ -9,7 +9,7 @@
     </div>
     @if (canCreate()) {
       <div class="flex-none">
-        <button-custom addClass="btn-primary" text="Nuevo Menú" (buttonClick)="newMenu()" />
+        <button-custom addClass="btn-primary" text="Nuevo menú" (buttonClick)="newMenu()" />
       </div>
     }
   </div>
@@ -85,7 +85,7 @@
     <div class="modal-content" (click)="$event.stopPropagation()">
 
       <div class="flex items-center mb-4">
-        <h3 class="flex-1">{{ isEditMode ? 'Editar Menú' : 'Nuevo Menú' }}</h3>
+        <h3 class="flex-1">{{ isEditMode ? 'Editar menú' : 'Nuevo menú' }}</h3>
         <button-custom
           typeButton="button"
           addClass="modal-close"

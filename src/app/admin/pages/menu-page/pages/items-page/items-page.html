@@ -40,22 +40,14 @@
     <ng-template #expandedRow let-row>
       <app-modifier-groups-view [modifiers]="row.modifiers" />
       @if (canValidateSelection()) {
-        @if (validatingItemId() === row.id) {
-          <app-selection-validator-panel
-            [companyId]="itemList.companyId()!"
-            [item]="row"
-            (closed)="closeSelectionValidator($event)"
+        <div class="flex-none mt-2">
+          <button-custom
+            typeButton="button"
+            addClass="btn-primary"
+            text="Validar selección"
+            (buttonClick)="openSelectionValidator(row)"
           />
-        } @else {
-          <div class="flex-none mt-2">
-            <button-custom
-              typeButton="button"
-              addClass="btn-primary"
-              text="Validar selección"
-              (buttonClick)="openSelectionValidator(row)"
-            />
-          </div>
-        }
+        </div>
       }
     </ng-template>
     <ng-template #actions let-row>
@@ -151,6 +143,17 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+}
+@if (validatingItem(); as item) {
+  <div class="modal-overlay" (click)="closeSelectionValidator(null)">
+    <div class="modal-content modal-scrollable" (click)="$event.stopPropagation()">
+      <app-selection-validator-panel
+        [companyId]="itemList.companyId()!"
+        [item]="item"
+        (closed)="closeSelectionValidator($event)"
+      />
     </div>
   </div>
 }

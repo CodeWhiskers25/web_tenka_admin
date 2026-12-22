@@ -11,12 +11,13 @@ import { MenuItem } from '../../interfaces/menu-item.interface';
 import { SelectionResult } from '../../interfaces/selection-result.interface';
 import { ModifierService } from '../../services/modifier-service';
 import { resolveSelectionErrorMessage } from '../../utils/resolve-selection-error-message.util';
+import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
 
 const NOT_FOUND_STATUS = 404;
 
 @Component({
   selector: 'app-selection-validator-panel',
-  imports: [AlertCustom, ButtonCustom],
+  imports: [SentenceCasePipe, AlertCustom, ButtonCustom],
   templateUrl: './selection-validator-panel.html',
   styleUrl: './selection-validator-panel.scss'
 })

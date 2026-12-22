@@ -48,13 +48,13 @@ describe('CategoryPage', () => {
 
   it('no renderiza crear ni editar sin permisos C ni U', () => {
     const element = render({ category: ['R'] }, 1);
-    expect(element.textContent).not.toContain('Nueva Categoría');
+    expect(element.textContent).not.toContain('Nueva categoría');
     expect(element.querySelector('.icon-edit')).toBeNull();
   });
 
   it('renderiza crear y editar con permisos C y U', () => {
     const element = render({ category: ['C', 'U'] }, 1);
-    expect(element.textContent).toContain('Nueva Categoría');
+    expect(element.textContent).toContain('Nueva categoría');
     expect(element.querySelector('.icon-edit')).not.toBeNull();
   });
 

@@ -1,7 +1,7 @@
 <ul>
   @for (option of group().options; track option.id) {
     <li class="flex items-center gap-2">
-      <span class="flex-1">{{ option.name }}</span>
+      <span class="flex-1">{{ option.name | sentenceCase }}</span>
       @if (canUpdate()) {
         <switch-custom
           [checked]="isActive(option)"

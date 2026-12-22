@@ -53,7 +53,7 @@
 
     @if (canCreate()) {
       <div class="flex-none">
-        <button-custom addClass="btn-primary" text="Nuevo Producto" (buttonClick)="newProduct()" />
+        <button-custom addClass="btn-primary" text="Nuevo producto" (buttonClick)="newProduct()" />
       </div>
     }
   </div>
@@ -78,7 +78,7 @@
   >
     <ng-template cellDef="name" let-value let-row="row">
       <span class="flex items-center gap-2">
-        {{ value }}
+        {{ value | sentenceCase }}
         @if (isCloned(row)) {
           <badge-custom [value]="true" trueText="Clonado" trueColor="var(--color-info)" />
         }
@@ -86,7 +86,7 @@
     </ng-template>
 
     <ng-template cellDef="category" let-value>
-      {{ value?.name ?? 'Sin categoría' }}
+      {{ (value?.name | sentenceCase) ?? 'Sin categoría' }}
     </ng-template>
 
     <ng-template cellDef="isActive" let-value>
@@ -115,7 +115,7 @@
               @for (comp of row.components; track comp.id) {
                 <tr>
                   <td>{{ comp.child.code }}</td>
-                  <td>{{ comp.child.name }}</td>
+                  <td>{{ comp.child.name | sentenceCase }}</td>
                   <td>
                     @if (canUpdate()) {
                       <input
@@ -231,9 +231,9 @@
 
       <div class="flex items-center mb-4">
         <h3 class="flex-1">
-          @if (isEditMode) { Editar Producto }
+          @if (isEditMode) { Editar producto }
           @else if (modalStep() === 2) { Foto del producto }
-          @else { Nuevo Producto }
+          @else { Nuevo producto }
         </h3>
         @if (!isEditMode) {
           <span style="font-size: var(--text-sm); opacity: 0.5; margin-right: 0.5rem;">

@@ -22,6 +22,7 @@ import { MenuItem } from '../../../../interfaces/menu-item.interface';
 import { MenuItemListParams } from '../../../../interfaces/menu-item-list-params.interface';
 import { MenuCategory } from '../../../../interfaces/menu-category.interface';
 import { Product } from '../../../../interfaces/product.interface';
+import { toSentenceCase } from '../../../../../shared/utils/to-sentence-case.util';
 
 const ALL_CATEGORIES = 0;
 const CATALOG_PAGE_SIZE = 100;
@@ -45,8 +46,8 @@ export class ItemsPage {
   categoryFilter = signal<number>(Number(this.route.snapshot.queryParamMap.get('menuCategoryId')) || ALL_CATEGORIES);
 
   columns = [
-    { key: 'productName',  label: 'Producto', expand: true },
-    { key: 'categoryName', label: 'Categoría' },
+    { key: 'productName',  label: 'Producto', expand: true, sentenceCase: true },
+    { key: 'categoryName', label: 'Categoría', sentenceCase: true },
     { key: 'price',        label: 'Precio' },
     { key: 'isActive',     label: 'Activo' },
   ];
@@ -74,13 +75,13 @@ export class ItemsPage {
 
   categoryFilterOptions = computed<SelectOption[]>(() => [
     { value: ALL_CATEGORIES, label: 'Todas las categorías' },
-    ...this.categories().map(c => ({ value: c.id, label: c.name })),
+    ...this.categories().map(c => ({ value: c.id, label: toSentenceCase(c.name) })),
   ]);
   categoryOptions = computed<SelectOption[]>(() =>
-    this.categories().filter(c => c.isActive).map(c => ({ value: c.id, label: c.name })),
+    this.categories().filter(c => c.isActive).map(c => ({ value: c.id, label: toSentenceCase(c.name) })),
   );
   productOptions = computed<SelectOption[]>(() =>
-    this.products().filter(p => p.isActive).map(p => ({ value: p.id, label: `${p.code} - ${p.name}` })),
+    this.products().filter(p => p.isActive).map(p => ({ value: p.id, label: `${p.code} - ${toSentenceCase(p.name)}` })),
   );
 
   total     = this.itemList.total;
@@ -97,6 +98,7 @@ export class ItemsPage {
   canValidateSelection = this.userService.hasPermission('modifier_selection', 'R');
   validatingItemId = signal<number | null>(null);
   selectionNotice = signal<string | null>(null);
+  validatingItem = computed(() => this.rows().find(item => item.id === this.validatingItemId()) ?? null);
 
   get isEditMode() { return this.selectedItem() !== null; }
 

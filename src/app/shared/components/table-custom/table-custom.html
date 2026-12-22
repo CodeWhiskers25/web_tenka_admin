@@ -35,7 +35,7 @@
               @if (getCellTemplate(col.key)) {
                 <ng-container *ngTemplateOutlet="getCellTemplate(col.key)!; context: { $implicit: row[col.key], row: row }" />
               } @else {
-                {{ row[col.key] }}
+                {{ col.sentenceCase ? (row[col.key] | sentenceCase) : row[col.key] }}
               }
             </td>
           }

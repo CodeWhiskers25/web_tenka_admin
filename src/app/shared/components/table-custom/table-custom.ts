@@ -2,12 +2,13 @@ import { AfterContentInit, Component, computed, ContentChild, ContentChildren, i
 import { NgTemplateOutlet } from '@angular/common';
 import { TableCellDef } from './table-cell-def.directive';
 import { PageEvent } from '../../interfaces/page-event.interface';
+import { SentenceCasePipe } from '../../pipes/sentence-case.pipe';
 
 export type { PageEvent } from '../../interfaces/page-event.interface';
 
 @Component({
   selector: 'table-custom',
-  imports: [NgTemplateOutlet],
+  imports: [SentenceCasePipe, NgTemplateOutlet],
   templateUrl: './table-custom.html',
   styleUrl: './table-custom.scss',
   host: {
@@ -16,7 +17,7 @@ export type { PageEvent } from '../../interfaces/page-event.interface';
 })
 export class TableCustom<T extends Record<string, any>> implements AfterContentInit {
   data = input.required<T[]>();
-  columns = input.required<{ key: string; label: string; expand?: boolean }[]>();
+  columns = input.required<{ key: string; label: string; expand?: boolean; sentenceCase?: boolean }[]>();
 
   paginate = input<boolean>(false);
   fillHeight = input<boolean>(false);

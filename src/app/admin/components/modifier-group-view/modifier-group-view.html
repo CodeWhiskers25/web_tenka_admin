@@ -4,7 +4,7 @@
         @for (group of modifiers(); track group.groupId) {
             <article class="modifier-group flex flex-col gap-1">
                 <header class="modifier-group-header flex flex-wrap items-center gap-2">
-                    <span class="modifier-group-name">{{ group.groupName }}</span>
+                    <span class="modifier-group-name">{{ group.groupName | sentenceCase }}</span>
                     <span class="modifier-group-limits">
                         {{ texts.minimum }}: {{ group.minSelection }} · {{ texts.maximum }}: {{ group.maxSelection }}
                     </span>
@@ -15,7 +15,7 @@
                 <ul class="modifier-options">
                     @for (option of group.options; track option.id) {
                         <li class="modifier-option flex justify-between">
-                            <span>{{ option.name }}</span>
+                            <span>{{ option.name | sentenceCase }}</span>
                             @if (option.extraPrice !== undefined && option.extraPrice !== null) {
                                 <span class="modifier-option-price">{{ formatPrice(option.extraPrice) }}</span>
                             }

@@ -34,7 +34,7 @@ export class ModifierGroupPage {
   });
   readonly texts = MODIFIER_GROUP_TEXTS;
   readonly columns = [
-    { key: 'name', label: MODIFIER_GROUP_TEXTS.nameColumn, expand: true },
+    { key: 'name', label: MODIFIER_GROUP_TEXTS.nameColumn, expand: true, sentenceCase: true },
     { key: 'isActive', label: MODIFIER_GROUP_TEXTS.activeColumn },
     { key: 'options', label: MODIFIER_GROUP_TEXTS.optionsColumn },
   ];
