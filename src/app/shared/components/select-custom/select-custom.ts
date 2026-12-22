@@ -21,6 +21,7 @@ export class SelectCustom {
   valueChange = output<string | number>();
 
   isOpen = signal(false);
+  dropdownStyle = signal<Record<string, string>>({});
 
   private host = inject(ElementRef<HTMLElement>);
 
@@ -41,7 +42,24 @@ export class SelectCustom {
 
   toggle(): void {
     if (this.isDisabled() || this.controlForm()?.disabled) return;
+    if (!this.isOpen()) this.positionDropdown();
     this.isOpen.update((v) => !v);
+  }
+  private positionDropdown(): void {
+    const rect = this.host.nativeElement.querySelector('.select-trigger').getBoundingClientRect();
+    const gap = 4;
+    const maxHeight = 200;
+    const spaceBelow = window.innerHeight - rect.bottom - gap;
+    const opensUp = spaceBelow < maxHeight && rect.top > spaceBelow;
+    const available = Math.max(opensUp ? rect.top - gap : spaceBelow, 80);
+    this.dropdownStyle.set({
+      left: `${rect.left}px`,
+      width: `${rect.width}px`,
+      maxHeight: `${Math.min(maxHeight, available)}px`,
+      ...(opensUp
+        ? { bottom: `${window.innerHeight - rect.top + gap}px` }
+        : { top: `${rect.bottom + gap}px` }),
+    });
   }
 
   select(option: SelectOption): void {
@@ -55,6 +73,11 @@ export class SelectCustom {
     return String(value ?? '');
   }
 
+  @HostListener('window:resize')
+  @HostListener('window:scroll')
+  closeOnViewportChange(): void {
+    this.isOpen.set(false);
+  }
   @HostListener('document:click', ['$event'])
   onClickOutside(event: MouseEvent): void {
     if (!this.host.nativeElement.contains(event.target as Node)) {

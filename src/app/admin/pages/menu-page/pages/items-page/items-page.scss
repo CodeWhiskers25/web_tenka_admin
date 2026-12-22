@@ -16,6 +16,8 @@
     padding: 1.5rem;
     width: 100%;
     max-width: 480px;
+    min-width: 0;
+    form > div { min-width: 0; }
 }
 
 .modal-scrollable {
