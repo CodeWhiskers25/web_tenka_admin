@@ -31,7 +31,7 @@
     </ng-template>
 
     <ng-template #actions let-row>
-      @if (canClone()) {
+      @if (canClone() && !row.isSystem) {
         <button-custom
           addClass="btn-primary"
           text="Enviar a sucursal"
@@ -39,14 +39,13 @@
           (buttonClick)="openClone(row)"
         />
       }
-      @if (canUpdate()) {
+      @if (canUpdate() && !row.isSystem) {
         <div class="flex gap-1">
           <button-custom
             bgColor="transparent"
             iconColor="var(--color-secondary)"
             iconSize="20px"
             icon="icon-edit"
-            [isDisabled]="row.isSystem"
             (buttonClick)="editCategory(row)"
           />
           <button-custom
@@ -55,7 +54,6 @@
             iconSize="20px"
             icon="icon-toggle-active"
             [title]="row.isActive ? 'Inactivar' : 'Activar'"
-            [isDisabled]="row.isSystem"
             (buttonClick)="toggleActive(row)"
           />
           <button-custom
@@ -64,7 +62,6 @@
             iconSize="20px"
             icon="icon-trash"
             title="Eliminar"
-            [isDisabled]="row.isSystem"
             (buttonClick)="deleteCategory(row)"
           />
         </div>

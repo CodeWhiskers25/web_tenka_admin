@@ -78,6 +78,7 @@ describe('CategoryPage', () => {
 describe('CategoryPage con categoría de sistema', () => {
   const systemMessage = 'La categoría de sistema no se puede modificar';
   const systemCategory = { id: 9, name: 'Modificadores', description: '', isActive: true, isSystem: true } as Category;
+  const normalCategory = { id: 10, name: 'Bebidas', description: '', isActive: true, isSystem: false } as Category;
   const conflict = () => throwError(() => new HttpErrorResponse({ status: 409, error: [{ msg: systemMessage }] }));
   let fixture: ComponentFixture<CategoryPage>;
   let categoryService: { getCategories: jasmine.Spy; updateCategory: jasmine.Spy; deleteCategory: jasmine.Spy };
@@ -85,7 +86,7 @@ describe('CategoryPage con categoría de sistema', () => {
 
   beforeEach(async () => {
     categoryService = {
-      getCategories: jasmine.createSpy('getCategories').and.returnValue(of({ categories: [systemCategory], total: 1 })),
+      getCategories: jasmine.createSpy('getCategories').and.returnValue(of({ categories: [systemCategory, normalCategory], total: 2 })),
       updateCategory: jasmine.createSpy('updateCategory').and.callFake(conflict),
       deleteCategory: jasmine.createSpy('deleteCategory').and.callFake(conflict),
     };
@@ -107,16 +108,12 @@ describe('CategoryPage con categoría de sistema', () => {
     expect(element().textContent).toContain('Sistema');
   });
 
-  it('no ejecuta renombrar, desactivar ni eliminar al pulsar las acciones deshabilitadas', () => {
+  it('muestra editar, desactivar y eliminar solo en la categoría normal', () => {
     ['.icon-edit', '.icon-toggle-active', '.icon-trash'].forEach((selector) => {
-      element().querySelector<HTMLElement>(selector)!.closest('button')!.click();
+      expect(element().querySelectorAll(selector).length).toBe(1);
     });
-    fixture.detectChanges();
-    expect(fixture.componentInstance.showModal()).toBeFalse();
-    expect(categoryService.updateCategory).not.toHaveBeenCalled();
-    expect(categoryService.deleteCategory).not.toHaveBeenCalled();
+    expect(element().textContent).not.toContain('Enviar a sucursal');
   });
-
   it('muestra el mensaje del 409 al desactivar', () => {
     fixture.componentInstance.toggleActive(systemCategory);
     expect(mainService.errorModal).toHaveBeenCalledWith(systemMessage);
