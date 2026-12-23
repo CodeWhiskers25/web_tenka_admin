@@ -34,6 +34,14 @@
     <ng-template cellDef="isActive" let-value>
       <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
     </ng-template>
+    <ng-template #expandedRow let-row>
+      <app-menu-item-modifier-list
+        [item]="row"
+        [companyId]="itemList.companyId()"
+        [menuId]="menuId()"
+        (changed)="reloadCurrent()"
+      />
+    </ng-template>
     <ng-template #actions let-row>
       <div class="flex gap-1">
         @if (canUpdate()) {

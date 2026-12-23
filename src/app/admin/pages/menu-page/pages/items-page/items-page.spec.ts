@@ -16,7 +16,9 @@ const items: MenuItem[] = [
     productId: 5,
     price: 20,
     isActive: true,
-    modifiers: [],
+    modifiers: [
+      { id: 4, productId: 301, productName: 'Queso extra', price: 2500, minSelection: 0, maxSelection: 3, isRequired: false, isActive: true },
+    ],
   },
 ];
 
@@ -50,5 +52,24 @@ describe('ItemsPage', () => {
   it('renderiza los ítems sin acciones de validación de selección', () => {
     const element = render({ menu_item: ['R'] });
     expect(element.textContent).not.toContain('Validar selección');
+  });
+
+  it('muestra los modificadores del ítem al expandir la fila', () => {
+    const element = render({ menu_item: ['R'] });
+    (element.querySelector('.expand-toggle') as HTMLElement).click();
+    fixture.detectChanges();
+    const text = element.textContent ?? '';
+    expect(text).toContain('Queso extra');
+    expect(text).toContain('2500.00');
+    expect(text).not.toContain('Agregar modificador');
+  });
+
+  it('muestra agregar modificador solo con menu_item_modifier C', () => {
+    const element = render({ menu_item: ['R'], menu_item_modifier: ['C'] });
+    (element.querySelector('.expand-toggle') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(element.textContent).toContain('Agregar modificador');
+    expect(element.querySelector('[title="Editar"]')).toBeNull();
+    expect(element.querySelector('[title="Quitar"]')).toBeNull();
   });
 });

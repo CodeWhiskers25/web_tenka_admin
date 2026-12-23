@@ -80,4 +80,7 @@ export type { CloneErrorOutcome } from './clone-error-outcome.interface';
 export type { CloneResultDescription } from './clone-result-description.interface';
 export type { BranchSelectorState } from './branch-selector-state.interface';
 export type { MenuItemModifier } from './menu-item-modifier.interface';
+export type { CreateMenuItemModifierBody } from './create-menu-item-modifier-body.interface';
+export type { UpdateMenuItemModifierBody } from './update-menu-item-modifier-body.interface';
+export type { MenuItemModifierFormValue } from './menu-item-modifier-form-value.interface';
 export type { MessageResponse } from './message-response.interface';
