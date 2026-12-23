@@ -30,7 +30,6 @@ describe('CatalogClonePanel', () => {
       description: '',
       unitMeasure: 'UN',
       isActive: false,
-      clonedFromId: 1,
       components: [],
     },
   });
@@ -123,25 +122,25 @@ describe('CatalogClonePanel', () => {
     fixture.componentInstance.onCloned(buildResult('category'));
     expect(checkProductImage).not.toHaveBeenCalled();
   });
-  it('muestra el aviso de clonado de modificadores en un producto con modificadores', () => {
-    const fixture = createPanel('product');
-    fixture.componentInstance.open({ id: 1, name: 'Hamburguesa', modifiers: [{ id: 5 }] } as never);
+  it('muestra el aviso de modificadores al clonar un menú', () => {
+    const fixture = createPanel('menu');
+    fixture.componentInstance.open({ id: 1, name: 'Menú' });
     fixture.detectChanges();
-    expect(fixture.componentInstance.hasModifiers()).toBeTrue();
+    expect(fixture.componentInstance.showModifiersNotice()).toBeTrue();
     expect(noticeText(fixture)).toContain(CLONE_MODIFIERS_NOTICE);
   });
-  it('omite el aviso de modificadores en un producto sin modificadores', () => {
+  it('omite el aviso de modificadores en un producto', () => {
     const fixture = createPanel('product');
-    fixture.componentInstance.open({ id: 1, name: 'Agua', modifiers: [] } as never);
+    fixture.componentInstance.open({ id: 1, name: 'Agua' });
     fixture.detectChanges();
-    expect(fixture.componentInstance.hasModifiers()).toBeFalse();
+    expect(fixture.componentInstance.showModifiersNotice()).toBeFalse();
     expect(noticeText(fixture)).not.toContain(CLONE_MODIFIERS_NOTICE);
   });
   it('omite el aviso de modificadores en una categoría', () => {
     const fixture = createPanel('category');
-    fixture.componentInstance.open({ id: 1, name: 'Bebidas', modifiers: [{ id: 5 }] } as never);
+    fixture.componentInstance.open({ id: 1, name: 'Bebidas' });
     fixture.detectChanges();
-    expect(fixture.componentInstance.hasModifiers()).toBeFalse();
+    expect(fixture.componentInstance.showModifiersNotice()).toBeFalse();
     expect(noticeText(fixture)).not.toContain(CLONE_MODIFIERS_NOTICE);
   });
 });

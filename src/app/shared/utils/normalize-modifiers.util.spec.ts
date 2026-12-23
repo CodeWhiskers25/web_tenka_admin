@@ -1,5 +1,5 @@
 import * as fc from 'fast-check';
-import { ProductModifier } from '../../admin/interfaces/product-modifier.interface';
+import { MenuItemModifier } from '../../admin/interfaces/menu-item-modifier.interface';
 import { normalizeModifiers } from './normalize-modifiers.util';
 
 const NUM_RUNS = 100;
@@ -7,7 +7,7 @@ const NUM_RUNS = 100;
 const modifierArb = fc.record({
   id: fc.integer({ min: 1, max: 1_000_000 }),
   name: fc.string({ minLength: 1, maxLength: 20 }),
-}) as unknown as fc.Arbitrary<ProductModifier>;
+}) as unknown as fc.Arbitrary<MenuItemModifier>;
 
 const itemArb = fc.record(
   {

@@ -10,8 +10,8 @@ import { BranchCountService } from '../../services/branch-count-service';
 import { Product } from '../../interfaces/product.interface';
 
 const products = [
-  { id: 1, code: 'P1', name: 'Original', description: '', unitMeasure: 'kg', isActive: true, category: { id: 3, name: 'Bebidas' }, clonedFromId: null, components: [] },
-  { id: 2, code: 'P2', name: 'Copia', description: '', unitMeasure: 'kg', isActive: true, category: null, clonedFromId: 9, components: [] },
+  { id: 1, code: 'P1', name: 'Original', description: '', unitMeasure: 'kg', isActive: true, category: { id: 3, name: 'Bebidas' }, components: [] },
+  { id: 2, code: 'P2', name: 'Copia', description: '', unitMeasure: 'kg', isActive: true, category: null, components: [] },
 ] as unknown as Product[];
 
 describe('ProductPage', () => {
@@ -73,8 +73,4 @@ describe('ProductPage', () => {
     expect(element.textContent).not.toContain('Enviar a sucursal');
   });
 
-  it('renderiza Clonado solo en filas con clonedFromId', () => {
-    const element = render({ product: ['R'] }, 0);
-    expect(element.textContent?.match(/Clonado/g)?.length).toBe(1);
-  });
 });

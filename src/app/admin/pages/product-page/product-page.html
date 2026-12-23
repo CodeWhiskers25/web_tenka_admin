@@ -79,9 +79,6 @@
     <ng-template cellDef="name" let-value let-row="row">
       <span class="flex items-center gap-2">
         {{ value | sentenceCase }}
-        @if (isCloned(row)) {
-          <badge-custom [value]="true" trueText="Clonado" trueColor="var(--color-info)" />
-        }
       </span>
     </ng-template>
 
@@ -94,7 +91,6 @@
     </ng-template>
 
     <ng-template #expandedRow let-row>
-      <app-modifier-groups-view [modifiers]="row.modifiers ?? []" />
       <div class="component-panel">
         <p class="component-title">Componentes</p>
 
@@ -323,11 +319,6 @@
 
         </form>
 
-        @if (selectedProduct(); as product) {
-          @if (companyId(); as activeCompanyId) {
-            <app-product-modifier-panel [companyId]="activeCompanyId" [product]="product" />
-          }
-        }
       }
 
       @if (modalStep() === 2) {

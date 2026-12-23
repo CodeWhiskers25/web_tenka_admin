@@ -81,12 +81,6 @@ export class SideBar {
           menus: []
         },
         {
-          id: "modifier_group",
-          title: "Modificadores",
-          route: "/admin/modifier",
-          menus: []
-        },
-        {
           id: "inventory",
           title: "Inventario",
           route: "/admin/inventory",

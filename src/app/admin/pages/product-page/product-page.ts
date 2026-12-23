@@ -23,18 +23,15 @@ import { ProductListParams } from '../../interfaces/product-list-params.interfac
 import { CatalogClonePanel } from '../../components/catalog-clone-panel/catalog-clone-panel';
 import { FileAccessService } from '../../services/file-access.service';
 import { CatalogCloneAccessService } from '../../services/catalog-clone-access-service';
-import { isCloned } from '../../utils/is-cloned.util';
 import { createCompanyScopedList } from '../../../shared/utils/create-company-scoped-list.util';
 import { AlertCustom } from '../../../shared/components/alert-custom/alert-custom';
-import { ModifierGroupsView } from '../../components/modifier-group-view/modifier-group-view';
-import { ProductModifierPanel } from '../../components/product-modifier-panel/product-modifier-panel';
 import { getErrorMessage } from '../../../shared/utils/http-error.utils';
 import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
 import { toSentenceCase } from '../../../shared/utils/to-sentence-case.util';
 
 @Component({
   selector: 'app-product-page',
-  imports: [SentenceCasePipe, TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom, ModifierGroupsView, ProductModifierPanel, TabsCustom],
+  imports: [SentenceCasePipe, TableCustom, BadgeCustom, TableCellDef, ButtonCustom, InputCustom, ReactiveFormsModule, SelectPaginatedCustom, SelectCustom, UploadFileCustom, CatalogClonePanel, AlertCustom, TabsCustom],
   templateUrl: './product-page.html',
   styleUrl: './product-page.scss'
 })
@@ -54,7 +51,6 @@ export class ProductPage {
 
   clonePanel = viewChild(CatalogClonePanel);
 
-  readonly isCloned = isCloned;
   companyId = this.productList.companyId;
   listError = this.productList.error;
   canClone  = inject(CatalogCloneAccessService).canClone('product');

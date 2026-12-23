@@ -16,17 +16,7 @@ const items: MenuItem[] = [
     productId: 5,
     price: 20,
     isActive: true,
-    modifiers: [
-      {
-        assignmentId: 1,
-        groupId: 7,
-        groupName: 'Salsas',
-        minSelection: 0,
-        maxSelection: 2,
-        isRequired: false,
-        options: [{ id: 100, name: 'Picante', extraPrice: 1.5 } as never],
-      },
-    ],
+    modifiers: [],
   },
 ];
 
@@ -37,10 +27,7 @@ describe('ItemsPage', () => {
   const render = (grants: Record<string, string[]>) => {
     TestBed.inject(UserService).permissions.set(buildPermissions(grants));
     fixture.detectChanges();
-    const element = fixture.nativeElement as HTMLElement;
-    element.querySelector<HTMLElement>('.expand-toggle')!.click();
-    fixture.detectChanges();
-    return element;
+    return fixture.nativeElement as HTMLElement;
   };
 
   beforeEach(async () => {
@@ -60,21 +47,8 @@ describe('ItemsPage', () => {
     expect(component).toBeTruthy();
   });
 
-  it('muestra los modificadores del ítem con su precio extra', () => {
-    const element = render({ menu_item: ['R'] });
-    const groups = element.querySelector('.modifier-groups')!.textContent!;
-    expect(groups).toContain('Salsas');
-    expect(groups).toContain('Picante');
-    expect(groups).toContain('1.50');
-  });
-
-  it('oculta la acción de validar selección sin permiso R de modifier_selection', () => {
+  it('renderiza los ítems sin acciones de validación de selección', () => {
     const element = render({ menu_item: ['R'] });
     expect(element.textContent).not.toContain('Validar selección');
-  });
-
-  it('muestra la acción de validar selección con permiso R de modifier_selection', () => {
-    const element = render({ menu_item: ['R'], modifier_selection: ['R'] });
-    expect(element.textContent).toContain('Validar selección');
   });
 });

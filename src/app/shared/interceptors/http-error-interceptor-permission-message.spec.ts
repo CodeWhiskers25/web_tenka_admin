@@ -6,7 +6,7 @@ import { httpErrorInterceptor } from './http-error-interceptor';
 import { MainService } from '../services/main-service';
 import ErrorResponseEnum from '../modules/enums/error-response-enum';
 
-const URL = '/modifier-groups';
+const URL = '/menu-items';
 const PERMISSION_MESSAGE = 'No tiene permisos para realizar esta acción';
 
 describe('httpErrorInterceptor (mensaje de permisos 400)', () => {

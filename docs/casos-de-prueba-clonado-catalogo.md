@@ -37,7 +37,6 @@ Las pruebas automáticas cubren la lógica. Esta lista valida el comportamiento 
 
 | ID | Pasos | Resultado esperado |
 | --- | --- | --- |
-| TC-2.1 | Abrir la lista de una sucursal que ya tenga copias. | Las filas con `clonedFromId` muestran una sola etiqueta "Clonado". |
 | TC-2.2 | Revisar filas de elementos propios (no clonados). | No tienen etiqueta "Clonado". |
 | TC-2.3 | Clonar un elemento y cambiar a la sucursal destino. | La nueva fila muestra "Clonado". Las demás filas conservan su estado. |
 
@@ -93,7 +92,6 @@ Las pruebas automáticas cubren la lógica. Esta lista valida el comportamiento 
 | TC-7.5 | Clic en "Activar". | Se envía `PUT /api/{tipo}/:targetCompanyId/:copyId` con `{ "isActive": true }`. El botón se deshabilita hasta la respuesta. |
 | TC-7.6 | Activación exitosa. | Mensaje "Elemento activado en la sucursal" y desaparece "Activar". |
 | TC-7.7 | Hacer fallar la activación (bloquear la petición o esperar 30 s). | Mensaje de que la activación falló, la copia sigue inactiva y "Activar" vuelve a habilitarse. |
-| TC-7.8 | Clonar un elemento que ya existe activo en la sucursal (la API devuelve `isActive: true` y `clonedFromId: null`). | El aviso informa que se reutilizó un elemento existente y no muestra "Activar". |
 | TC-7.9 | Clonar un menú. | Antes de activar, se informa que activar la copia desactiva el menú activo de la sucursal. Verificar en la sucursal que así ocurre. |
 
 ## 8. Aviso de producto sin imagen (Req. 8)

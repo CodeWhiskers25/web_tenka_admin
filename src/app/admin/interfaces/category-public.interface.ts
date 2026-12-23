@@ -3,5 +3,4 @@ export interface CategoryPublic {
   name: string;
   description: string;
   isActive: boolean;
-  clonedFromId: number | null;
 }

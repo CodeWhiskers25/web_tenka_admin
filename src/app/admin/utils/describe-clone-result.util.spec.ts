@@ -20,11 +20,10 @@ const cloneResultArb: fc.Arbitrary<CloneResult> = fc
     id: fc.integer({ min: 1, max: 10000 }),
     name: textArb,
     isActive: fc.boolean(),
-    clonedFromId: fc.option(fc.integer({ min: 1, max: 10000 }), { nil: null }),
   })
-  .map(({ id, name, isActive, clonedFromId, ...rest }) => ({
+  .map(({ id, name, isActive, ...rest }) => ({
     ...rest,
-    copy: { id, name, isActive, clonedFromId } as CatalogPublic,
+    copy: { id, name, isActive } as CatalogPublic,
   }));
 
 describe('describeCloneResult', () => {
@@ -38,10 +37,6 @@ describe('describeCloneResult', () => {
         expect(message).toContain(targetBranchName);
         expect(showActivate).toBe(copy.isActive === false && canUpdate);
 
-        if (copy.isActive && 'clonedFromId' in copy && copy.clonedFromId === null) {
-          expect(message).toContain('reutilizó un elemento ya existente');
-          expect(showActivate).toBeFalse();
-        }
         if (!copy.isActive) {
           expect(message).toContain('inactiva');
         }

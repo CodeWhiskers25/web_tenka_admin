@@ -3,7 +3,7 @@
         [kind]="kind()"
         [source]="item"
         [companyId]="companyId()"
-        [extraNotice]="hasModifiers() ? modifiersNotice : null"
+        [extraNotice]="showModifiersNotice() ? modifiersNotice : null"
         (cloned)="onCloned($event)"
         (staleItem)="onStaleItem()"
         (closed)="closeSelector()"

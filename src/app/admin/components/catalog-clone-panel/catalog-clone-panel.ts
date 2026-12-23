@@ -38,7 +38,7 @@ export class CatalogClonePanel {
   activeItem = signal<CatalogCloneSource | null>(null);
   cloneResult = signal<CloneResult | null>(null);
   showImageNotice = signal(false);
-  hasModifiers = signal(false);
+  showModifiersNotice = signal(false);
   modifiersNotice = CLONE_MODIFIERS_NOTICE;
 
   selectorItems = computed(() => {
@@ -50,8 +50,7 @@ export class CatalogClonePanel {
 
   open(item: CatalogCloneSource): void {
     this.activeItem.set({ id: item.id, name: item.name });
-    this.hasModifiers.set(this.kind() === 'product' && (item.modifiers?.length ?? 0) > 0);
-  }
+    this.showModifiersNotice.set(this.kind() === 'menu');  }
 
   closeSelector(): void {
     this.activeItem.set(null);

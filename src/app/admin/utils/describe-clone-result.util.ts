@@ -10,13 +10,9 @@ export function describeCloneResult(
   canUpdate: boolean,
 ): CloneResultDescription {
   const { copy, kind, targetBranchName } = result;
-  const isReused = copy.isActive && 'clonedFromId' in copy && copy.clonedFromId === null;
-
-  const message = isReused
-    ? `Se reutilizó un elemento ya existente en la sucursal "${targetBranchName}": "${copy.name}".`
-    : copy.isActive
-      ? `Se creó la copia "${copy.name}" en la sucursal "${targetBranchName}".`
-      : `Se creó la copia "${copy.name}" en la sucursal "${targetBranchName}". La copia está inactiva.`;
+  const message = copy.isActive
+    ? `Se creó la copia "${copy.name}" en la sucursal "${targetBranchName}".`
+    : `Se creó la copia "${copy.name}" en la sucursal "${targetBranchName}". La copia está inactiva.`;
 
   const notes: string[] = [];
   if (kind === 'menu' && !copy.isActive) {

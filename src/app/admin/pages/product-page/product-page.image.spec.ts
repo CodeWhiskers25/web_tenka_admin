@@ -10,7 +10,6 @@ const product = {
   unitMeasure: 'l',
   isActive: true,
   category: { id: 3, name: 'Bebidas' },
-  clonedFromId: null,
   components: [],
 } as unknown as Product;
 

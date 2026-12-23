@@ -15,9 +15,6 @@ import { MenuItemService } from '../../../../services/menu-item-service';
 import { MenuCategoryService } from '../../../../services/menu-category-service';
 import { ProductService } from '../../../../services/product-service';
 import { UserService } from '../../../../services/user-service';
-import { ModifierGroupsView } from '../../../../components/modifier-group-view/modifier-group-view';
-import { SelectionValidatorPanel } from '../../../../components/selection-validator-panel/selection-validator-panel';
-import { AlertCustom } from '../../../../../shared/components/alert-custom/alert-custom';
 import { MenuItem } from '../../../../interfaces/menu-item.interface';
 import { MenuItemListParams } from '../../../../interfaces/menu-item-list-params.interface';
 import { MenuCategory } from '../../../../interfaces/menu-category.interface';
@@ -29,7 +26,7 @@ const CATALOG_PAGE_SIZE = 100;
 
 @Component({
   selector: 'app-items-page',
-  imports: [ButtonCustom, InputCustom, SelectCustom, SwitchCustom, TableCustom, BadgeCustom, TableCellDef, ModifierGroupsView, SelectionValidatorPanel, AlertCustom, ReactiveFormsModule],
+  imports: [ButtonCustom, InputCustom, SelectCustom, SwitchCustom, TableCustom, BadgeCustom, TableCellDef, ReactiveFormsModule],
   templateUrl: './items-page.html',
   styleUrl: './items-page.scss'
 })
@@ -95,10 +92,6 @@ export class ItemsPage {
   canUpdate = this.userService.hasPermission('menu_item', 'U');
   canDelete = this.userService.hasPermission('menu_item', 'D');
 
-  canValidateSelection = this.userService.hasPermission('modifier_selection', 'R');
-  validatingItemId = signal<number | null>(null);
-  selectionNotice = signal<string | null>(null);
-  validatingItem = computed(() => this.rows().find(item => item.id === this.validatingItemId()) ?? null);
 
   get isEditMode() { return this.selectedItem() !== null; }
 
@@ -222,15 +215,6 @@ export class ItemsPage {
     });
   }
 
-  openSelectionValidator(item: MenuItem) {
-    this.selectionNotice.set(null);
-    this.validatingItemId.set(item.id);
-  }
-
-  closeSelectionValidator(message: string | null) {
-    this.validatingItemId.set(null);
-    this.selectionNotice.set(message);
-  }
 
   goBack() {
     this.router.navigate(['/admin/menu', this.menuId(), 'categories']);

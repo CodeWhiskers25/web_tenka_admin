@@ -21,9 +21,6 @@
       </div>
     }
   </div>
-  @if (selectionNotice()) {
-    <alert-custom typeAlert="ERROR" [text]="selectionNotice()!" />
-  }
   <table-custom
     [columns]="columns"
     [data]="rows()"
@@ -36,19 +33,6 @@
   >
     <ng-template cellDef="isActive" let-value>
       <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
-    </ng-template>
-    <ng-template #expandedRow let-row>
-      <app-modifier-groups-view [modifiers]="row.modifiers" />
-      @if (canValidateSelection()) {
-        <div class="flex-none mt-2">
-          <button-custom
-            typeButton="button"
-            addClass="btn-primary"
-            text="Validar selección"
-            (buttonClick)="openSelectionValidator(row)"
-          />
-        </div>
-      }
     </ng-template>
     <ng-template #actions let-row>
       <div class="flex gap-1">
@@ -143,17 +127,6 @@
           </div>
         </div>
       </form>
-    </div>
-  </div>
-}
-@if (validatingItem(); as item) {
-  <div class="modal-overlay" (click)="closeSelectionValidator(null)">
-    <div class="modal-content modal-scrollable" (click)="$event.stopPropagation()">
-      <app-selection-validator-panel
-        [companyId]="itemList.companyId()!"
-        [item]="item"
-        (closed)="closeSelectionValidator($event)"
-      />
     </div>
   </div>
 }

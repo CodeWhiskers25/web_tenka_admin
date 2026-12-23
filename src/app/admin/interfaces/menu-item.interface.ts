@@ -1,4 +1,4 @@
-import { MenuItemModifier } from './menu-item-modifier.type';
+import { MenuItemModifier } from './menu-item-modifier.interface';
 
 export interface MenuItem {
   id: number;
