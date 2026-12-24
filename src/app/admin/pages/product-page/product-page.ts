@@ -27,6 +27,7 @@ import { createCompanyScopedList } from '../../../shared/utils/create-company-sc
 import { AlertCustom } from '../../../shared/components/alert-custom/alert-custom';
 import { getErrorMessage } from '../../../shared/utils/http-error.utils';
 import { SentenceCasePipe } from '../../../shared/pipes/sentence-case.pipe';
+import { MODIFIERS_CATEGORY_ID } from '../../constants/modifiers-category-id.constant';
 import { toSentenceCase } from '../../../shared/utils/to-sentence-case.util';
 
 @Component({
@@ -103,6 +104,10 @@ export class ProductPage {
   filterCategory    = signal<number | undefined>(undefined);
   filterType        = signal<ProductType>('product');
 
+  isModifierTab = computed(() => this.filterType() === 'modifier');
+  formCategories = computed<SelectOption[]>(() =>
+    this.isModifierTab() ? this.categories() : this.categories().filter(c => c.value !== MODIFIERS_CATEGORY_ID)
+  );
   categoryFilterOptions = computed<SelectOption[]>(() => [
     { value: '', label: 'Todas las categorías' },
     ...this.allCategories(),
@@ -147,7 +152,7 @@ export class ProductPage {
     if (!companyId) return;
 
     this.allProductsLoading.set(true);
-    this.productService.getProducts(companyId, page, 10).pipe(
+    this.productService.getProducts(companyId, page, 10, '', '', undefined, false, undefined, undefined, true).pipe(
       finalize(() => this.allProductsLoading.set(false))
     ).subscribe(resp => {
       this.allProducts.update(prev => page === 1 ? resp.products : [...prev, ...resp.products]);
@@ -268,6 +273,11 @@ export class ProductPage {
     this.clearImage();
     this.modalStep.set(1);
     this.form.reset({ unitMeasure: 'kg' });
+    this.form.controls.categoryId.enable();
+    if (this.isModifierTab()) {
+      this.form.controls.categoryId.setValue(String(MODIFIERS_CATEGORY_ID));
+      this.form.controls.categoryId.disable();
+    }
     this.showModal.set(true);
   }
 
@@ -277,6 +287,7 @@ export class ProductPage {
     this.createdProduct.set(null);
     this.selectedFile.set(null);
     this.clearImage();
+    this.form.controls.categoryId.enable();
     this.form.patchValue({
       name:        product.name,
       code:        product.code,
@@ -324,7 +335,7 @@ export class ProductPage {
     const companyId = this.companyId();
     if (!companyId) return;
 
-    const v = this.form.value;
+    const v = this.form.getRawValue();
     this.isLoading.set(true);
 
     const body = {
@@ -419,6 +430,7 @@ export class ProductPage {
 
   closeModal() {
     this.formError.set(null);
+    this.form.controls.categoryId.enable();
     this.form.reset();
     this.selectedProduct.set(null);
     this.createdProduct.set(null);

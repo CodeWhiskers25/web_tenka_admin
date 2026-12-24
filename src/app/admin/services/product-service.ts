@@ -35,7 +35,8 @@ export class ProductService {
     isActive?: boolean,
     all: boolean = false,
     categoryId?: number,
-    type?: ProductType
+    type?: ProductType,
+    excludeModifiers: boolean = false
   ): Observable<ProductResponse> {
     let params = buildPagedParams(page, limit, search);
 
@@ -44,6 +45,7 @@ export class ProductService {
     if (all)                  params = params.set('all', 'true');
     if (categoryId)           params = params.set('categoryId', String(categoryId));
     if (type)                 params = params.set('type', type);
+    if (excludeModifiers)     params = params.set('excludeModifiers', 'true');
 
     return withCompanyId(companyId, (id) =>
       this.http.get<ProductResponse>(`${this.baseUrl}/product/${id}`, { params }),
