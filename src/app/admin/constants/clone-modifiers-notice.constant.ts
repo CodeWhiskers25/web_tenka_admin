@@ -1,2 +1,2 @@
 export const CLONE_MODIFIERS_NOTICE =
-  'Los modificadores son productos de la categoría Modificadores. Al clonar el menú se copian con el precio y los límites de selección que tienen en cada ítem del menú.';
+  'Al clonar un menú, cada ítem copia sus grupos de modificadores con sus límites y estado, y cada grupo copia sus opciones con el mismo precio. Los productos de las opciones se clonan a la sucursal y siguen en la categoría Modificadores.';
