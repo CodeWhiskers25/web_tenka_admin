@@ -35,7 +35,7 @@
       <badge-custom [value]="value" trueText="Activo" falseText="Inactivo" />
     </ng-template>
     <ng-template #expandedRow let-row>
-      <app-menu-item-modifier-list
+      <app-menu-item-modifier-group-list
         [item]="row"
         [companyId]="itemList.companyId()"
         [menuId]="menuId()"

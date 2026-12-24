@@ -4,7 +4,7 @@ import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildPagedParams } from '../../shared/utils/http-params.utils';
 import { withCompanyId } from '../../shared/utils/with-company-id.util';
-import { normalizeModifiers } from '../../shared/utils/normalize-modifiers.util';
+import { normalizeModifierGroups } from '../../shared/utils/normalize-modifier-groups.util';
 import { extractCollection } from '../../shared/utils/extract-collection.util';
 import { MenuItem } from '../interfaces/menu-item.interface';
 import { MenuItemResponse } from '../interfaces/menu-item-response.interface';
@@ -30,7 +30,7 @@ export class MenuItemService {
     return withCompanyId(companyId, (id) =>
       this.http
         .get<MenuItemResponse>(`${this.baseUrl}/menu/${id}/${menuId}/items`, { params })
-        .pipe(map((resp) => ({ ...resp, items: extractCollection<MenuItem>(resp, 'items').map((item) => normalizeModifiers(item)) }))),
+        .pipe(map((resp) => ({ ...resp, items: extractCollection<MenuItem>(resp, 'items').map((item) => normalizeModifierGroups(item)) }))),
     );
   }
 

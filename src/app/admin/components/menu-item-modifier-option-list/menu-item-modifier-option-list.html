@@ -1,43 +1,22 @@
-<div class="modifier-list">
-  <div class="flex items-center gap-2 mb-2">
-    <h4 class="flex-1">{{ texts.title }}</h4>
-    @if (canCreate()) {
-      <div class="flex-none">
-        <button-custom addClass="btn-primary" [text]="texts.add" (buttonClick)="newModifier()" />
-      </div>
-    }
-  </div>
-  @if (item().modifiers.length === 0) {
-    <p class="modifier-empty">{{ texts.empty }}</p>
+<div class="option-list">
+  @if (group().options.length === 0) {
+    <p class="option-empty">{{ texts.empty }}</p>
   } @else {
-    <table class="modifier-table">
+    <table class="option-table">
       <thead>
         <tr>
           <th>{{ texts.product }}</th>
           <th>{{ texts.price }}</th>
-          <th>{{ texts.minSelection }}</th>
-          <th>{{ texts.maxSelection }}</th>
-          <th></th>
           <th>{{ texts.active }}</th>
           <th></th>
         </tr>
       </thead>
       <tbody>
-        @for (modifier of item().modifiers; track modifier.id) {
+        @for (option of group().options; track option.id) {
           <tr>
-            <td>{{ modifier.productName }}</td>
-            <td>{{ formatPrice(modifier.price) }}</td>
-            <td>{{ modifier.minSelection }}</td>
-            <td>{{ modifier.maxSelection }}</td>
-            <td>
-              <badge-custom
-                [value]="modifier.isRequired"
-                [trueText]="texts.required"
-                [falseText]="texts.optional"
-                falseColor="var(--color-neutral)"
-              />
-            </td>
-            <td><badge-custom [value]="modifier.isActive" trueText="Activo" falseText="Inactivo" /></td>
+            <td>{{ option.productName }}</td>
+            <td>{{ formatPrice(option.price) }}</td>
+            <td><badge-custom [value]="option.isActive" trueText="Activo" falseText="Inactivo" /></td>
             <td>
               <div class="flex gap-1">
                 @if (canUpdate()) {
@@ -46,8 +25,8 @@
                     iconColor="var(--color-secondary)"
                     iconSize="20px"
                     icon="icon-edit"
-                    title="Editar"
-                    (buttonClick)="editModifier(modifier)"
+                    [title]="texts.edit"
+                    (buttonClick)="editOption(option)"
                   />
                 }
                 @if (canDelete()) {
@@ -56,8 +35,8 @@
                     iconColor="var(--color-error)"
                     iconSize="20px"
                     icon="icon-trash"
-                    title="Quitar"
-                    (buttonClick)="removeModifier(modifier)"
+                    [title]="texts.remove"
+                    (buttonClick)="removeOption(option)"
                   />
                 }
               </div>
@@ -66,6 +45,11 @@
         }
       </tbody>
     </table>
+  }
+  @if (canCreate()) {
+    <div class="flex-none option-add">
+      <button-custom addClass="btn-primary" [text]="texts.add" (buttonClick)="newOption()" />
+    </div>
   }
 </div>
 @if (showModal()) {
@@ -95,17 +79,6 @@
         <div class="flex flex-col gap-1">
           <label>{{ texts.price }} <span class="text-error">*</span></label>
           <input-custom [controlForm]="form.controls['price']" type="number" placeholder="0.00" />
-        </div>
-        <div class="flex flex-col gap-1">
-          <label>{{ texts.minSelection }} <span class="text-error">*</span></label>
-          <input-custom [controlForm]="form.controls['minSelection']" type="number" placeholder="0" />
-        </div>
-        <div class="flex flex-col gap-1">
-          <label>{{ texts.maxSelection }} <span class="text-error">*</span></label>
-          <input-custom [controlForm]="form.controls['maxSelection']" type="number" placeholder="1" />
-          @if (rangeInvalid) {
-            <span class="text-error range-error">{{ texts.invalidRange }}</span>
-          }
         </div>
         <div class="flex items-center gap-2">
           <switch-custom

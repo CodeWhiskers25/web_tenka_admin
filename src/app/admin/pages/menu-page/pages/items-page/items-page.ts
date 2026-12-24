@@ -7,7 +7,7 @@ import { InputCustom } from '../../../../../shared/components/input-custom/input
 import { SelectCustom } from '../../../../../shared/components/select-custom/select-custom';
 import { SwitchCustom } from '../../../../../shared/components/switch-custom/switch-custom';
 import { TableCustom, PageEvent } from '../../../../../shared/components/table-custom/table-custom';
-import { MenuItemModifierList } from '../../../../components/menu-item-modifier-list/menu-item-modifier-list';
+import { MenuItemModifierGroupList } from '../../../../components/menu-item-modifier-group-list/menu-item-modifier-group-list';
 import { BadgeCustom } from '../../../../../shared/components/badge-custom/badge-custom';
 import { TableCellDef } from '../../../../../shared/components/table-custom/table-cell-def.directive';
 import { SelectOption } from '../../../../../shared/interfaces/select-option.interface';
@@ -27,7 +27,7 @@ const CATALOG_PAGE_SIZE = 100;
 
 @Component({
   selector: 'app-items-page',
-  imports: [ButtonCustom, InputCustom, SelectCustom, SwitchCustom, TableCustom, BadgeCustom, TableCellDef, MenuItemModifierList, ReactiveFormsModule],
+  imports: [ButtonCustom, InputCustom, SelectCustom, SwitchCustom, TableCustom, BadgeCustom, TableCellDef, MenuItemModifierGroupList, ReactiveFormsModule],
   templateUrl: './items-page.html',
   styleUrl: './items-page.scss'
 })

@@ -16,8 +16,16 @@ const items: MenuItem[] = [
     productId: 5,
     price: 20,
     isActive: true,
-    modifiers: [
-      { id: 4, productId: 301, productName: 'Queso extra', price: 2500, minSelection: 0, maxSelection: 3, isRequired: false, isActive: true },
+    modifierGroups: [
+      {
+        id: 4,
+        name: 'Adiciones',
+        minSelection: 0,
+        maxSelection: 3,
+        isRequired: false,
+        isActive: true,
+        options: [{ id: 8, productId: 301, productName: 'Queso extra', price: 2500, isActive: true }],
+      },
     ],
   },
 ];
@@ -54,22 +62,25 @@ describe('ItemsPage', () => {
     expect(element.textContent).not.toContain('Validar selección');
   });
 
-  it('muestra los modificadores del ítem al expandir la fila', () => {
+  it('muestra los grupos y opciones del ítem al expandir la fila', () => {
     const element = render({ menu_item: ['R'] });
     (element.querySelector('.expand-toggle') as HTMLElement).click();
     fixture.detectChanges();
     const text = element.textContent ?? '';
+    expect(text).toContain('Adiciones');
     expect(text).toContain('Queso extra');
     expect(text).toContain('2500.00');
-    expect(text).not.toContain('Agregar modificador');
+    expect(text).not.toContain('Agregar grupo');
   });
 
-  it('muestra agregar modificador solo con menu_item_modifier C', () => {
+  it('muestra agregar grupo y opción solo con menu_item_modifier C', () => {
     const element = render({ menu_item: ['R'], menu_item_modifier: ['C'] });
     (element.querySelector('.expand-toggle') as HTMLElement).click();
     fixture.detectChanges();
-    expect(element.textContent).toContain('Agregar modificador');
+    expect(element.textContent).toContain('Agregar grupo');
+    expect(element.textContent).toContain('Agregar opción');
     expect(element.querySelector('[title="Editar"]')).toBeNull();
+    expect(element.querySelector('[title="Eliminar"]')).toBeNull();
     expect(element.querySelector('[title="Quitar"]')).toBeNull();
   });
 });

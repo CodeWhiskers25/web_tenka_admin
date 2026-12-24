@@ -1,4 +1,4 @@
-import { MenuItemModifier } from './menu-item-modifier.interface';
+import { MenuItemModifierGroup } from './menu-item-modifier-group.interface';
 
 export interface MenuItem {
   id: number;
@@ -6,5 +6,5 @@ export interface MenuItem {
   productId: number;
   price: number;
   isActive: boolean;
-  modifiers: MenuItemModifier[];
+  modifierGroups: MenuItemModifierGroup[];
 }

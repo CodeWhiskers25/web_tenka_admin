@@ -1,0 +1,1 @@
+export const MODIFIER_CATALOG_PAGE_SIZE = 100;

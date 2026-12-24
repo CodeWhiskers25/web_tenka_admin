@@ -1,0 +1,111 @@
+<div class="modifier-list">
+  <div class="flex items-center gap-2 mb-2">
+    <h4 class="flex-1">{{ texts.title }}</h4>
+    @if (canCreate()) {
+      <div class="flex-none">
+        <button-custom addClass="btn-primary" [text]="texts.add" (buttonClick)="newGroup()" />
+      </div>
+    }
+  </div>
+  @if (item().modifierGroups.length === 0) {
+    <p class="modifier-empty">{{ texts.empty }}</p>
+  } @else {
+    @for (group of item().modifierGroups; track group.id) {
+      <div class="group-card">
+        <div class="flex items-center gap-2">
+          <strong class="flex-1">{{ group.name }}</strong>
+          <badge-custom
+            [value]="group.isRequired"
+            [trueText]="texts.required"
+            [falseText]="texts.optional"
+            falseColor="var(--color-neutral)"
+          />
+          <badge-custom [value]="group.isActive" trueText="Activo" falseText="Inactivo" />
+          @if (canUpdate()) {
+            <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-secondary)"
+              iconSize="20px"
+              icon="icon-edit"
+              [title]="texts.edit"
+              (buttonClick)="editGroup(group)"
+            />
+          }
+          @if (canDelete()) {
+            <button-custom
+              bgColor="transparent"
+              iconColor="var(--color-error)"
+              iconSize="20px"
+              icon="icon-trash"
+              [title]="texts.remove"
+              (buttonClick)="removeGroup(group)"
+            />
+          }
+        </div>
+        <p class="group-meta">{{ texts.minSelection }}: {{ group.minSelection }} · {{ texts.maxSelection }}: {{ group.maxSelection }}</p>
+        <app-menu-item-modifier-option-list
+          [item]="item()"
+          [group]="group"
+          [companyId]="companyId()"
+          [menuId]="menuId()"
+          [products]="catalogProducts()"
+          (changed)="changed.emit()"
+        />
+      </div>
+    }
+  }
+</div>
+@if (showModal()) {
+  <div class="modal-overlay" (click)="onCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">{{ isEditMode ? texts.editTitle : texts.addTitle }}</h3>
+        <button-custom
+          typeButton="button"
+          addClass="modal-close"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="onCancel()"
+        />
+      </div>
+      <form [formGroup]="form" (submit)="onSubmit()" class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label>{{ texts.name }} <span class="text-error">*</span></label>
+          <input-custom [controlForm]="form.controls['name']" type="text" [placeholder]="texts.namePlaceholder" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label>{{ texts.minSelection }} <span class="text-error">*</span></label>
+          <input-custom [controlForm]="form.controls['minSelection']" type="number" placeholder="0" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label>{{ texts.maxSelection }} <span class="text-error">*</span></label>
+          <input-custom [controlForm]="form.controls['maxSelection']" type="number" placeholder="1" />
+          @if (rangeInvalid) {
+            <span class="text-error range-error">{{ texts.invalidRange }}</span>
+          }
+        </div>
+        <div class="flex items-center gap-2">
+          <switch-custom
+            [label]="texts.active"
+            [checked]="!!form.controls['isActive'].value"
+            (checkedChange)="form.controls['isActive'].setValue($event)"
+          />
+        </div>
+        <div class="flex gap-2 justify-end mt-2">
+          <div class="flex-none">
+            <button-custom [text]="texts.cancel" bgColor="#e8488a" (buttonClick)="onCancel()" />
+          </div>
+          <div class="flex-none">
+            <button-custom
+              [text]="isEditMode ? texts.update : texts.save"
+              addClass="btn-primary"
+              typeButton="submit"
+              [isLoading]="isLoading()"
+            />
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+}

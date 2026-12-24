@@ -1,0 +1,16 @@
+export const MENU_ITEM_MODIFIER_OPTION_TEXTS = {
+  empty: 'Este grupo no tiene opciones.',
+  add: 'Agregar opción',
+  addTitle: 'Agregar opción',
+  editTitle: 'Editar opción',
+  product: 'Producto',
+  productPlaceholder: 'Seleccionar modificador...',
+  price: 'Precio',
+  active: 'Activo',
+  cancel: 'Cancelar',
+  save: 'Guardar',
+  update: 'Actualizar',
+  edit: 'Editar',
+  remove: 'Quitar',
+  priceError: 'El precio no puede ser negativo',
+} as const;

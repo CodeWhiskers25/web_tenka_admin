@@ -1,5 +1,5 @@
-export interface UpdateMenuItemModifierBody {
-  price?: number;
+export interface UpdateMenuItemModifierGroupBody {
+  name?: string;
   minSelection?: number;
   maxSelection?: number;
   isActive?: boolean;
