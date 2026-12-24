@@ -1,37 +1,46 @@
-import { MenuItemModifier } from '../../admin/interfaces/menu-item-modifier.interface';
+import { MODIFIER_SELECTION_MESSAGES } from '../../admin/constants/modifier-selection-messages.constant';
+import { buildSandwichItem } from '../testing/build-sandwich-item';
 import { validateModifierSelection } from './validate-modifier-selection.util';
-
 describe('validateModifierSelection', () => {
-  const build = (overrides: Partial<MenuItemModifier> = {}): MenuItemModifier => ({
-    id: 5,
-    productId: 303,
-    productName: 'Término',
-    price: 0,
-    minSelection: 1,
-    maxSelection: 2,
-    isRequired: true,
-    isActive: true,
-    ...overrides,
+  it('acepta la selección del Sandwich', () => {
+    expect(validateModifierSelection(buildSandwichItem(), [1, 2, 7, 8, 10])).toEqual([]);
   });
-
-  it('marca error si es requerido y la cantidad está por debajo del mínimo', () => {
-    expect(validateModifierSelection([build()], { 5: 0 })[5]).toBeDefined();
+  it('rechaza 4 verduras con máximo 3', () => {
+    expect(validateModifierSelection(buildSandwichItem(), [1, 2, 3, 4])).toEqual([
+      MODIFIER_SELECTION_MESSAGES.max('Verduras', 3),
+    ]);
   });
-
-  it('acepta la cantidad igual al mínimo', () => {
-    expect(validateModifierSelection([build()], { 5: 1 })).toEqual({});
+  it('exige el mínimo en un grupo obligatorio', () => {
+    const item = buildSandwichItem();
+    Object.assign(item.modifierGroups[0], { minSelection: 1, isRequired: true });
+    expect(validateModifierSelection(item, [8])).toEqual([MODIFIER_SELECTION_MESSAGES.min('Verduras', 1)]);
   });
-
-  it('marca error si supera el máximo', () => {
-    expect(validateModifierSelection([build()], { 5: 3 })[5]).toContain('máximo 2');
+  it('no exige el mínimo si el grupo no es obligatorio', () => {
+    const item = buildSandwichItem();
+    item.modifierGroups[0].minSelection = 2;
+    expect(validateModifierSelection(item, [])).toEqual([]);
   });
-
-  it('ignora modificadores inactivos', () => {
-    expect(validateModifierSelection([build({ isActive: false })], { 5: 9 })).toEqual({});
+  it('ignora grupos inactivos al exigir el mínimo', () => {
+    const item = buildSandwichItem();
+    Object.assign(item.modifierGroups[0], { minSelection: 1, isRequired: true, isActive: false });
+    expect(validateModifierSelection(item, [])).toEqual([]);
   });
-
-  it('con selección vacía marca solo los requeridos', () => {
-    const optional = build({ id: 6, isRequired: false, minSelection: 0 });
-    expect(Object.keys(validateModifierSelection([build(), optional], {}))).toEqual(['5']);
+  it('rechaza opciones repetidas', () => {
+    expect(validateModifierSelection(buildSandwichItem(), [8, 8])).toEqual([
+      MODIFIER_SELECTION_MESSAGES.duplicated(8),
+    ]);
+  });
+  it('rechaza opciones que no pertenecen a un grupo activo', () => {
+    const item = buildSandwichItem();
+    item.modifierGroups[2].isActive = false;
+    expect(validateModifierSelection(item, [8, 99])).toEqual([
+      MODIFIER_SELECTION_MESSAGES.unknown(8),
+      MODIFIER_SELECTION_MESSAGES.unknown(99),
+    ]);
+  });
+  it('no cuenta opciones inactivas', () => {
+    const item = buildSandwichItem();
+    item.modifierGroups[0].options[3].isActive = false;
+    expect(validateModifierSelection(item, [1, 2, 3])).toEqual([]);
   });
 });

@@ -1,13 +1,11 @@
-import { MenuItemModifier } from '../../admin/interfaces/menu-item-modifier.interface';
-import { getModifierQuantity } from './get-modifier-quantity.util';
-
-export function calculateFinalPrice(
-  itemPrice: number,
-  modifiers: MenuItemModifier[],
-  quantities: Record<number, number>,
-): number {
-  const total = modifiers
-    .filter((m) => m.isActive)
-    .reduce((sum, m) => sum + m.price * getModifierQuantity(quantities, m.id), itemPrice);
+import { MenuItem } from '../../admin/interfaces/menu-item.interface';
+import { getActiveModifierOptions } from './get-active-modifier-options.util';
+export function calculateFinalPrice(item: MenuItem, selectedOptionIds: number[]): number {
+  const selected = new Set(selectedOptionIds);
+  const total = item.modifierGroups
+    .filter((group) => group.isActive)
+    .flatMap(getActiveModifierOptions)
+    .filter((option) => selected.has(option.id))
+    .reduce((sum, option) => sum + option.price, item.price);
   return Math.round(total * 100) / 100;
 }

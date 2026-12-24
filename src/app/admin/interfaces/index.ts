@@ -79,7 +79,6 @@ export type { CloneResult } from './clone-result.interface';
 export type { CloneErrorOutcome } from './clone-error-outcome.interface';
 export type { CloneResultDescription } from './clone-result-description.interface';
 export type { BranchSelectorState } from './branch-selector-state.interface';
-export type { MenuItemModifier } from './menu-item-modifier.interface';
 export type { MenuItemModifierGroup } from './menu-item-modifier-group.interface';
 export type { MenuItemModifierOption } from './menu-item-modifier-option.interface';
 export type { CreateMenuItemModifierGroupBody } from './create-menu-item-modifier-group-body.interface';
