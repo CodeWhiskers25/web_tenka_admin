@@ -45,6 +45,30 @@ describe('CatalogCloneService', () => {
     });
   });
 
+  it('activate de payment_method envía PATCH a /active con { isActive: true }', () => {
+    let result: unknown;
+    service.activate('payment_method', targetCompanyId, copyId).subscribe((value) => (result = value));
+
+    const req = httpMock.expectOne(`${environment.baseUrl}/payment-method/${targetCompanyId}/${copyId}/active`);
+    expect(req.request.method).toBe('PATCH');
+    expect(req.request.body).toEqual({ isActive: true });
+    req.flush({ msg: 'ok' });
+
+    expect(result).toEqual({ msg: 'ok' });
+  });
+
+  it('clone de payment_method envía POST a la ruta de clonado con la sucursal destino', () => {
+    let result: unknown;
+    service.clone('payment_method', 7, 5, targetCompanyId).subscribe((value) => (result = value));
+
+    const req = httpMock.expectOne(`${environment.baseUrl}/payment-method/7/5/clone`);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual({ targetCompanyId });
+    req.flush({ id: copyId, name: 'Efectivo', isActive: true });
+
+    expect(result).toEqual({ id: copyId, name: 'Efectivo', isActive: true });
+  });
+
   it('activate propaga el error cuando la API responde con fallo', () => {
     let status: number | undefined;
     service.activate('product', targetCompanyId, copyId).subscribe({

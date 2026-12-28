@@ -2,6 +2,7 @@ import { CloneResult } from '../interfaces/clone-result.interface';
 import { CloneResultDescription } from '../interfaces/clone-result-description.interface';
 import {
   MENU_ACTIVATION_NOTE,
+  PAYMENT_METHOD_CLONE_NOTE,
   REUSE_BY_NAME_OR_CODE_NOTE,
 } from '../constants/clone-result-notes.constant';
 
@@ -22,5 +23,8 @@ export function describeCloneResult(
     notes.push(REUSE_BY_NAME_OR_CODE_NOTE);
   }
 
+  if (kind === 'payment_method') {
+    notes.push(PAYMENT_METHOD_CLONE_NOTE);
+  }
   return { message, notes, showActivate: !copy.isActive && canUpdate };
 }

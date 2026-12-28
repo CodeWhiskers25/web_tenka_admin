@@ -51,6 +51,32 @@ span.icon.icon-application {
     height: 32px;
 }
 
+span.icon.icon-product {
+    -webkit-mask-image: url(/assets/icons/product.svg);
+    mask-image: url(/assets/icons/product.svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    background-color: #000;
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+}
+
+span.icon.icon-payment-method {
+    -webkit-mask-image: url(/assets/icons/payment-method.svg);
+    mask-image: url(/assets/icons/payment-method.svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    background-color: #000;
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+}
+
 span.icon.icon-permission {
     -webkit-mask-image: url(/assets/icons/permission.svg);
     mask-image: url(/assets/icons/permission.svg);

@@ -1,0 +1,444 @@
+{
+  "pbtResults": {
+    "2.3 Escribir pruebas de propiedades de parámetros del listado": {
+      "status": "passed",
+      "lastRunTimestamp": 1798389056580
+    },
+    "3.6 Escribir prueba de propiedad de identidad de datos": {
+      "status": "passed",
+      "lastRunTimestamp": 1798399547772
+    },
+    "6.4 Escribir prueba de propiedad del mensaje de error": {
+      "status": "passed",
+      "lastRunTimestamp": 1798403962497
+    }
+  },
+  "executionHistory": {
+    "1.1 Crear interfaces y tipo de métodos de pago": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346639
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387351455
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388231268
+      }
+    ],
+    "1.2 Ampliar `CatalogKind` y constantes de clonado": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346696
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387353867
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388231617
+      }
+    ],
+    "2.1 Crear utilidades de parámetros y nombre": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346735
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388235077
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388286203
+      }
+    ],
+    "2.2 Crear utilidades de edición y visibilidad de acciones": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346768
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388236883
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388285566
+      }
+    ],
+    "2.3 Escribir pruebas de propiedades de parámetros del listado": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346800
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388292428
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389088460
+      }
+    ],
+    "2.4 Escribir prueba de propiedad del nombre": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346834
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388294032
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389902414
+      }
+    ],
+    "2.5 Escribir prueba de propiedad del cuerpo de edición": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346867
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388295627
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389089259
+      }
+    ],
+    "2.6 Escribir prueba de propiedad de visibilidad de acciones": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346900
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388297016
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389090059
+      }
+    ],
+    "3.1 Implementar `PaymentMethodService`": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346934
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388290752
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389088088
+      }
+    ],
+    "3.2 Usar `CATALOG_URL_SEGMENT` en `cloneCatalogItem`": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387346972
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388238346
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388286727
+      }
+    ],
+    "3.3 Escribir prueba de propiedad de la ruta con empresa activa": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347007
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389910669
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399563327
+      }
+    ],
+    "3.4 Escribir prueba de propiedad del cambio de estado": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347039
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389912497
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399564111
+      }
+    ],
+    "3.5 Escribir prueba de propiedad de la solicitud de clonado": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347074
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389908488
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399562548
+      }
+    ],
+    "3.6 Escribir prueba de propiedad de identidad de datos": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347106
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389913989
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399564565
+      }
+    ],
+    "4.1 Conectar `payment_method` al clonado de catálogo": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347195
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389906586
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399562204
+      }
+    ],
+    "4.2 Escribir pruebas de ejemplo del clonado": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347224
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399568734
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399637963
+      }
+    ],
+    "5. Checkpoint: servicio e integración de clonado": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347257
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399640981
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399666783
+      }
+    ],
+    "6.1 Implementar `PaymentMethodForm`": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347288
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399670762
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399799483
+      }
+    ],
+    "6.2 Implementar `PaymentMethodPage`": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347324
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399804123
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798403821882
+      }
+    ],
+    "6.3 Registrar ruta y entrada del menú lateral": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347358
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798403825550
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798403900249
+      }
+    ],
+    "6.4 Escribir prueba de propiedad del mensaje de error": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347390
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798403903660
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798404118692
+      }
+    ],
+    "6.5 Escribir pruebas de ejemplo de la página y el formulario": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347423
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798403906128
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798404118009
+      }
+    ],
+    "7. Checkpoint final": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798387347457
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798404121321
+      },
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798404207920
+      }
+    ],
+    "1. Tipos, interfaces y constantes base": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798388231659
+      }
+    ],
+    "2. Utilidades puras": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798389902466
+      }
+    ],
+    "3. Servicio de métodos de pago": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399564602
+      }
+    ],
+    "4. Integración con el flujo de clonado existente": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798399638025
+      }
+    ],
+    "6. Interfaz de administración": [
+      {
+        "executionId": "60072289-d412-4645-bd0d-13727a1e20c7",
+        "chatSessionId": "sess_3ebba0c9-0a5b-4d40-8e6e-e3f41370fcf5",
+        "timestamp": 1798404118730
+      }
+    ]
+  }
+}

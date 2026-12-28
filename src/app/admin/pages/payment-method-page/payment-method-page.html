@@ -1,0 +1,146 @@
+<div class="page-fill p-4">
+  <div class="flex items-center mb-4">
+    <h2 class="flex-1">Métodos de pago</h2>
+    @if (canCreate()) {
+      <div class="flex-none">
+        <button-custom addClass="btn-primary" text="Nuevo método de pago" (buttonClick)="newMethod()" />
+      </div>
+    }
+  </div>
+  <div class="flex flex-wrap gap-2 mb-4">
+    <div class="search-field">
+      <input-custom
+        [controlForm]="searchControl"
+        placeholder="Buscar método de pago"
+        (valueChange)="onSearchChange($event)"
+      />
+    </div>
+    <div class="filter-field">
+      <select-custom
+        [controlForm]="statusControl"
+        [options]="statusOptions"
+        (valueChange)="onFiltersChange()"
+      />
+    </div>
+    <div class="filter-field">
+      <select-custom
+        [controlForm]="scopeControl"
+        [options]="scopeOptions"
+        (valueChange)="onFiltersChange()"
+      />
+    </div>
+  </div>
+  <table-custom
+    [columns]="columns"
+    [data]="data()"
+    [paginate]="true"
+    [fillHeight]="true"
+    [total]="total()"
+    [(page)]="page"
+    [(pageSize)]="pageSize"
+    actionsPosition="end"
+    (pageEvent)="onPageChange($event)"
+  >
+    <ng-template cellDef="isGlobal" let-value>
+      <badge-custom
+        [value]="value"
+        trueText="Global"
+        falseText="Propio"
+        trueColor="var(--color-neutral)"
+        falseColor="var(--color-secondary)"
+      />
+    </ng-template>
+    <ng-template cellDef="isActive" let-row="row">
+      @if (actionsOf(row).canToggle) {
+        <switch-custom
+          [checked]="displayedActive(row)"
+          [isDisabled]="togglingIds().has(row.id)"
+          [label]="displayedActive(row) ? 'Activo' : 'Inactivo'"
+          (checkedChange)="toggleActive(row, $event)"
+        />
+      } @else {
+        <badge-custom [value]="row.isActive" trueText="Activo" falseText="Inactivo" />
+      }
+    </ng-template>
+    <ng-template #actions let-row>
+      @let actions = actionsOf(row);
+      <div class="flex gap-1 items-center">
+        @if (actions.canClone) {
+          <button-custom
+            addClass="btn-primary"
+            text="Enviar a sucursal"
+            title="Enviar a sucursal"
+            (buttonClick)="openClone(row)"
+          />
+        }
+        @if (actions.canEdit) {
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-secondary)"
+            iconSize="20px"
+            icon="icon-edit"
+            title="Editar"
+            (buttonClick)="editMethod(row)"
+          />
+        }
+        @if (actions.canDelete) {
+          <button-custom
+            bgColor="transparent"
+            iconColor="var(--color-error)"
+            iconSize="20px"
+            icon="icon-trash"
+            title="Eliminar"
+            (buttonClick)="requestDelete(row)"
+          />
+        }
+      </div>
+    </ng-template>
+  </table-custom>
+  @if (loadError(); as error) {
+    <p class="page-message text-error">{{ error }}</p>
+  } @else if (isEmpty()) {
+    <p class="page-message">{{ messages.empty }}</p>
+  }
+</div>
+@if (companyId(); as activeCompanyId) {
+  <app-catalog-clone-panel
+    kind="payment_method"
+    [companyId]="activeCompanyId"
+    (listChanged)="loadList()"
+  />
+}
+@if (showForm()) {
+  <div class="modal-overlay" (click)="closeForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="flex items-center mb-4">
+        <h3 class="flex-1">{{ selectedMethod() ? 'Editar método de pago' : 'Nuevo método de pago' }}</h3>
+        <button-custom
+          typeButton="button"
+          bgColor="transparent"
+          textColor="var(--color-base-content)"
+          text="✕"
+          (buttonClick)="closeForm()"
+        />
+      </div>
+      <app-payment-method-form
+        [method]="selectedMethod()"
+        [isSaving]="isSaving()"
+        [serverError]="formError()"
+        (submitted)="onFormSubmitted($event)"
+        (cancelled)="closeForm()"
+      />
+    </div>
+  </div>
+}
+@if (methodToDelete(); as method) {
+  <modal-custom
+    typeAlert="WARNING"
+    [msg]="messages.confirmDelete(method.name)"
+    textOkButton="Eliminar"
+    bgOkColor="var(--color-error)"
+    textCloseButton="Cancelar"
+    [okLoading]="isDeleting()"
+    (buttonOkClick)="confirmDelete()"
+    (buttonCloseClick)="cancelDelete()"
+  />
+}

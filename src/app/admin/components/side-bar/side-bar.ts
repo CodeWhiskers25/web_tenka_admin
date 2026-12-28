@@ -60,7 +60,7 @@ export class SideBar {
     {
       id: "product_module",
       title: "Producto",
-      icon: "icon-application",
+      icon: "icon-product",
       menus: [
         {
           id: "menu",
@@ -84,6 +84,19 @@ export class SideBar {
           id: "inventory",
           title: "Inventario",
           route: "/admin/inventory",
+          menus: []
+        },
+      ]
+    },
+    {
+      id: "purchase_order_module",
+      title: "Orden de compra",
+      icon: "icon-payment-method",
+      menus: [
+        {
+          id: "payment_method",
+          title: "Métodos de pago",
+          route: "/admin/payment-method",
           menus: []
         },
       ]

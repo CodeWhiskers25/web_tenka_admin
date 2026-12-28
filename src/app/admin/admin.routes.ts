@@ -16,6 +16,7 @@ import { InventoryPage } from "./pages/inventory-page/inventory-page";
 import { MenuCategoryPage } from "./pages/menu-page/pages/menu-category-page/menu-category-page";
 import { ItemsPage } from "./pages/menu-page/pages/items-page/items-page";
 import { CategoryPage } from "./pages/category-page/category-page";
+import { PaymentMethodPage } from "./pages/payment-method-page/payment-method-page";
 import { CompanySettingsPage } from "./pages/company-settings-page/company-settings-page";
 
 export const adminRoutes: Routes = [
@@ -99,6 +100,12 @@ export const adminRoutes: Routes = [
                 path: 'inventory',
                 data: { id: "inventory", title: "Inventario" },
                 component: InventoryPage,
+                canMatch: [notAuthenticatedGuardGuard, permissionGuard]
+            },
+            {
+                path: 'payment-method',
+                data: { id: "payment_method", title: "Métodos de pago" },
+                component: PaymentMethodPage,
                 canMatch: [notAuthenticatedGuardGuard, permissionGuard]
             },
             {

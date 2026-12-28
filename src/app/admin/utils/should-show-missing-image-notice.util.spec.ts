@@ -4,7 +4,7 @@ import { shouldShowMissingImageNotice } from './should-show-missing-image-notice
 
 const runs = { numRuns: 100 };
 
-const kindArb: fc.Arbitrary<CatalogKind> = fc.constantFrom<CatalogKind>('category', 'product', 'menu');
+const kindArb: fc.Arbitrary<CatalogKind> = fc.constantFrom<CatalogKind>('category', 'product', 'menu', 'payment_method');
 const nonProductKindArb = fc.constantFrom<CatalogKind>('category', 'menu');
 const cloneStatusArb = fc.oneof(fc.constant(null), fc.constant(201), fc.integer({ min: 100, max: 599 }));
 const imageStatusArb = fc.oneof(fc.constant(null), fc.constant(404), fc.constant(200), fc.integer({ min: 100, max: 599 }));

@@ -89,3 +89,13 @@ export type { UpdateMenuItemModifierOptionBody } from './update-menu-item-modifi
 export type { MenuItemModifierOptionFormValue } from './menu-item-modifier-option-form-value.interface';
 export type { ModifierProductOption } from './modifier-product-option.interface';
 export type { MessageResponse } from './message-response.interface';
+export type { PaymentMethod } from './payment-method.interface';
+export type { PaymentMethodResponse } from './payment-method-response.interface';
+export type { PaymentMethodAllResponse } from './payment-method-all-response.interface';
+export type { PaymentMethodFilters } from './payment-method-filters.interface';
+export type { CreatePaymentMethodBody } from './create-payment-method-body.interface';
+export type { UpdatePaymentMethodBody } from './update-payment-method-body.interface';
+export type { SetPaymentMethodActiveBody } from './set-payment-method-active-body.interface';
+export type { PaymentMethodActions } from './payment-method-actions.interface';
+export type { PaymentMethodAccess } from './payment-method-access.interface';
+export type { PaymentMethodListParams } from './payment-method-list-params.interface';

@@ -143,3 +143,28 @@ describe('Feature: catalog-clone-to-branches, Property 12: Clasificación de err
     );
   });
 });
+
+describe('classifyCloneError para payment_method', () => {
+  it('404 con método de pago inexistente cierra y recarga con mensaje fijo', () => {
+    const error = buildError(404, [{ msg: 'El método de pago no se encuentra registrado' }]);
+
+    expect(classifyCloneError(error)).toEqual({
+      action: 'close-and-reload',
+      message: STALE_ITEM_OUTCOME_MESSAGE,
+    });
+  });
+
+  it('404 con otro mensaje permanece con el mensaje genérico', () => {
+    expect(classifyCloneError(buildError(404, { msg: 'Otro' }))).toEqual({
+      action: 'stay',
+      message: GENERIC_MESSAGE,
+    });
+  });
+
+  it('409 con destino que no es sucursal permanece con ese mensaje', () => {
+    expect(classifyCloneError(buildError(409, { msg: NOT_A_BRANCH_MESSAGE }))).toEqual({
+      action: 'stay',
+      message: NOT_A_BRANCH_MESSAGE,
+    });
+  });
+});

@@ -4,7 +4,7 @@ import { CatalogKind } from '../type/catalog-kind.type';
 import { CATALOG_CLONE_MODULE } from '../constants/catalog-clone-module.constant';
 import { canShowCloneAction } from './can-show-clone-action.util';
 
-const kindArb = fc.constantFrom<CatalogKind>('category', 'product', 'menu');
+const kindArb = fc.constantFrom<CatalogKind>('category', 'product', 'menu', 'payment_method');
 const moduleNameArb = fc.constantFrom(
   'category',
   'product',

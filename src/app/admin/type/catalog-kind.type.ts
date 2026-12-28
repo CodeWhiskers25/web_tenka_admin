@@ -1,1 +1,1 @@
-export type CatalogKind = 'category' | 'product' | 'menu';
+export type CatalogKind = 'category' | 'product' | 'menu' | 'payment_method';

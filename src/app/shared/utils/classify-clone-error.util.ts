@@ -9,6 +9,7 @@ const STALE_ITEM_MESSAGES = [
   'El producto no se encuentra registrado',
   'El mnu no se encuentra registrado',
 ];
+const PAYMENT_METHOD_NOT_FOUND_MESSAGE = 'El método de pago no se encuentra registrado';
 const STALE_ITEM_OUTCOME_MESSAGE = 'El elemento ya no existe.';
 const PERMISSION_DENIED_MESSAGE = 'No tienes permiso para realizar esta operación.';
 const GENERIC_MESSAGE = 'No se pudo enviar el elemento a la sucursal. Intenta de nuevo.';
@@ -36,6 +37,9 @@ export function classifyCloneError(err: HttpErrorResponse): CloneErrorOutcome {
     return { action: 'stay', message };
   }
   if (err.status === 409 && message !== null && STALE_ITEM_MESSAGES.includes(message)) {
+    return { action: 'close-and-reload', message: STALE_ITEM_OUTCOME_MESSAGE };
+  }
+  if (err.status === 404 && message === PAYMENT_METHOD_NOT_FOUND_MESSAGE) {
     return { action: 'close-and-reload', message: STALE_ITEM_OUTCOME_MESSAGE };
   }
   if (err.status === 400 && body?.status === ErrorResponseEnum.PermissionDenied) {

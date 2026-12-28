@@ -2,7 +2,7 @@ import * as fc from 'fast-check';
 import { CatalogKind } from '../type/catalog-kind.type';
 import { getCloneScopeText } from './get-clone-scope-text.util';
 
-const validKinds: CatalogKind[] = ['category', 'product', 'menu'];
+const validKinds: CatalogKind[] = ['category', 'product', 'menu', 'payment_method'];
 
 const expectedTexts: Record<CatalogKind, string> = {
   category:
@@ -10,6 +10,7 @@ const expectedTexts: Record<CatalogKind, string> = {
   product:
     'Se copiarán el producto, su categoría, únicamente sus componentes activos y su imagen. Los componentes inactivos no se copiarán.',
   menu: 'Se copiarán el menú, todas sus categorías de menú y todos sus ítems, junto con los productos y las categorías de producto a los que hace referencia cada ítem.',
+  payment_method: 'Se copiará el método de pago con su nombre y estado.',
 };
 
 const kindArb = fc.constantFrom<CatalogKind>(...validKinds);
