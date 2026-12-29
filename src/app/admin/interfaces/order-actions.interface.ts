@@ -1,3 +1,5 @@
 export interface OrderActions {
-  canVoid: boolean;
+  canRequestVoid: boolean;
+  canApproveVoid: boolean;
+  canRejectVoid: boolean;
 }

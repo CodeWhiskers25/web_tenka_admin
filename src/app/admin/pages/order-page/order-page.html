@@ -101,6 +101,15 @@
         @if (row.customer) {
           <p>Cliente: {{ row.customer.name }} ({{ row.customer.documentType }} {{ row.customer.documentNumber }})</p>
         }
+        @if (row.voidRequest; as voidRequest) {
+          <p>Anulación solicitada por {{ voidRequest.requestedBy.name }}: {{ voidRequest.reason }}</p>
+          @if (voidRequest.reviewedBy) {
+            <p>Revisada por {{ voidRequest.reviewedBy.name }}</p>
+          }
+          @if (voidRequest.rejectionReason) {
+            <p>Anulación rechazada: {{ voidRequest.rejectionReason }}</p>
+          }
+        }
         @if (row.closedAt) {
           <p>Cerrada: {{ row.closedAt | date: 'dd/MM/yyyy HH:mm' }}</p>
         }
@@ -108,14 +117,28 @@
     </ng-template>
     <ng-template #actions let-row>
       <div class="flex gap-1 items-center">
-        @if (actionsOf(row).canVoid) {
+        @if (actionsOf(row).canRequestVoid) {
           <button-custom
             bgColor="transparent"
             iconColor="var(--color-error)"
             iconSize="20px"
             icon="icon-trash"
-            title="Anular"
-            (buttonClick)="requestVoid(row)"
+            title="Solicitar anulación"
+            (buttonClick)="startVoidAction(row, 'request')"
+          />
+        }
+        @if (actionsOf(row).canApproveVoid) {
+          <button-custom
+            bgColor="var(--color-error)"
+            text="Aprobar"
+            (buttonClick)="startVoidAction(row, 'approve')"
+          />
+        }
+        @if (actionsOf(row).canRejectVoid) {
+          <button-custom
+            bgColor="var(--color-secondary)"
+            text="Rechazar"
+            (buttonClick)="startVoidAction(row, 'reject')"
           />
         }
       </div>
@@ -127,15 +150,26 @@
     <p class="page-message">{{ messages.empty }}</p>
   }
 </div>
-@if (orderToVoid(); as order) {
+@if (pendingVoid(); as pending) {
   <modal-custom
     typeAlert="WARNING"
-    [msg]="messages.confirmVoid(numberOf(order))"
-    textOkButton="Anular"
-    bgOkColor="var(--color-error)"
+    [msg]="voidActions[pending.action].confirmMessage(numberOf(pending.order))"
+    [textOkButton]="voidActions[pending.action].okText"
+    [bgOkColor]="voidActions[pending.action].okColor"
     textCloseButton="Cancelar"
-    [okLoading]="isVoiding()"
-    (buttonOkClick)="confirmVoid()"
-    (buttonCloseClick)="cancelVoid()"
-  />
+    [okDisabled]="!canConfirmVoid()"
+    [okLoading]="isSubmittingVoid()"
+    (buttonOkClick)="confirmVoidAction()"
+    (buttonCloseClick)="cancelVoidAction()"
+  >
+    @if (voidActions[pending.action].requiresReason) {
+      <div class="mt-3">
+        <input-custom
+          [controlForm]="reasonControl"
+          [placeholder]="messages.reasonPlaceholder"
+          (valueChange)="onReasonChange($event)"
+        />
+      </div>
+    }
+  </modal-custom>
 }

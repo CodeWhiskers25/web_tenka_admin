@@ -4,6 +4,7 @@ import { OrderItem } from './order-item.interface';
 import { OrderPayment } from './order-payment.interface';
 import { OrderTable } from './order-table.interface';
 import { OrderTax } from './order-tax.interface';
+import { OrderVoidRequest } from './order-void-request.interface';
 import { OrderUser } from './order-user.interface';
 export interface Order {
   id: string;
@@ -21,6 +22,7 @@ export interface Order {
   closedBy: OrderUser | null;
   closedFrom: OrderUser | null;
   customer: OrderCustomer | null;
+  voidRequest: OrderVoidRequest | null;
   subtotal: number;
   total: number;
   closedAt: string | null;

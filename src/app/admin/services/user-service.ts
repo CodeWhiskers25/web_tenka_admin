@@ -23,6 +23,7 @@ export class UserService {
   permissions = signal<Permission[]>([]);
   userRoles = signal<UserProfileRole[]>([]);
   userLevel = signal<number | null>(null);
+  userName = signal<string | null>(null);
   isLoadingPermissions = signal<boolean>(false);
 
   profileLoaded = signal<boolean>(false);
@@ -49,6 +50,7 @@ export class UserService {
     this.permissions.set([]);
     this.userRoles.set([]);
     this.userLevel.set(null);
+    this.userName.set(null);
     this.isLoadingPermissions.set(false);
   }
 
@@ -62,6 +64,7 @@ export class UserService {
         this.permissions.set(PermissionMapper.mapPermissionItemToPermissionArray(allPermissions));
         this.userRoles.set(resp.roles ?? []);
         this.userLevel.set(resp.level ?? null);
+        this.userName.set(resp.userName ?? null);
         this.profile.set({ ...resp.userInfo, companyId: resp.companyId });
         this.isLoadingPermissions.set(false);
         this.profileLoaded.set(true);

@@ -1,6 +1,7 @@
+import { ORDER_STATUS_LABELS } from '../constants/order-status-labels.constant';
 import { OrderFilters } from '../interfaces/order-filters.interface';
 import { OrderStatus } from '../type/order-status.type';
-const ORDER_STATUSES: readonly string[] = ['OPEN', 'CLOSED', 'VOIDED'];
+const ORDER_STATUSES: readonly string[] = Object.keys(ORDER_STATUS_LABELS);
 const ORDER_NUMBER_PATTERN = /^\d+$/;
 export const buildOrderFilters = (status: string | number, orderNumber: string): OrderFilters => {
   const filters: OrderFilters = {};

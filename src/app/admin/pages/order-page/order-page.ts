@@ -18,6 +18,11 @@ import { ORDER_PAGE_MESSAGES } from '../../constants/order-page-messages.constan
 import { ORDER_STATUS_COLORS } from '../../constants/order-status-colors.constant';
 import { ORDER_STATUS_FILTER_OPTIONS } from '../../constants/order-status-filter-options.constant';
 import { ORDER_STATUS_LABELS } from '../../constants/order-status-labels.constant';
+import { ORDER_VOID_ACTIONS } from '../../constants/order-void-actions.constant';
+import { ORDER_VOID_REASON_MAX_LENGTH } from '../../constants/order-void-reason-max-length.constant';
+import { PendingVoid } from '../../interfaces/pending-void.interface';
+import { OrderVoidAction } from '../../type/order-void-action.type';
+import { isOrderVoidResolver } from '../../utils/is-order-void-resolver.util';
 import { Order } from '../../interfaces/order.interface';
 import { OrderAccess } from '../../interfaces/order-access.interface';
 import { OrderListParams } from '../../interfaces/order-list-params.interface';
@@ -72,12 +77,18 @@ export class OrderPage {
   isLoadingList = this.list.isLoading;
   page = signal(1);
   pageSize = signal(10);
-  orderToVoid = signal<Order | null>(null);
-  isVoiding = signal(false);
+  pendingVoid = signal<PendingVoid | null>(null);
+  isSubmittingVoid = signal(false);
+  reasonControl = new FormControl('', { nonNullable: true });
+  voidActions = ORDER_VOID_ACTIONS;
   statusControl = new FormControl('', { nonNullable: true });
   orderNumberControl = new FormControl('', { nonNullable: true });
   canUpdate = this.userService.hasPermission('order', 'U');
-  access = computed<OrderAccess>(() => ({ canUpdate: this.canUpdate() }));
+  access = computed<OrderAccess>(() => ({
+    canUpdate: this.canUpdate(),
+    canResolveVoid: isOrderVoidResolver(this.userService.userRoles(), this.userService.userLevel()),
+    userName: this.userService.userName(),
+  }));
   isEmpty = computed(() => !this.isLoadingList() && !this.loadError() && this.total() === 0);
   constructor() {
     this.loadList();
@@ -85,6 +96,17 @@ export class OrderPage {
   actionsOf(order: Order) {
     return getOrderActions(order, this.access());
   }
+  onReasonChange(value: string | number) {
+    const text = String(value).slice(0, ORDER_VOID_REASON_MAX_LENGTH);
+    if (this.reasonControl.value !== text) this.reasonControl.setValue(text);
+  }
+
+  canConfirmVoid(): boolean {
+    const pending = this.pendingVoid();
+    if (!pending) return false;
+    return !ORDER_VOID_ACTIONS[pending.action].requiresReason || this.reasonControl.value.trim().length > 0;
+  }
+
   numberOf(order: Order): string {
     return formatOrderNumber(order);
   }
@@ -109,35 +131,50 @@ export class OrderPage {
     this.page.set(1);
     this.loadList();
   }
-  requestVoid(order: Order) {
-    if (!this.actionsOf(order).canVoid) return;
-    this.orderToVoid.set(order);
+  startVoidAction(order: Order, action: OrderVoidAction) {
+    if (!this.isActionAllowed(order, action)) return;
+    this.reasonControl.reset('');
+    this.pendingVoid.set({ order, action });
   }
-  cancelVoid() {
-    this.orderToVoid.set(null);
+
+  cancelVoidAction() {
+    this.pendingVoid.set(null);
   }
-  confirmVoid() {
-    const order = this.orderToVoid();
+
+  confirmVoidAction() {
+    const pending = this.pendingVoid();
     const companyId = this.companyId();
-    if (!order || !companyId) return;
-    this.isVoiding.set(true);
+    if (!pending || !companyId || !this.canConfirmVoid()) return;
+    this.isSubmittingVoid.set(true);
     this.orderService
-      .voidOrder(companyId, order.id)
-      .pipe(finalize(() => this.isVoiding.set(false)))
+      .changeVoidStatus(companyId, pending.order.id, pending.action, this.reasonControl.value.trim())
+      .pipe(finalize(() => this.isSubmittingVoid.set(false)))
       .subscribe({
         next: () => {
-          this.orderToVoid.set(null);
+          this.pendingVoid.set(null);
           this.loadList();
         },
         error: (err: unknown) => {
-          this.orderToVoid.set(null);
-          this.handleVoidError(err);
+          this.pendingVoid.set(null);
+          this.handleVoidError(err, pending.action);
         },
       });
   }
-  private handleVoidError(err: unknown) {
+
+  private isActionAllowed(order: Order, action: OrderVoidAction): boolean {
+    const actions = this.actionsOf(order);
+    const allowed: Record<OrderVoidAction, boolean> = {
+      request: actions.canRequestVoid,
+      approve: actions.canApproveVoid,
+      reject: actions.canRejectVoid,
+    };
+    return allowed[action];
+  }
+
+  private handleVoidError(err: unknown, action: OrderVoidAction) {
+    const fallback = ORDER_VOID_ACTIONS[action].errorMessage;
     const isHttpError = err instanceof HttpErrorResponse;
-    this.mainService.errorModal(isHttpError ? getErrorMessage(err, ORDER_PAGE_MESSAGES.voidError) : ORDER_PAGE_MESSAGES.voidError);
+    this.mainService.errorModal(isHttpError ? getErrorMessage(err, fallback) : fallback);
     if (isHttpError && RELOAD_STATUSES.includes(err.status)) this.loadList();
   }
 }

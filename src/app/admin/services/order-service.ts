@@ -4,6 +4,9 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { HANDLE_ERROR_LOCALLY } from '../../shared/tokens/handle-error-locally.token';
 import { withCompanyId } from '../../shared/utils/with-company-id.util';
+import { ORDER_VOID_ACTIONS } from '../constants/order-void-actions.constant';
+import { OrderVoidReasonPayload } from '../interfaces/order-void-reason-payload.interface';
+import { OrderVoidAction } from '../type/order-void-action.type';
 import { Order } from '../interfaces/order.interface';
 import { OrderFilters } from '../interfaces/order-filters.interface';
 import { OrderResponse } from '../interfaces/order-response.interface';
@@ -30,9 +33,16 @@ export class OrderService {
       this.http.get<Order>(`${this.baseUrl}/order/${id}/${orderId}`),
     );
   }
-  voidOrder(companyId: number | null | undefined, orderId: string): Observable<Order> {
+  changeVoidStatus(
+    companyId: number | null | undefined,
+    orderId: string,
+    action: OrderVoidAction,
+    reason?: string,
+  ): Observable<Order> {
+    const config = ORDER_VOID_ACTIONS[action];
+    const body: OrderVoidReasonPayload | null = config.requiresReason ? { reason: reason ?? '' } : null;
     return withCompanyId(companyId, (id) =>
-      this.http.post<Order>(`${this.baseUrl}/order/${id}/${orderId}/void`, null, {
+      this.http.post<Order>(`${this.baseUrl}/order/${id}/${orderId}/${config.path}`, body, {
         context: new HttpContext().set(HANDLE_ERROR_LOCALLY, true),
       }),
     );

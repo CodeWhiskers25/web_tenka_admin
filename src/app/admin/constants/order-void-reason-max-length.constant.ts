@@ -1,0 +1,1 @@
+export const ORDER_VOID_REASON_MAX_LENGTH = 500;
