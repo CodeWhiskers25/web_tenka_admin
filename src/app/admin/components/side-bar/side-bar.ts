@@ -99,6 +99,12 @@ export class SideBar {
           route: "/admin/payment-method",
           menus: []
         },
+        {
+          id: "order",
+          title: "Órdenes",
+          route: "/admin/order",
+          menus: []
+        },
       ]
     },
   ];

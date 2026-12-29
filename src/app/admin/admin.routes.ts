@@ -17,6 +17,7 @@ import { MenuCategoryPage } from "./pages/menu-page/pages/menu-category-page/men
 import { ItemsPage } from "./pages/menu-page/pages/items-page/items-page";
 import { CategoryPage } from "./pages/category-page/category-page";
 import { PaymentMethodPage } from "./pages/payment-method-page/payment-method-page";
+import { OrderPage } from "./pages/order-page/order-page";
 import { CompanySettingsPage } from "./pages/company-settings-page/company-settings-page";
 
 export const adminRoutes: Routes = [
@@ -106,6 +107,12 @@ export const adminRoutes: Routes = [
                 path: 'payment-method',
                 data: { id: "payment_method", title: "Métodos de pago" },
                 component: PaymentMethodPage,
+                canMatch: [notAuthenticatedGuardGuard, permissionGuard]
+            },
+            {
+                path: 'order',
+                data: { id: "order", title: "Órdenes" },
+                component: OrderPage,
                 canMatch: [notAuthenticatedGuardGuard, permissionGuard]
             },
             {
