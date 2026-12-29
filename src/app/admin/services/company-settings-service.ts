@@ -7,6 +7,8 @@ import { CompanySettings } from '../interfaces/company-settings.interface';
 import { CurrencyPayload } from '../interfaces/currency-payload.interface';
 import { DeliveryPayload } from '../interfaces/delivery-payload.interface';
 import { InvoiceConfigPayload } from '../interfaces/invoice-config-payload.interface';
+import { OrderStartNumberPayload } from '../interfaces/order-start-number-payload.interface';
+import { TableRequiredPayload } from '../interfaces/table-required-payload.interface';
 import { SchedulePayload } from '../interfaces/schedule-payload.interface';
 
 @Injectable({
@@ -47,6 +49,18 @@ export class CompanySettingsService {
   updateInvoiceConfig(companyId: number, body: InvoiceConfigPayload): Observable<CompanySettings> {
     return this.http.patch<CompanySettings>(
       `${this.baseUrl}/company-settings/${companyId}/invoice-config`,
+      body
+    );
+  }
+  updateOrderStartNumber(companyId: number, body: OrderStartNumberPayload): Observable<CompanySettings> {
+    return this.http.patch<CompanySettings>(
+      `${this.baseUrl}/company-settings/${companyId}/order-start-number`,
+      body
+    );
+  }
+  updateTableRequired(companyId: number, body: TableRequiredPayload): Observable<CompanySettings> {
+    return this.http.patch<CompanySettings>(
+      `${this.baseUrl}/company-settings/${companyId}/table-required`,
       body
     );
   }

@@ -62,6 +62,8 @@ function makeSettings(fields: {
     ownDelivery: false,
     currency: fields.currency,
     maxUsers: 0,
+    orderStartNumber: 0,
+    tableRequired: false,
     invoiceConfig,
   };
 }
@@ -330,6 +332,8 @@ function makeFullSettings(overrides: Partial<CompanySettings> = {}): CompanySett
     ownDelivery: false,
     currency: 'COP',
     maxUsers: 10,
+    orderStartNumber: 0,
+    tableRequired: false,
     invoiceConfig: {
       paperSize: 'A4',
       showLogo: true,

@@ -23,6 +23,8 @@ function makeSettings(companyId: number): CompanySettings {
     ownDelivery: true,
     currency: 'COP',
     maxUsers: 10,
+    orderStartNumber: 0,
+    tableRequired: false,
     invoiceConfig: {
       paperSize: 'A4',
       showLogo: true,

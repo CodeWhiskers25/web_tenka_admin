@@ -23,6 +23,8 @@ import { CompanySettings } from '../../interfaces/company-settings.interface';
 import { CurrencyPayload } from '../../interfaces/currency-payload.interface';
 import { DeliveryPayload } from '../../interfaces/delivery-payload.interface';
 import { InvoiceConfigPayload } from '../../interfaces/invoice-config-payload.interface';
+import { OrderStartNumberPayload } from '../../interfaces/order-start-number-payload.interface';
+import { TableRequiredPayload } from '../../interfaces/table-required-payload.interface';
 import { SchedulePayload } from '../../interfaces/schedule-payload.interface';
 
 @Component({
@@ -68,6 +70,8 @@ export class CompanySettingsPage {
   savingDelivery = signal<boolean>(false);
   savingCurrency = signal<boolean>(false);
   savingInvoice = signal<boolean>(false);
+  savingOrderStartNumber = signal<boolean>(false);
+  savingTableRequired = signal<boolean>(false);
 
   scheduleMessage = signal<string | null>(null);
   scheduleError = signal<string | null>(null);
@@ -77,6 +81,10 @@ export class CompanySettingsPage {
   currencyError = signal<string | null>(null);
   invoiceMessage = signal<string | null>(null);
   invoiceError = signal<string | null>(null);
+  orderStartNumberMessage = signal<string | null>(null);
+  orderStartNumberError = signal<string | null>(null);
+  tableRequiredMessage = signal<string | null>(null);
+  tableRequiredError = signal<string | null>(null);
 
   scheduleForm = this.fb.group(
     {
@@ -99,6 +107,14 @@ export class CompanySettingsPage {
     showLogo: [false],
     footerText: [''],
     showTaxDetails: [false],
+  });
+
+  orderStartNumberForm = this.fb.group({
+    orderStartNumber: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
+  });
+
+  tableRequiredForm = this.fb.group({
+    tableRequired: [false],
   });
 
   constructor() {
@@ -145,6 +161,12 @@ export class CompanySettingsPage {
     });
     this.currencyForm.reset({
       currency: settings.currency ?? '',
+    });
+    this.orderStartNumberForm.reset({
+      orderStartNumber: settings.orderStartNumber ?? 0,
+    });
+    this.tableRequiredForm.reset({
+      tableRequired: settings.tableRequired ?? false,
     });
     this.invoiceForm.reset({
       paperSize: settings.invoiceConfig?.paperSize ?? '',
@@ -295,6 +317,58 @@ export class CompanySettingsPage {
       });
   }
 
+  saveOrderStartNumber(): void {
+    const companyId = this.activeCompanyId;
+    if (!this.canUpdate() || companyId == null) return;
+    if (this.orderStartNumberForm.invalid) {
+      this.orderStartNumberForm.markAllAsTouched();
+      return;
+    }
+    const body: OrderStartNumberPayload = {
+      orderStartNumber: Number(this.orderStartNumberForm.getRawValue().orderStartNumber),
+    };
+    this.savingOrderStartNumber.set(true);
+    this.orderStartNumberMessage.set(null);
+    this.orderStartNumberError.set(null);
+    this.orderStartNumberForm.disable();
+    this.settingsService.updateOrderStartNumber(companyId, body)
+      .pipe(finalize(() => {
+        this.savingOrderStartNumber.set(false);
+        this.orderStartNumberForm.enable();
+      }))
+      .subscribe({
+        next: (settings) => {
+          this.applySettings(settings);
+          this.orderStartNumberMessage.set('Numeración inicial actualizada correctamente.');
+        },
+        error: (error: HttpErrorResponse) => this.orderStartNumberError.set(this.mapError(error)),
+      });
+  }
+
+  saveTableRequired(): void {
+    const companyId = this.activeCompanyId;
+    if (!this.canUpdate() || companyId == null) return;
+    const body: TableRequiredPayload = {
+      tableRequired: this.tableRequiredForm.getRawValue().tableRequired ?? false,
+    };
+    this.savingTableRequired.set(true);
+    this.tableRequiredMessage.set(null);
+    this.tableRequiredError.set(null);
+    this.tableRequiredForm.disable();
+    this.settingsService.updateTableRequired(companyId, body)
+      .pipe(finalize(() => {
+        this.savingTableRequired.set(false);
+        this.tableRequiredForm.enable();
+      }))
+      .subscribe({
+        next: (settings) => {
+          this.applySettings(settings);
+          this.tableRequiredMessage.set('Mesa obligatoria actualizada correctamente.');
+        },
+        error: (error: HttpErrorResponse) => this.tableRequiredError.set(this.mapError(error)),
+      });
+  }
+
   private mapError(httpError: HttpErrorResponse): string {
     const raw = httpError?.error;
     const error = (Array.isArray(raw) ? raw[0] : raw) as ErrorResponseI | undefined;
@@ -326,5 +400,9 @@ export class CompanySettingsPage {
     this.currencyError.set(null);
     this.invoiceMessage.set(null);
     this.invoiceError.set(null);
+    this.orderStartNumberMessage.set(null);
+    this.orderStartNumberError.set(null);
+    this.tableRequiredMessage.set(null);
+    this.tableRequiredError.set(null);
   }
 }

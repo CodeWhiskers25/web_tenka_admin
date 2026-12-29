@@ -7,5 +7,7 @@ export interface CompanySettings {
   ownDelivery: boolean;
   currency: string;
   maxUsers: number;
+  orderStartNumber: number;
+  tableRequired: boolean;
   invoiceConfig: InvoiceConfig;
 }

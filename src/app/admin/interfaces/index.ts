@@ -40,6 +40,8 @@ export type { CompanySettings } from './company-settings.interface';
 export type { SchedulePayload } from './schedule-payload.interface';
 export type { DeliveryPayload } from './delivery-payload.interface';
 export type { CurrencyPayload } from './currency-payload.interface';
+export type { OrderStartNumberPayload } from './order-start-number-payload.interface';
+export type { TableRequiredPayload } from './table-required-payload.interface';
 export type { InvoiceConfigPayload } from './invoice-config-payload.interface';
 
 export type { InventoryHistoryItem } from './inventory-history-item.interface';
