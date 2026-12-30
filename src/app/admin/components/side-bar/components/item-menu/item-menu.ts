@@ -1,7 +1,8 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import MenuI from '../../modules/interfaces/menu.interface';
 import { Router } from '@angular/router';
 import { MainService } from '../../../../../shared/services/main-service';
+import { SideBarStateService } from '../../services/side-bar-state-service';
 
 @Component({
   selector: 'app-item-menu',
@@ -14,23 +15,27 @@ export class ItemMenu {
   
   private router = inject(Router);
   private mainService = inject(MainService);
+  private sideBarState = inject(SideBarStateService);
 
   icon = computed(()=> this.menuI().icon ?? null);
   title = computed(()=> this.menuI().title);
 
-  open = signal<boolean>(true);
+  open = computed(()=> this.sideBarState.isOpen(this.menuI().id));
 
   isEmpty(ref: HTMLDivElement) {
     return ref.children.length;
   }
 
-  isActive = computed(()=> this.menuI().id == this.mainService.idMenu());
+  isActive = computed(()=> {
+    const activeId = this.mainService.idMenu();
+    return this.menuI().id == activeId || this.menuI().menus.some(sub => sub.id == activeId);
+  });
 
   onClickNavigation() {
     this.router.navigateByUrl(this.menuI().route ?? "/admin");
   }
 
   onClickOpen() {
-    this.open.update(value => !value );
+    this.sideBarState.toggle(this.menuI().id);
   }
 }
