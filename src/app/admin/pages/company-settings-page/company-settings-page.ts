@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize, switchMap } from 'rxjs';
 
@@ -26,6 +26,9 @@ import { InvoiceConfigPayload } from '../../interfaces/invoice-config-payload.in
 import { OrderStartNumberPayload } from '../../interfaces/order-start-number-payload.interface';
 import { TableRequiredPayload } from '../../interfaces/table-required-payload.interface';
 import { SchedulePayload } from '../../interfaces/schedule-payload.interface';
+import { CompanyTax } from '../../interfaces/company-tax.interface';
+import { TaxesPayload } from '../../interfaces/taxes-payload.interface';
+import { uniqueTaxIdsValidator } from '../../utils/unique-tax-ids.validator';
 
 @Component({
   selector: 'app-company-settings-page',
@@ -72,6 +75,7 @@ export class CompanySettingsPage {
   savingInvoice = signal<boolean>(false);
   savingOrderStartNumber = signal<boolean>(false);
   savingTableRequired = signal<boolean>(false);
+  savingTaxes = signal<boolean>(false);
 
   scheduleMessage = signal<string | null>(null);
   scheduleError = signal<string | null>(null);
@@ -85,6 +89,8 @@ export class CompanySettingsPage {
   orderStartNumberError = signal<string | null>(null);
   tableRequiredMessage = signal<string | null>(null);
   tableRequiredError = signal<string | null>(null);
+  taxesMessage = signal<string | null>(null);
+  taxesError = signal<string | null>(null);
 
   scheduleForm = this.fb.group(
     {
@@ -116,6 +122,14 @@ export class CompanySettingsPage {
   tableRequiredForm = this.fb.group({
     tableRequired: [false],
   });
+
+  taxesForm = this.fb.group({
+    taxes: this.fb.array<FormGroup>([], [uniqueTaxIdsValidator]),
+  });
+
+  get taxRows(): FormArray<FormGroup> {
+    return this.taxesForm.controls.taxes;
+  }
 
   constructor() {
 
@@ -168,12 +182,68 @@ export class CompanySettingsPage {
     this.tableRequiredForm.reset({
       tableRequired: settings.tableRequired ?? false,
     });
+    this.resetTaxRows(settings.taxes ?? []);
     this.invoiceForm.reset({
       paperSize: settings.invoiceConfig?.paperSize ?? '',
       showLogo: settings.invoiceConfig?.showLogo ?? false,
       footerText: settings.invoiceConfig?.footerText ?? '',
       showTaxDetails: settings.invoiceConfig?.showTaxDetails ?? false,
     });
+  }
+
+  private createTaxRow(tax: CompanyTax = { id: '', name: '', percent: 0 }): FormGroup {
+    return this.fb.group({
+      id: new FormControl(tax.id, [Validators.required, Validators.pattern(/\S/)]),
+      name: new FormControl(tax.name, [Validators.required, Validators.pattern(/\S/)]),
+      percent: new FormControl(tax.percent, [Validators.required, Validators.min(0), Validators.max(100)]),
+    });
+  }
+
+  private resetTaxRows(taxes: CompanyTax[]): void {
+    this.taxRows.clear();
+    taxes.forEach((tax) => this.taxRows.push(this.createTaxRow(tax)));
+    this.taxesForm.markAsPristine();
+    this.taxesForm.markAsUntouched();
+  }
+
+  addTax(): void {
+    this.taxRows.push(this.createTaxRow());
+  }
+
+  removeTax(index: number): void {
+    this.taxRows.removeAt(index);
+  }
+
+  saveTaxes(): void {
+    const companyId = this.activeCompanyId;
+    if (!this.canUpdate() || companyId == null) return;
+    if (this.taxesForm.invalid) {
+      this.taxesForm.markAllAsTouched();
+      return;
+    }
+    const body: TaxesPayload = {
+      taxes: this.taxRows.getRawValue().map((row) => ({
+        id: String(row['id']).trim(),
+        name: String(row['name']).trim(),
+        percent: Number(row['percent']),
+      })),
+    };
+    this.savingTaxes.set(true);
+    this.taxesMessage.set(null);
+    this.taxesError.set(null);
+    this.taxesForm.disable();
+    this.settingsService.updateTaxes(companyId, body)
+      .pipe(finalize(() => {
+        this.savingTaxes.set(false);
+        this.taxesForm.enable();
+      }))
+      .subscribe({
+        next: (settings) => {
+          this.applySettings(settings);
+          this.taxesMessage.set('Impuestos actualizados correctamente.');
+        },
+        error: (error: HttpErrorResponse) => this.taxesError.set(this.mapError(error)),
+      });
   }
 
   private handleLoadError(error: HttpErrorResponse): void {
@@ -404,5 +474,7 @@ export class CompanySettingsPage {
     this.orderStartNumberError.set(null);
     this.tableRequiredMessage.set(null);
     this.tableRequiredError.set(null);
+    this.taxesMessage.set(null);
+    this.taxesError.set(null);
   }
 }

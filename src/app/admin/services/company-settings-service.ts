@@ -10,6 +10,7 @@ import { InvoiceConfigPayload } from '../interfaces/invoice-config-payload.inter
 import { OrderStartNumberPayload } from '../interfaces/order-start-number-payload.interface';
 import { TableRequiredPayload } from '../interfaces/table-required-payload.interface';
 import { SchedulePayload } from '../interfaces/schedule-payload.interface';
+import { TaxesPayload } from '../interfaces/taxes-payload.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -61,6 +62,13 @@ export class CompanySettingsService {
   updateTableRequired(companyId: number, body: TableRequiredPayload): Observable<CompanySettings> {
     return this.http.patch<CompanySettings>(
       `${this.baseUrl}/company-settings/${companyId}/table-required`,
+      body
+    );
+  }
+
+  updateTaxes(companyId: number, body: TaxesPayload): Observable<CompanySettings> {
+    return this.http.patch<CompanySettings>(
+      `${this.baseUrl}/company-settings/${companyId}/taxes`,
       body
     );
   }

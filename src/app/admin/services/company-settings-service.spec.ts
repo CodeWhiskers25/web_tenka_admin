@@ -25,6 +25,7 @@ function makeSettings(companyId: number): CompanySettings {
     maxUsers: 10,
     orderStartNumber: 0,
     tableRequired: false,
+    taxes: [],
     invoiceConfig: {
       paperSize: 'A4',
       showLogo: true,

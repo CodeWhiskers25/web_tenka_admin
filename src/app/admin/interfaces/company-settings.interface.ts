@@ -1,3 +1,4 @@
+import { CompanyTax } from './company-tax.interface';
 import { InvoiceConfig } from './invoice-config.interface';
 
 export interface CompanySettings {
@@ -10,4 +11,5 @@ export interface CompanySettings {
   orderStartNumber: number;
   tableRequired: boolean;
   invoiceConfig: InvoiceConfig;
+  taxes: CompanyTax[];
 }

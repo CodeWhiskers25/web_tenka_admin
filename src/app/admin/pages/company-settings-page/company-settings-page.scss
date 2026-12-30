@@ -52,13 +52,21 @@
   gap: calc(var(--spacing) * 2);
 }
 
+.tax-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: calc(var(--spacing) * 4);
+  align-items: end;
+}
+
 // La utilidad global no provee justify-end; se define a nivel de componente
 .justify-end {
   justify-content: flex-end;
 }
 
 @media (max-width: 640px) {
-  .field-grid {
+  .field-grid,
+  .tax-row {
     grid-template-columns: minmax(0, 1fr);
   }
 }

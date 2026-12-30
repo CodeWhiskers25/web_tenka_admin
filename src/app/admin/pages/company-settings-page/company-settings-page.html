@@ -353,6 +353,79 @@
         }
       </section>
 
+      <section class="settings-card bg-white rounded-4 p-4 mb-4">
+        <h3 class="subtitle mb-3">Impuestos</h3>
+        @if (canUpdate()) {
+          <form [formGroup]="taxesForm" (ngSubmit)="saveTaxes()">
+            @for (row of taxRows.controls; track row; let i = $index) {
+              <div class="tax-row">
+                <div class="field">
+                  <label class="field-label body-text">Id</label>
+                  <input-custom type="text" placeholder="iva" [controlForm]="$any(row.controls['id'])" />
+                </div>
+                <div class="field">
+                  <label class="field-label body-text">Nombre</label>
+                  <input-custom type="text" placeholder="IVA" [controlForm]="$any(row.controls['name'])" />
+                </div>
+                <div class="field">
+                  <label class="field-label body-text">Porcentaje</label>
+                  <input-custom type="number" placeholder="19" [controlForm]="$any(row.controls['percent'])" />
+                </div>
+                <div class="field">
+                  <button-custom
+                    typeButton="button"
+                    addClass="btn-secondary"
+                    text="Quitar"
+                    [isDisabled]="savingTaxes()"
+                    (buttonClick)="removeTax(i)"
+                  />
+                </div>
+              </div>
+            } @empty {
+              <span class="field-value body-text">No hay impuestos configurados.</span>
+            }
+            @if (taxRows.hasError('duplicateTaxId')) {
+              <span class="text-error body-text">Los ids de impuesto no pueden repetirse.</span>
+            }
+            @if (taxesMessage()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="SUCCESS" [text]="taxesMessage()!" />
+              </div>
+            }
+            @if (taxesError()) {
+              <div class="mt-3">
+                <alert-custom typeAlert="ERROR" [text]="taxesError()!" />
+              </div>
+            }
+            <div class="flex justify-end gap-3 mt-3">
+              <button-custom
+                typeButton="button"
+                addClass="btn-secondary"
+                text="Agregar impuesto"
+                [isDisabled]="savingTaxes()"
+                (buttonClick)="addTax()"
+              />
+              <button-custom
+                typeButton="submit"
+                addClass="btn-primary"
+                text="Guardar impuestos"
+                [isLoading]="savingTaxes()"
+                [isDisabled]="savingTaxes()"
+                (buttonClick)="saveTaxes()"
+              />
+            </div>
+          </form>
+        } @else {
+          @for (tax of settings()?.taxes ?? []; track tax.id) {
+            <div class="field">
+              <span class="field-label body-text">{{ tax.name }}</span>
+              <span class="field-value body-text">{{ tax.percent }}%</span>
+            </div>
+          } @empty {
+            <span class="field-value body-text">No hay impuestos configurados.</span>
+          }
+        }
+      </section>
     }
   }
 </div>

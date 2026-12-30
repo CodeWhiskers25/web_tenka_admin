@@ -64,6 +64,7 @@ function makeSettings(fields: {
     maxUsers: 0,
     orderStartNumber: 0,
     tableRequired: false,
+    taxes: [],
     invoiceConfig,
   };
 }
@@ -334,6 +335,7 @@ function makeFullSettings(overrides: Partial<CompanySettings> = {}): CompanySett
     maxUsers: 10,
     orderStartNumber: 0,
     tableRequired: false,
+    taxes: [],
     invoiceConfig: {
       paperSize: 'A4',
       showLogo: true,
